@@ -1,0 +1,14 @@
+# Slicer output
+*.gcode
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Firmware build output
+.pio/
+build/
+
+# OS junk
+.DS_Store
+Thumbs.db
