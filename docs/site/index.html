@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand device progress</title>
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#141a21,#e9eef3);--mute:light-dark(#5a6672,#9aa8b5);--blue:light-dark(#1d3557,#9cc0ec);--band:light-dark(#eef3f8,#18212b);--or:#ff6a13;--line:light-dark(#d6dee6,#2a3642);--skin:light-dark(#e9c5a6,#b88d6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p{max-width:68ch}.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:var(--or);color:#1a0c02;font-weight:600;font-size:14px;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.now{margin-top:20px;border-left:4px solid var(--or);padding:6px 0 6px 14px}
+.now b{display:block;font-size:20px}
+svg.dev{width:100%;height:auto;display:block}
+.dev text{font:600 13px Archivo,sans-serif;fill:var(--ink)}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Stage 1 of 6</span>
+   <h1>Building a new thumb and index finger</h1>
+   <p>A 3D-printed partial-hand device shaped from a mirror image of the other hand. It's held on by a palm plate and forearm cuff, and covered in color-matched silicone skin. It's being built so it can be powered by forearm muscle signals later on.</p>
+   <div class="now"><b>Up next: measurements and scans</b><span class="mute">Segment lengths from the good hand, plus fit sizes from the other hand.</span></div>
+  </div>
+  <svg class="dev" viewBox="0 0 520 440" role="img" aria-label="Drawing of the device: forearm cuff, wrist hinge, palm plate, printed thumb and index finger beside three natural fingers">
+   <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff8a45"/><stop offset="1" stop-color="#e5560a"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#2b4a73"/><stop offset="1" stop-color="#1d3557"/></linearGradient>
+   </defs>
+   <ellipse cx="270" cy="420" rx="210" ry="12" fill="var(--line)"/>
+   <!-- forearm cuff -->
+   <path d="M200 400 L190 300 Q270 285 350 300 L340 400 Z" fill="url(#g2)"/>
+   <rect x="185" y="330" width="170" height="18" rx="4" fill="#0f1f35" opacity=".7"/>
+   <rect x="188" y="368" width="164" height="18" rx="4" fill="#0f1f35" opacity=".7"/>
+   <!-- wrist hinge -->
+   <circle cx="200" cy="292" r="9" fill="var(--or)"/><circle cx="340" cy="292" r="9" fill="var(--or)"/>
+   <!-- palm -->
+   <path d="M205 290 Q195 220 215 175 L345 170 Q362 230 340 290 Z" fill="var(--skin)"/>
+   <path d="M205 290 Q195 220 215 175 L262 173 L258 290 Z" fill="url(#g2)" opacity=".92"/>
+   <!-- natural fingers -->
+   <rect x="262" y="70" width="28" height="108" rx="14" fill="var(--skin)"/>
+   <rect x="294" y="84" width="27" height="96" rx="13.5" fill="var(--skin)"/>
+   <rect x="324" y="110" width="23" height="72" rx="11.5" fill="var(--skin)"/>
+   <!-- printed index -->
+   <g fill="url(#g1)"><rect x="228" y="140" width="28" height="38" rx="9"/><rect x="228" y="106" width="28" height="31" rx="9"/><rect x="229" y="78" width="26" height="25" rx="12"/></g>
+   <g fill="#fff" opacity=".8"><circle cx="242" cy="138.5" r="3"/><circle cx="242" cy="104.5" r="3"/></g>
+   <!-- printed thumb -->
+   <g transform="rotate(-38 210 235)" fill="url(#g1)"><rect x="196" y="160" width="30" height="44" rx="11"/><rect x="197" y="126" width="28" height="31" rx="13"/></g>
+   <circle cx="210" cy="236" r="6" fill="#fff" opacity=".8"/>
+   <!-- labels -->
+   <g stroke="var(--mute)" stroke-width="1.2">
+    <line x1="232" y1="92" x2="120" y2="70"/><line x1="170" y1="180" x2="96" y2="168"/><line x1="230" y1="250" x2="96" y2="262"/><line x1="200" y1="292" x2="96" y2="320"/><line x1="350" y1="350" x2="420" y2="350"/><line x1="320" y1="96" x2="420" y2="70"/>
+   </g>
+   <text x="18" y="66">Printed index</text><text x="18" y="82" class="m" style="font-weight:400;fill:var(--mute)">3 hinged joints</text>
+   <text x="18" y="164">Printed thumb</text><text x="18" y="180" style="font-weight:400;fill:var(--mute)">pinch angle</text>
+   <text x="18" y="266">Palm plate</text>
+   <text x="18" y="324">Wrist hinge</text>
+   <text x="426" y="346">Forearm</text><text x="426" y="362">cuff</text>
+   <text x="426" y="66">His own</text><text x="426" y="82">fingers</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+.stages{background:var(--band)}
+ol.st{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.st li{background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.st li.on{border:2px solid var(--or)}
+.st .n{font-weight:800;font-size:28px;color:var(--blue)}.st li.on .n{color:var(--or)}
+.st b{display:block;margin:4px 0}.st .s{font-size:14px;color:var(--mute)}
+.bar{height:10px;background:var(--line);border-radius:99px;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);border-radius:99px}
+</style>
+<section class="band stages">
+ <div class="wrap">
+  <h2>The build happens in six stages</h2>
+  <p class="mute">Each stage gets tested on the hand before the next one starts.</p>
+  <div class="bar" aria-label="Overall progress"><i id="pbar"></i></div>
+  <ol class="st" id="st"></ol>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.log{list-style:none;padding:0;margin:0}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.log time{font-weight:600;color:var(--blue)}
+.mat{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.mat li{display:flex;gap:12px;align-items:baseline}.mat b{flex:none;width:7em}
+</style>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Build log</h2>
+   <ul class="log" id="log"></ul>
+  </div>
+  <div>
+   <h2>What it's made of</h2>
+   <ul class="mat">
+    <li><b>Frame</b><span>PETG or nylon, printed</span></li>
+    <li><b>Grip pads</b><span>TPU, soft and grippy</span></li>
+    <li><b>Skin</b><span>Platinum silicone, tinted to match, thin at the knuckles so it bends</span></li>
+    <li><b>Straps</b><span>Padded Velcro, one across the palm and one or two on the forearm</span></li>
+    <li><b>Later</b><span>Muscle sensors, small motors and a battery in the forearm cuff</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--blue);color:light-dark(#fff,#0d1520)}
+footer p{margin:0}
+</style>
+<footer class="band"><div class="wrap"><p>Built by Keith. Updated as each stage moves forward.</p></div></footer>
+
+<script>
+{
+const stages=[
+ ["Measure and scan","Shape from the good hand, fit from the other",1],
+ ["Fit test","Palm plate, forearm cuff and a fixed thumb",0],
+ ["Moving fingers","Thumb and index close when the wrist bends",0],
+ ["Skin test","One finger: mold, silicone, color match",0],
+ ["Full skin","Lifelike silicone over the whole device",0],
+ ["Powered","Forearm muscle sensors drive small motors",0]
+];
+const log=[
+ ["Dec 12, 2026","Project started. Planned the design: a mirrored shape, palm plate with forearm cuff, silicone skin, and room for muscle-signal control later."],
+ ["Dec 12, 2026","Set up the project files and a measurements sheet."]
+];
+document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
+document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
+document.getElementById('pbar').style.width='8%';
+}
+</script>
+</body>
+</html>
