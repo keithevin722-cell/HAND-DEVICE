@@ -207,7 +207,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
   <div class="asm">
    <figure style="margin:0">
-    <video src="img/animation.mp4" poster="img/animation-poster.webp" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
+    <video src="img/animation.mp4?v=20261215b" poster="img/animation-poster.webp?v=20261215b" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
     <figcaption class="mute" style="font-size:14px;text-align:center;margin-top:8px">The pieces moving together. Thicker tendons are the ones pulling.</figcaption>
    </figure>
    <ul>
@@ -219,7 +219,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
    </ul>
   </div>
   <ul class="pg" id="pg"></ul>
-  <a class="bp" href="img/blueprint-v0.webp" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
+  <a class="bp" href="img/blueprint-v0.webp?v=20261215b" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp?v=20261215b" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
   <p class="mute">Blueprint v0, all sizes in mm. Tap any picture to open it full size.</p>
  </div>
 </section>
@@ -284,7 +284,7 @@ const parts=[
  ["index_proximal","Index proximal segment"],["index_middle","Index middle segment"],["index_distal","Index fingertip"],
  ["thumb_proximal","Thumb proximal segment"],["thumb_distal","Thumb tip"],["swashplate","Swashplate"],["thumb_base","Thumb base"]
 ];
-document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp" target="_blank" rel="noopener"><img src="img/${p[0]}.webp" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
+document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp?v=20261215b" target="_blank" rel="noopener"><img src="img/${p[0]}.webp?v=20261215b" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
 document.getElementById('pbar').style.width='11%';
 }
 </script>
