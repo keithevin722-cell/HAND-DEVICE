@@ -72,7 +72,7 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 - **4 tendons around it:** EXT (straighten), LUM (bend the knuckle), DI1 (swing toward the thumb), PI1 (swing toward the middle finger). FDP and FDS pass through the center to curl the finger.
 - **Side swing is limited to 30° each way, max.** Two **physical stops** on the index base (thumb side and middle-finger side) catch the knuckle plate at 30°, and the **firmware limit** is the same 30°. The palm and back directions stay open so the knuckle can still bend fully.
 - **Side swing narrows as the knuckle bends,** like real collateral ligaments: 30° straight, down to about 5° at full bend (firmware).
-- The index now has 6 muscles, for **18 muscles total** (72 drive channels).
+- The index now has 6 muscles, for **18 muscles total** (18 solenoid channels + 126 fiber-group channels).
 
 ## Index finger
 
@@ -89,11 +89,17 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 - **One servo** for strong grip (details later).
 - **Bowden cables** carry the pull through the wrist, so wrist bending doesn't change the tendon lengths.
 
-## Nitinol fiber for fast motor units
+## Many-fiber muscles: more grip heats more fibers
 
-- **Units 1–2 of every muscle:** bundles of **0.05 mm (0.002") nitinol fiber**, 5 per bundle. Thin fiber cools in about 0.25 s vs about 1 s for 0.10 mm, so movement and release feel natural. Four to five fibers pull about the same as one 0.10 mm wire.
-- **Unit 3:** 0.10 mm wire bundle (4 wires) for strong grip.
-- Fibers are fragile: twist or braid each bundle and crimp it as a group. A snapped fiber only weakens its unit.
+Every muscle's firm stage is **23 fibers of 0.05 mm (0.002") Flexinol**, 25 cm long, instead of a few thick wires. This works like real muscle recruitment: a light grip uses a few fibers, a hard grip uses all of them.
+
+- **Why thin fiber:** a 0.05 mm fiber cools in about 0.25 s vs about 1 s for 0.10 mm, so release feels natural. Many thin fibers give the same force as a few thick wires, with finer steps.
+- **Binary-weighted groups:** the 23 fibers are wired as 7 groups of **1, 2, 4, 4, 4, 4, 4**. Any count from 0 to 23 is possible with 7 switches instead of 23.
+- **Taking turns:** the five 4-fiber groups rotate every 1.5 s, offset per muscle, so a held grip doesn't keep the same fibers hot. Each group cools while the others carry the load.
+- **Hold duty:** once the count stops changing, the whole chain's output-enable PWMs down to 65 %. Holding a nitinol fiber takes much less power than pulling it.
+- **Driver:** 16 daisy-chained TPIC6A595 power shift registers (128 open-drain outputs, 350 mA each) on one SPI bus. A 4-fiber group draws ≈230 mA. One clear pin switches every fiber off at once.
+- **Sensing:** one thermistor per bundle (95 °C lockout, resumes at 70 °C) and the Hall position sensor on the yoke.
+- **Handling:** fibers are fragile. Crimp each group as a set, and run each bundle in its own PTFE liner inside the coolant jacket. A snapped fiber only drops that muscle's force by about 4 %, and the app shows the working fiber count.
 
 ## Two-stage drive: solenoid + nitinol on every tendon
 

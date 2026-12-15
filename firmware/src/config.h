@@ -16,22 +16,32 @@ constexpr int PUMP_EN     = 14;   // mp6-OEM enable
 constexpr int V5_EN       = 15;   // 5 V buck enable
 constexpr int STATUS_LED  = 16;
 constexpr int PANIC_BTN   = 21;   // to GND
+// fiber-group shift-register chain (TPIC6A595 x16, daisy-chained), driven by SPI
+constexpr int SR_DATA  = 39;      // SER IN   (SPI MOSI)
+constexpr int SR_CLK   = 40;      // SRCK     (SPI SCK)
+constexpr int SR_LATCH = 41;      // RCK
+constexpr int SR_OE    = 42;      // G (active LOW). PWM here = hold duty for every fiber
+constexpr int SR_CLR   = 38;      // SRCLR (active LOW): instant all-off
 }
 
 // ---------------- I2C addresses ----------------
 namespace addr {
-constexpr uint8_t PCA9685[5]  = {0x40, 0x41, 0x42, 0x43, 0x44};  // bus A
-constexpr uint8_t ADC_HALL[3] = {0x10, 0x11, 0x12};              // ADS7128, bus A
-constexpr uint8_t MUX_TOUCH   = 0x70;                            // bus A, BMP390 @0x76 on ch 0-7
-constexpr uint8_t MUX_BUZZ    = 0x71;                            // bus A, DRV2605L @0x5A on ch 0-5
-constexpr uint8_t ADC_TEMP[3] = {0x10, 0x11, 0x12};              // ADS7128, bus B
-constexpr uint8_t INA226      = 0x45;                            // bus B
-constexpr uint8_t TMP117[3]   = {0x48, 0x49, 0x4A};              // bus B: coolant, battery, peltier
+constexpr uint8_t PCA9685[2]  = {0x40, 0x41};        // bus A: 18 solenoids (PCA9685 ALLCALL 0x70 is avoided below)
+constexpr uint8_t ADC_HALL[3] = {0x48, 0x49, 0x4A};  // ADS7830, bus A: tendon positions 0-17
+constexpr uint8_t MUX_TOUCH   = 0x72;                // TCA9548A bus A, BMP390 @0x76 on ch 0-7
+constexpr uint8_t MUX_BUZZ    = 0x73;                // TCA9548A bus A, DRV2605L @0x5A on ch 0-5
+constexpr uint8_t ADC_TEMP[3] = {0x48, 0x49, 0x4A};  // ADS7830, bus B: ch 0-17 fiber bundles, 18 coolant, 19 battery, 20 peltier/LED
+constexpr uint8_t INA228      = 0x40;                // bus B
 }
 
 // ---------------- muscles ----------------
 constexpr int N_MUSCLES = 18;
-constexpr int N_UNITS   = 3;            // nitinol motor units per muscle
+// Many-fiber recruitment: each muscle = 23 nitinol fibers (0.05 mm) in 7 switchable groups.
+// Groups of 1 and 2 give fine steps; five groups of 4 rotate so fibers take turns cooling.
+constexpr int N_GROUPS  = 7;
+constexpr uint8_t GROUP_FIBERS[N_GROUPS] = {1, 2, 4, 4, 4, 4, 4};
+constexpr int FIBERS_PER_MUSCLE = 23;
+constexpr uint32_t ROTATE_MS = 1500;    // swap which 4-fiber groups are working
 constexpr int N_ZONES   = 6;            // touch zones / buzzers
 constexpr int N_EMG     = 6;
 
@@ -73,14 +83,12 @@ constexpr MuscleDef MUSCLES[N_MUSCLES] = {
   {"PI1",   Finger::Index, 180,   0, DI1},
 };
 
-// PWM map: solenoids 0-15 on PCA #0, 16-17 on PCA #4 ch 0-1.
-// Nitinol unit k = muscle*3 + unit (0..53): PCA #1..#3 hold k 0..47, PCA #4 ch 2..7 hold k 48..53.
+// Solenoids: PCA9685 #0 ch 0-15 = muscles 0-15, #1 ch 0-1 = muscles 16-17.
 struct PwmCh { uint8_t board, ch; };
-inline PwmCh solenoidCh(int m) { return m < 16 ? PwmCh{0, (uint8_t)m} : PwmCh{4, (uint8_t)(m - 16)}; }
-inline PwmCh unitCh(int m, int u) {
-  int k = m * N_UNITS + u;
-  return k < 48 ? PwmCh{(uint8_t)(1 + k / 16), (uint8_t)(k % 16)} : PwmCh{4, (uint8_t)(2 + k - 48)};
-}
+inline PwmCh solenoidCh(int m) { return m < 16 ? PwmCh{0, (uint8_t)m} : PwmCh{1, (uint8_t)(m - 16)}; }
+// Fiber groups: shift-register bit = muscle*7 + group (0..125) across 16 chained TPIC6A595 (128 bits).
+inline int groupBit(int m, int g) { return m * N_GROUPS + g; }
+constexpr int SR_BITS = 128;
 
 // ---------------- limits (hard, the app cannot change these) ----------------
 namespace limit {
@@ -93,13 +101,13 @@ constexpr float COOLANT_CUTOFF_C     = 35.0f;
 constexpr float BATTERY_CUTOFF_C     = 55.0f;
 constexpr float FLASH_CUTOFF_C       = 60.0f;  // peltier/LED area sensor
 constexpr float TOTAL_CURRENT_A      = 8.0f;
-// unit 0-1: bundle of 5 x 0.05 mm fibers (~127 ohm each per 25 cm at 7.2 V = 57 mA) -> 0.29 A, cools ~0.25 s
-// unit 2:   bundle of 4 x 0.10 mm wires  (~31 ohm each per 25 cm = 0.23 A)        -> 0.92 A, cools ~1 s
-constexpr float UNIT_CURRENT_A[3]    = {0.29f, 0.29f, 0.92f};
+// one 0.05 mm Flexinol fiber, 25 cm (~127 ohm) at 7.2 V = ~57 mA; fully recruited muscle = 23 fibers = ~1.3 A
+constexpr float FIBER_CURRENT_A      = 0.057f;
+constexpr float FIBER_HOLD_DUTY      = 0.65f;  // shift-register OE PWM while holding (full duty while moving)
 constexpr float SOLENOID_CURRENT_A   = 0.9f;
 constexpr float SOLENOID_HOLD_DUTY   = 0.30f;  // after pull-in
 constexpr uint32_t SOLENOID_PULLIN_MS = 60;
-constexpr uint32_t FIRM_STAGE_MAX_MS = 20000;  // nitinol can't hold longer than this continuously
+constexpr uint32_t FIRM_STAGE_MAX_MS = 45000;  // longer now: group rotation lets fibers rest while holding
 constexpr float MAX_GRIP_KPA         = 60.0f;  // touch-sensor pressure ceiling (any zone)
 constexpr float BATT_WARN_PCT = 20, BATT_GENTLE_PCT = 10, BATT_SHUTDOWN_PCT = 5;
 constexpr uint32_t FLASH_FULL_MS     = 60000;  // then auto-dim

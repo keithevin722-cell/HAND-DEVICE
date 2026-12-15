@@ -31,16 +31,31 @@ int main() {
   p = c.postureFromEmg(e2);
   CHECK(fabsf(p.index_side_deg) <= 30.0001f);
 
-  // --- staged recruitment: solenoid first, then fiber units, strength unit last
-  float sol, unit[N_UNITS];
-  Controller::stage(0.2f, false, sol, unit);
-  CHECK(sol > 0.5f && unit[0] == 0 && unit[2] == 0);
-  Controller::stage(0.6f, false, sol, unit);
-  CHECK(sol == 1 && unit[0] > 0 && unit[2] == 0);
-  Controller::stage(1.0f, false, sol, unit);
-  CHECK(unit[0] == 1 && unit[1] == 1 && unit[2] == 1);
-  Controller::stage(1.0f, true, sol, unit);             // gentle mode: solenoid only
-  CHECK(sol == 1 && unit[0] == 0 && unit[1] == 0 && unit[2] == 0);
+  // --- staged recruitment: solenoid first, then fibers one by one up to 23
+  float sol; uint8_t fib;
+  Controller::stage(0.2f, false, sol, fib);
+  CHECK(sol > 0.5f && fib == 0);
+  Controller::stage(0.5f, false, sol, fib);
+  CHECK(sol == 1 && fib > 0 && fib < 23);
+  Controller::stage(1.0f, false, sol, fib);
+  CHECK(fib == 23);
+  Controller::stage(1.0f, true, sol, fib);              // gentle mode: solenoid only
+  CHECK(sol == 1 && fib == 0);
+  // recruitment is monotonic: more effort never means fewer fibers
+  { uint8_t prev = 0; for (int i = 0; i <= 100; i++) { Controller::stage(i / 100.0f, false, sol, fib); CHECK(fib >= prev); prev = fib; } }
+
+  // --- group masks add up to exactly the requested fibers, for every count and time
+  for (int n = 0; n <= 23; n++)
+    for (uint32_t t = 0; t < 9000; t += 700)
+      for (int m = 0; m < N_MUSCLES; m += 5) {
+        uint8_t mask = Controller::groupMask(n, t, m);
+        int sum = 0; for (int g = 0; g < N_GROUPS; g++) if (mask & (1 << g)) sum += GROUP_FIBERS[g];
+        CHECK(sum == n);
+      }
+  // rotation: with 8 fibers (two 4-groups), the working groups change over time
+  CHECK(Controller::groupMask(8, 0, 0) != Controller::groupMask(8, ROTATE_MS, 0));
+  // full recruitment uses every group
+  CHECK(Controller::groupMask(23, 0, 0) == 0x7F);
 
   // --- nail colours
   uint8_t rgb[3];
@@ -59,13 +74,13 @@ int main() {
   in.emg[0] = 1.0f;                                     // hard grip request
   in.wire_c[FDP] = 96;
   c2.step(in, out);
-  CHECK(c2.unitLocked(FDP));
-  CHECK(out.unit[FDP][0] == 0 && out.unit[FDP][2] == 0);
+  CHECK(c2.fibersLocked(FDP));
+  CHECK(out.fibers[FDP] == 0 && out.groups[FDP] == 0);
   CHECK(c2.fault_flags & 0x01);
   in.wire_c[FDP] = 80; in.now_ms = 10; c2.step(in, out);
-  CHECK(c2.unitLocked(FDP));                            // still locked above 70
+  CHECK(c2.fibersLocked(FDP));                          // still locked above 70
   in.wire_c[FDP] = 65; in.now_ms = 20; c2.step(in, out);
-  CHECK(!c2.unitLocked(FDP));
+  CHECK(!c2.fibersLocked(FDP));
 
   // --- grip never exceeds the pressure ceiling
   Controller c3; c3.settings.max_grip = 50;             // 30 kPa ceiling
@@ -108,17 +123,22 @@ int main() {
   // --- firm-stage timeout hands over to the solenoid
   Controller c9; in = idle(); in.emg[0] = 1;
   in.touch_kpa[2] = 5;
-  for (uint32_t t = 0; t <= 21000; t += 5) { in.now_ms = t + 1; c9.step(in, out); }
-  CHECK(out.unit[FDP][0] == 0 && out.solenoid[FDP] == 1);
+  for (uint32_t t = 0; t <= 46000; t += 5) { in.now_ms = t + 1; c9.step(in, out); }
+  CHECK(out.fibers[FDP] == 0 && out.solenoid[FDP] == 1);
 
-  // --- PWM channel map covers 72 unique channels
-  bool used[5][16] = {};
-  int n = 0;
-  for (int m = 0; m < N_MUSCLES; m++) {
-    PwmCh s = solenoidCh(m); CHECK(!used[s.board][s.ch]); used[s.board][s.ch] = true; n++;
-    for (int u = 0; u < N_UNITS; u++) { PwmCh k = unitCh(m, u); CHECK(k.board < 5 && k.ch < 16); CHECK(!used[k.board][k.ch]); used[k.board][k.ch] = true; n++; }
-  }
-  CHECK(n == 72);
+  // --- solenoid PWM map: 18 unique channels on 2 boards; fiber bits fit the 128-bit chain
+  bool used[2][16] = {};
+  for (int m = 0; m < N_MUSCLES; m++) { PwmCh s = solenoidCh(m); CHECK(s.board < 2 && s.ch < 16); CHECK(!used[s.board][s.ch]); used[s.board][s.ch] = true; }
+  CHECK(groupBit(N_MUSCLES - 1, N_GROUPS - 1) < SR_BITS);
+  { int sum = 0; for (int g = 0; g < N_GROUPS; g++) sum += GROUP_FIBERS[g]; CHECK(sum == FIBERS_PER_MUSCLE); }
+  // TPIC6A595 channel limit: biggest group (4 fibers) stays under 350 mA
+  CHECK(4 * limit::FIBER_CURRENT_A < 0.35f);
+
+  // --- hold duty drops once fibers stop changing
+  Controller c10; in = idle(); in.emg[0] = 0.9f; in.touch_kpa[2] = 5;
+  in.now_ms = 1; c10.step(in, out); CHECK(out.fiber_duty == 1.0f);
+  in.now_ms = 6; c10.step(in, out); in.now_ms = 11; c10.step(in, out);
+  CHECK(out.fiber_duty < 1.0f);
 
   printf("all %d checks passed\n", passed);
   return 0;

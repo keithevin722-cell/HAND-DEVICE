@@ -6,7 +6,7 @@
 | Area | Where |
 |---|---|
 | Mechanical parts (OpenSCAD, parametric) | `cad/hand_device.scad`, `cad/cuff_palm.scad`, renders in `docs/renders/` |
-| Electronics: architecture, pin map, power budget, wiring | [`electronics/`](electronics/README.md) · [parts list (BOM)](electronics/bom.csv) · [wiring diagram](electronics/wiring.svg) |
+| Electronics: architecture, pin map, power budget, wiring | [`electronics/`](electronics/README.md) · [parts list with prices + links](https://keithevin722-cell.github.io/HAND-DEVICE/parts.html) ([CSV](electronics/bom.csv)) · [wiring diagram](electronics/wiring.svg) |
 | Firmware (ESP32-S3) | [`firmware/`](firmware/README.md) |
 | Companion app | `docs/site/app.html` |
 | Design decisions | [`docs/design-notes.md`](docs/design-notes.md) |

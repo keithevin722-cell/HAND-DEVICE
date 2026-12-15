@@ -26,7 +26,7 @@ a('<text x="30" y="64" class="c">Block level. Exact pins and addresses are in el
 box(30, 100, 210, 92, "Battery 2S2P 21700", ["Molicel P45B ×4", "7.2 V · 9 Ah · ≈65 Wh"], "#fff1f1", COL["pwr"])
 box(30, 215, 210, 76, "BMS 2S + USB-C charger", ["balancing, 10–15 A protection"], "#fff1f1", COL["pwr"])
 box(30, 314, 210, 76, "Fuse 10 A + main switch", ["panic button on GPIO 21"], "#fff1f1", COL["pwr"])
-box(30, 413, 210, 76, "INA226 power monitor", ["battery %, current (bus B)"], "#fff1f1", COL["pwr"])
+box(30, 413, 210, 76, "INA228 power monitor", ["battery %, current (bus B)"], "#fff1f1", COL["pwr"])
 box(30, 512, 210, 76, "5 V buck (5 A)", ["Pololu D36V50F5 · EN GPIO 15"], "#fff7e6", COL["v5"])
 wire([(135, 192), (135, 215)], "pwr"); wire([(135, 291), (135, 314)], "pwr"); wire([(135, 390), (135, 413)], "pwr"); wire([(135, 489), (135, 512)], "pwr")
 # 7.2 V rail to MOSFETs
@@ -39,35 +39,38 @@ box(30, 640, 210, 120, "6× dry EMG sensors", ["DFRobot SEN0240", "on the inside
 wire([(240, 700), (420, 700)], "ana", "EMG 1–6 → GPIO 1,2,4,5,6,7", 250, 692)
 
 # --- ESP32
-box(420, 470, 230, 300, "ESP32-S3", ["DevKitC-1 N16R8", "", "Bluetooth LE → phone app", "Wi-Fi → firmware updates", "", "I2C bus A: GPIO 8/9", "I2C bus B: GPIO 17/18", "OE kill: GPIO 10", "Nail LEDs: GPIO 11", "Flashlight PWM: GPIO 12", "Peltier PWM: GPIO 13", "Pump EN: GPIO 14"], "#eef4ff", "#1d3557")
+box(420, 470, 230, 318, "ESP32-S3", ["DevKitC-1 N16R8", "", "Bluetooth LE → phone app", "Wi-Fi → firmware updates", "", "I2C bus A: GPIO 8/9", "I2C bus B: GPIO 17/18", "Solenoid OE kill: GPIO 10", "Fiber chain SPI: GPIO 38–42", "Nail LEDs: GPIO 11", "Flashlight PWM: GPIO 12", "Peltier PWM: GPIO 13", "Pump EN: GPIO 14"], "#eef4ff", "#1d3557")
 
 # --- bus A devices
-box(760, 100, 250, 92, "5× PCA9685 (0x40–0x44)", ["80 PWM channels (72 used)", "OE ← GPIO 10 (kill switch)"], "#fff4ec", COL["pwm"])
-box(760, 215, 250, 76, "3× ADS7128 (0x10–0x12)", ["18 tendon positions (Hall)"], "#eef4ff", COL["i2ca"])
-box(760, 314, 250, 92, "TCA9548A 0x70", ["→ 8× BMP390 touch sensors", "(lives on the palm plate)"], "#eef4ff", COL["i2ca"])
-box(760, 429, 250, 92, "TCA9548A 0x71", ["→ 6× DRV2605L → 6 LRAs", "forearm buzzers"], "#eef4ff", COL["i2ca"])
+box(760, 100, 250, 92, "2× PCA9685 (0x40–0x41)", ["32 PWM channels (18 solenoids)", "OE ← GPIO 10 · ALLCALL off"], "#fff4ec", COL["pwm"])
+box(760, 215, 250, 76, "3× ADS7830 (0x48–0x4A)", ["18 tendon positions (Hall)"], "#eef4ff", COL["i2ca"])
+box(760, 314, 250, 92, "TCA9548A 0x72", ["→ 8× BMP390 touch sensors", "(lives on the palm plate)"], "#eef4ff", COL["i2ca"])
+box(760, 429, 250, 92, "TCA9548A 0x73", ["→ 6× DRV2605L → 6 LRAs", "forearm buzzers"], "#eef4ff", COL["i2ca"])
 wire([(650, 520), (700, 520), (700, 146), (760, 146)], "i2ca", "I2C bus A", 660, 340)
 for y in (253, 360, 475):
     wire([(700, y), (760, y)], "i2ca")
 # bus B
-box(760, 560, 250, 76, "3× ADS7128 (bus B)", ["18 nitinol thermistors"], "#f5f0ff", COL["i2cb"])
-box(760, 650, 250, 76, "3× TMP117 + INA226", ["coolant · battery · Peltier"], "#f5f0ff", COL["i2cb"])
+box(760, 560, 250, 76, "3× ADS7830 (bus B, 0x48–0x4A)", ["18 fiber-bundle thermistors"], "#f5f0ff", COL["i2cb"])
+box(760, 650, 250, 76, "Thermistors + INA228 (0x40)", ["coolant · battery · Peltier on ADC ch 18–20"], "#f5f0ff", COL["i2cb"])
 wire([(650, 600), (720, 600), (720, 688), (760, 688)], "i2cb", "I2C bus B", 662, 594)
 wire([(720, 598), (760, 598)], "i2cb")
 wire([(240, 440), (255, 440), (255, 460), (690, 460), (690, 640), (720, 640)], "i2cb", dash=True)
 
 # --- MOSFET + muscles
-box(1080, 100, 250, 92, "9× MOSFET boards", ["AO3400A low-side ×72", "flyback diodes on solenoids"], "#fff4ec", COL["pwm"])
-wire([(1010, 146), (1080, 146)], "pwm", "PWM ×72", 1018, 138)
-box(1080, 215, 250, 120, "18 muscles (forearm cuff)", ["each: 1 solenoid (soft)", "+ 3 nitinol motor units (firm)", "joined in parallel at a yoke", "Hall + magnet = position", "thermistor on each bundle"], "#fff4ec", COL["pwm"])
+box(1080, 100, 250, 92, "Solenoid MOSFETs", ["AO3400A low-side ×18", "SS14 flyback diodes"], "#fff4ec", COL["pwm"])
+wire([(1010, 146), (1080, 146)], "pwm", "PWM ×18", 1018, 138)
+box(1080, 215, 250, 120, "18 muscles (forearm cuff)", ["each: 1 solenoid (soft)", "+ 23 nitinol fibers (firm)", "in 7 groups: 1,2,4,4,4,4,4", "Hall + magnet = position", "thermistor on each bundle"], "#fff4ec", COL["pwm"])
 wire([(1205, 192), (1205, 215)], "pwm")
 wire([(600, 980), (1060, 980), (1060, 170), (1080, 170)], "pwr")
 wire([(1080, 300), (1040, 300), (1040, 253), (1010, 253)], "ana", dash=True)
 wire([(1080, 320), (1030, 320), (1030, 598), (1010, 598)], "ana", dash=True)
 
+box(1080, 522, 250, 64, "16× TPIC6A595 chain", ["128 bits · 126 fiber groups", "OE PWM = hold duty"], "#fff4ec", COL["pwm"])
+wire([(650, 760), (705, 760), (705, 546), (1080, 546)], "gpio", "SPI", 1030, 538)
+wire([(1330, 560), (1342, 560), (1342, 310), (1330, 310)], "pwm", "fibers", 1346, 440)
 # buzzers
-box(1080, 429, 250, 76, "6× LRA buzzers", ["inside the cuff, finger-ordered"], "#eef4ff", COL["i2ca"])
-wire([(1010, 467), (1080, 467)], "i2ca")
+box(1080, 440, 250, 66, "6× LRA buzzers", ["inside the cuff, finger-ordered"], "#eef4ff", COL["i2ca"])
+wire([(1010, 472), (1080, 472)], "i2ca")
 
 # --- GPIO peripherals
 box(420, 820, 230, 120, "Cooling", ["Bartels mp6 pump ← GPIO 14", "Peltier ← DRV8871 ← GPIO 13", "cold plate + wax buffer", "heat spreader on cuff"], "#ecfbf8", COL["flu"])

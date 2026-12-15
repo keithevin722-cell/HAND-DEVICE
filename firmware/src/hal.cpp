@@ -7,25 +7,22 @@
 #include <Adafruit_BMP3XX.h>
 #include <Adafruit_DRV2605.h>
 #include <Adafruit_NeoPixel.h>
-#include <INA226.h>
-#include <SparkFun_TMP117.h>
+#include <SPI.h>
+#include <INA228.h>
 
 static TwoWire& busA = Wire;
 static TwoWire& busB = Wire1;
 
-static Adafruit_PWMServoDriver pca[5] = {
-  Adafruit_PWMServoDriver(addr::PCA9685[0], busA), Adafruit_PWMServoDriver(addr::PCA9685[1], busA),
-  Adafruit_PWMServoDriver(addr::PCA9685[2], busA), Adafruit_PWMServoDriver(addr::PCA9685[3], busA),
-  Adafruit_PWMServoDriver(addr::PCA9685[4], busA)};
+static Adafruit_PWMServoDriver pca[2] = {
+  Adafruit_PWMServoDriver(addr::PCA9685[0], busA), Adafruit_PWMServoDriver(addr::PCA9685[1], busA)};
 static Adafruit_BMP3XX touch[N_ZONES];
 static bool touch_ok[N_ZONES] = {};
 static float touch_base_pa[N_ZONES] = {};
 static Adafruit_DRV2605 haptic[N_ZONES];
 static bool haptic_ok[N_ZONES] = {};
 static Adafruit_NeoPixel nails(2, pin::NAIL_LED, NEO_GRB + NEO_KHZ800);
-static INA226 ina(addr::INA226, &busB);
-static TMP117 tmp[3];
-static bool tmp_ok[3] = {};
+static INA228 ina(addr::INA228, &busB);
+static SPIClass srSpi(FSPI);
 static char missing[160] = "";
 static SemaphoreHandle_t busALock;          // touch task + control loop share bus A
 static volatile float touch_kpa_live[N_ZONES];
@@ -42,17 +39,17 @@ static void note(const char* what) {
   if (strlen(missing) + strlen(what) + 2 < sizeof(missing)) { strcat(missing, what); strcat(missing, " "); }
 }
 
-// ---------- ADS7128 (8-ch 12-bit), manual mode ----------
-// Opcodes: 0x08 single register write. Register 0x11 MANUAL_CH_SEL. A 2-byte read returns the
-// conversion of the selected channel (12 bits left-aligned). Verify on the bench with the datasheet.
-static void adsSelect(TwoWire& w, uint8_t a, uint8_t ch) {
-  w.beginTransmission(a); w.write(0x08); w.write(0x11); w.write(ch & 0x07); w.endTransmission();
-}
+// ---------- ADS7830 (8-ch 8-bit, Adafruit #5836) ----------
+// Command byte: SD=1 (single-ended) | channel bits C2 C1 C0 | PD1 PD0. Single-ended channel order
+// in the datasheet is 0,2,4,6,1,3,5,7 for codes 0..7, hence the lookup. PD=01: internal reference
+// off, ADC on, so the reference is VDD (3.3 V). Verify the PD bits against your board's REF wiring.
 static float adsRead01(TwoWire& w, uint8_t a, uint8_t ch) {
-  adsSelect(w, a, ch);
-  if (w.requestFrom((int)a, 2) != 2) return NAN;
-  uint16_t v = ((uint16_t)w.read() << 8) | w.read();
-  return (v >> 4) / 4095.0f;
+  static const uint8_t code[8] = {0, 4, 1, 5, 2, 6, 3, 7};
+  w.beginTransmission(a);
+  w.write(0x80 | (code[ch & 7] << 4) | 0x04);
+  if (w.endTransmission() != 0) return NAN;
+  if (w.requestFrom((int)a, 1) != 1) return NAN;
+  return w.read() / 255.0f;
 }
 static float thermistorC(float v01) {     // 10k NTC to GND, 10k pull-up to 3.3 V, beta 3950
   if (!(v01 > 0.001f && v01 < 0.999f)) return 200.0f;   // open/short reads as hot = safe
@@ -78,15 +75,24 @@ bool hal::begin() {
   missing[0] = 0;
   bool critical_ok = true;
 
-  for (int i = 0; i < 5; i++) {
+  // fiber shift-register chain: clear first, outputs disabled until the first write
+  pinMode(pin::SR_LATCH, OUTPUT); pinMode(pin::SR_CLR, OUTPUT);
+  digitalWrite(pin::SR_CLR, LOW); delayMicroseconds(10); digitalWrite(pin::SR_CLR, HIGH);
+  ledcAttach(pin::SR_OE, 2000, 10);
+  ledcWrite(pin::SR_OE, 1023);            // G is active LOW: 1023 = all fibers off
+  srSpi.begin(pin::SR_CLK, -1, pin::SR_DATA, -1);
+
+  for (int i = 0; i < 2; i++) {
     if (!present(busA, addr::PCA9685[i])) { note("PCA9685"); critical_ok = false; continue; }
     pca[i].begin();
-    pca[i].setPWMFreq(1000);              // 1 kHz: smooth for nitinol + solenoids
+    pca[i].setPWMFreq(1000);              // 1 kHz for the solenoids
+    // turn off ALLCALL (0x70) so it can never collide with an I2C multiplexer
+    busA.beginTransmission(addr::PCA9685[i]); busA.write(0x00); busA.write(0x20); busA.endTransmission();
     for (int c = 0; c < 16; c++) pca[i].setPin(c, 0);
   }
   for (int i = 0; i < 3; i++) {
-    if (!present(busA, addr::ADC_HALL[i])) note("ADS7128-hall");
-    if (!present(busB, addr::ADC_TEMP[i])) { note("ADS7128-temp"); critical_ok = false; }
+    if (!present(busA, addr::ADC_HALL[i])) note("ADS7830-hall");
+    if (!present(busB, addr::ADC_TEMP[i])) { note("ADS7830-temp"); critical_ok = false; }
   }
   for (int z = 0; z < N_ZONES; z++) {
     muxSelect(addr::MUX_TOUCH, z);
@@ -106,8 +112,8 @@ bool hal::begin() {
     else note("DRV2605L");
   }
   muxSelect(addr::MUX_BUZZ, -1);
-  if (ina.begin()) ina.setMaxCurrentShunt(10.0f, 0.005f); else { note("INA226"); critical_ok = false; }
-  for (int i = 0; i < 3; i++) { tmp_ok[i] = tmp[i].begin(addr::TMP117[i], busB); if (!tmp_ok[i]) note("TMP117"); }
+  if (ina.begin()) ina.setMaxCurrentShunt(10.0f, 0.015f);   // Adafruit INA228 board: 15 mOhm shunt
+  else { note("INA228"); critical_ok = false; }
   nails.begin(); nails.clear(); nails.show();
 
   zeroTouchBaseline();
@@ -153,9 +159,9 @@ void hal::readFast(Inputs& in) {
 void hal::readSlow(Inputs& in) {
   for (int m = 0; m < N_MUSCLES; m++)
     in.wire_c[m] = thermistorC(adsRead01(busB, addr::ADC_TEMP[m / 8], m % 8));
-  in.coolant_c = tmp_ok[0] ? tmp[0].readTempC() : 25;
-  in.battery_c = tmp_ok[1] ? tmp[1].readTempC() : 25;
-  in.peltier_c = tmp_ok[2] ? tmp[2].readTempC() : 25;
+  in.coolant_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 2));   // channel 18
+  in.battery_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 3));   // channel 19
+  in.peltier_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 4));   // channel 20 (Peltier hot side / flashlight)
   in.battery_v = ina.getBusVoltage();
 }
 
@@ -165,7 +171,7 @@ void hal::readTendons(float pos01[N_MUSCLES]) {
 }
 
 // ---------- writes ----------
-static uint16_t lastPwm[5][16];
+static uint16_t lastPwm[2][16];
 static void setDuty(PwmCh c, float duty) {
   uint16_t v = (uint16_t)(fminf(fmaxf(duty, 0), 1) * 4095);
   if (lastPwm[c.board][c.ch] == v) return;            // skip redundant I2C writes
@@ -183,9 +189,21 @@ void hal::write(const Outputs& o) {
     if (s == 0) pull_in_ms[m] = 0;
     if (s > 0 && millis() - pull_in_ms[m] > limit::SOLENOID_PULLIN_MS) s = fmaxf(limit::SOLENOID_HOLD_DUTY, s * 0.6f);
     setDuty(solenoidCh(m), s);
-    for (int u = 0; u < N_UNITS; u++) setDuty(unitCh(m, u), o.unit[m][u]);
   }
   digitalWrite(pin::PWM_OE, o.muscles_enabled ? LOW : HIGH);
+
+  // fiber groups: 128 bits, last chip first (bit 127 shifts out first)
+  uint8_t bytes[SR_BITS / 8] = {};
+  if (o.muscles_enabled)
+    for (int m = 0; m < N_MUSCLES; m++)
+      for (int g = 0; g < N_GROUPS; g++)
+        if (o.groups[m] & (1 << g)) { int b = groupBit(m, g); bytes[b / 8] |= 1 << (b % 8); }
+  srSpi.beginTransaction(SPISettings(8000000, MSBFIRST, SPI_MODE0));
+  for (int i = SR_BITS / 8 - 1; i >= 0; i--) srSpi.transfer(bytes[i]);
+  srSpi.endTransaction();
+  digitalWrite(pin::SR_LATCH, HIGH); delayMicroseconds(1); digitalWrite(pin::SR_LATCH, LOW);
+  // G is active LOW: duty 1.0 -> ledc 0
+  ledcWrite(pin::SR_OE, o.muscles_enabled ? (uint32_t)((1.0f - o.fiber_duty) * 1023) : 1023);
 
   nails.setPixelColor(0, o.nail_rgb[0][0], o.nail_rgb[0][1], o.nail_rgb[0][2]);
   nails.setPixelColor(1, o.nail_rgb[1][0], o.nail_rgb[1][1], o.nail_rgb[1][2]);
@@ -215,6 +233,8 @@ void hal::write(const Outputs& o) {
 
 void hal::allOff() {
   digitalWrite(pin::PWM_OE, HIGH);
+  ledcWrite(pin::SR_OE, 1023);
+  digitalWrite(pin::SR_CLR, LOW); delayMicroseconds(2); digitalWrite(pin::SR_CLR, HIGH);
   ledcWrite(pin::FLASHLIGHT, 0); ledcWrite(pin::PELTIER, 0);
   nails.clear(); nails.show();
 }

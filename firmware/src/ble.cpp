@@ -119,6 +119,8 @@ void ble::publish(const Controller& c, const Inputs& in, const Outputs& o, const
   d["fault"] = c.fault_flags;
   d["pump"] = o.pump;
   d["pelt"] = (int)(o.peltier * 100);
+  int fib = 0; for (int m = 0; m < N_MUSCLES; m++) fib += o.fibers[m];
+  d["fib"] = fib;                    // fibers working right now (of 414)
   JsonArray z = d["z"].to<JsonArray>();
   for (int i = 0; i < N_ZONES; i++) z.add((int)fminf(100, in.touch_kpa[i] / limit::MAX_GRIP_KPA * 100));
   JsonArray e = d["emg"].to<JsonArray>();

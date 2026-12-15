@@ -1,61 +1,51 @@
-Section,Qty,Part,Example part / spec,Role,Est. unit USD,Est. total USD
-Control,1,ESP32-S3 dev board,ESP32-S3-DevKitC-1-N16R8,Main controller: BLE app link + Wi-Fi updates + 2 I2C buses,15,15
-Control,1,Spare ESP32-S3 board,ESP32-S3-DevKitC-1-N16R8,Bench testing / backup,15,15
-Drive,5,16-ch PWM driver,PCA9685 breakout (I2C 0x40-0x44),80 PWM channels: 18 solenoids + 54 nitinol motor units + 8 spare,15,75
-Drive,9,8-ch low-side MOSFET board,AO3400A logic-level N-MOSFET x8 (3.3 V gate),Switches nitinol + solenoid current (72 used),8,72
-Drive,72,Schottky diode,SS14 / 1N5819,Flyback protection (solenoids) and reverse protection,0.1,7.2
-Muscles,18,Mini push-pull solenoid,"5 V-6 V frame solenoid, 20x12x11 mm, ~5 mm stroke (e.g. JF-0530B class)",Soft-press stage on every tendon,4,72
-Muscles,60,Nitinol fiber (metres),Dynalloy Flexinol 0.002 in (0.05 mm) HT 90 °C or Toki BioMetal Fiber 50 µm,Motor units 1-2 (fast/fine): 18 muscles x 2 units x 5 fibers x 0.3 m + spare,2.5,150
-Muscles,25,Nitinol muscle wire (metres),Dynalloy Flexinol 0.004 in (0.10 mm) HT 90 °C,Motor unit 3 (strength): 18 muscles x 4 wires x 0.3 m + spare,2.5,62.5
-Muscles,10,Nitinol muscle wire 0.006 in (metres),Dynalloy Flexinol 0.006 in (0.15 mm) HT,Grip-heavy muscles (FDP / FPL),3.5,35
-Muscles,2,Superelastic nitinol strip,0.5 mm x 6 mm superelastic NiTi strip (300 mm),Flexure joints,20,40
-Muscles,1,Crimps + yokes kit,Brass crimp tubes 0.5/1.0 mm + printed yokes,Joins solenoid + nitinol on each tendon,15,15
-Sensing,3,8-ch 12-bit I2C ADC,TI ADS7128 on mini breakout (bus A 0x10-0x12),18 tendon position (Hall) channels + 6 spare,9,27
-Sensing,3,8-ch 12-bit I2C ADC,TI ADS7128 on mini breakout (bus B 0x10-0x12),18 nitinol bundle temperatures + 6 spare,9,27
-Sensing,18,Linear Hall sensor,TI DRV5055A1 (ratiometric) + 2 mm N52 magnet on each yoke,Tendon position feedback,1.5,27
-Sensing,1,Magnet assortment,2x1 mm N52 disc magnets (50 pcs),For Hall position sensing,10,10
-Sensing,18,10k NTC thermistor,0402/glass bead 10k B3950,Nitinol bundle temperature,0.5,9
-Sensing,3,Temperature sensor,TMP117 (bus B 0x48-0x4A),"Coolant, battery, Peltier hot side",6,18
-Touch,8,Barometric pressure sensor (touch),Bosch BMP390 bare + mini flex (cast in silicone),6 touch zones + 2 spare: fingertips + grip pads,6,48
-Touch,8,Bench touch sensor,FSR 402 short tail,Bench testing / fallback,7,56
-Touch,1,I2C multiplexer,TCA9548A (0x70) on palm plate,One channel per touch sensor (BMP390s share an address),7,7
-Feedback,6,Linear resonant actuator,10 mm coin LRA (e.g. Precision Microdrives C10-100),Forearm buzzers: one per touch zone,6,36
-Feedback,6,Haptic driver,TI DRV2605L breakout,Drives each LRA with strength + patterns,8,48
-Feedback,1,I2C multiplexer,TCA9548A (0x71),One channel per DRV2605L (fixed address 0x5A),7,7
-EMG,6,Dry-electrode EMG sensor,DFRobot SEN0240 (OYMotion) analog EMG,Reads his forearm muscles: no gel needed for daily wear,37,222
-EMG,1,Spare EMG sensor,DFRobot SEN0240,Spare / 7th channel,37,37
-Lights,4,Addressable RGB LED,SK6805-2020 (2 used + 2 spare),Nail lights,1,4
-Lights,1,Level shifter,74AHCT1G125,3.3 V -> 5 V data for nail LEDs,1,1
-Lights,2,High-power white LED,Cree XLamp XP-G3 (3.45 mm) on 10 mm star,Hidden flashlight (+1 spare),6,12
-Lights,1,Constant-current LED driver,PT4115 / AL8860 module set to 350 mA,Flashlight driver (PWM dim),5,5
-Cooling,1,Piezo micropump,Bartels mp6 + mp6-OEM driver,Near-silent coolant pump,250,250
-Cooling,2,Small Peltier module,"15x15 mm thermoelectric, 3-5 V, <=2 A",Chills coolant under heavy use (+1 spare),12,24
-Cooling,1,Peltier driver,DRV8871 or logic MOSFET + PWM,Peltier on/off/strength,6,6
-Cooling,1,Aluminium heat spreader,1 mm 6061 sheet ~80x60 mm + thermal pad,Silent hot-side heat dump on the cuff,12,12
-Cooling,1,Cold plate,Micro copper cold plate 15x15 mm (or printed channel on copper),Coolant-to-Peltier contact,15,15
-Cooling,1,Tubing set,1/16 in ID silicone + 0.5/1.0 mm PTFE + barbs + clamps,Coolant loop around every bundle,25,25
-Cooling,1,Phase-change wax,Rubitherm RT31 (or 30-32 °C paraffin) 100 g,Silent heat buffer,20,20
-Cooling,1,Coolant,70/30 distilled water / propylene glycol,Loop fluid,8,8
-Power,4,21700 Li-ion cell,Molicel P45B 4500 mAh,2S2P pack: 7.2 V 9 Ah,8,32
-Power,1,2S BMS,2S 10-15 A protection board with balancing,Pack protection,10,10
-Power,1,USB-C 2S charger,IP2326-based USB-C 2S charger board (15 W),Charging,12,12
-Power,1,Power monitor,INA226 breakout (bus B 0x45),"Battery %, current, power stats",8,8
-Power,1,5 V buck regulator,Pololu D36V50F5 (5 A),"LEDs, LRAs, EMG sensors, solenoid logic",25,25
-Power,1,Main fuse + holder,10 A blade fuse (mini),Pack short protection,5,5
-Power,1,Power switch,Latching pushbutton or slide 10 A,Main on/off,6,6
-Mechanical,4,Steel ball / RC ball link,1/4 in (6.35 mm) chrome steel ball,Thumb ball joint (+spares),2,8
-Mechanical,4,Steel ball,3/16 in (4.76 mm) chrome steel ball,Index knuckle ball joint (+spares),1.5,6
-Mechanical,1,M2 / M2.5 screw kit,Stainless button + countersunk,Assembly,12,12
-Mechanical,1,Threaded inserts,M2 / M2.5 brass heat-set,Printed parts,10,10
-Mechanical,1,Bowden housing,1.5 mm OD PTFE-lined housing (6 m),Tendons through the wrist,20,20
-Materials,1,PETG or nylon filament,1 kg (PETG) / PA12-CF optional,Structure,30,30
-Materials,1,TPU filament,95A 0.5 kg,Grip pads + cushion ring,20,20
-Materials,1,Clear resin parts,Clear/frosted resin (printed by service or resin printer),Nail caps + flashlight lens window,20,20
-Materials,1,Platinum silicone,Smooth-On Dragon Skin 10 Medium trial unit,Skin,35,35
-Materials,1,Silicone pigments,Smooth-On Silc Pig sampler,Skin colour match,30,30
-Materials,1,Soft silicone,Smooth-On Ecoflex 00-30 trial unit,Cushion ring + touch sensor potting,30,30
-Materials,1,Mold making,Mold Star 15 or printed molds + release,Skin molds,30,30
-Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40,40
-Wiring,1,Flex cable,0.5 mm pitch FFC 10-pin + connectors,Palm to cuff signal link,15,15
-Wiring,1,Perfboard / proto PCBs,Double-sided proto boards,Bench harness,15,15
-Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15,15
+Section,Qty,Part,Part number / spec,What it's for,Unit USD,Total USD,Vendor,Link,Notes
+Control,2,ESP32-S3 dev board,ESP32-S3-DevKitC-1 (N8R8 or N16R8),"Main controller + spare: Bluetooth app link, Wi-Fi updates",15.00,30.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=ESP32-S3-DEVKITC-1-N16R8,Search link; also at Mouser/Adafruit
+Muscles,22,"Nitinol fiber, 5 m pack",Dynalloy Flexinol 0.002 in (0.05 mm) LT,"414 fibers: 18 muscles x 23 fibers x 25 cm, plus spare",30.00,660.00,RobotShop,https://ca.robotshop.com/products/dynalloy-flexinol-002-lt-actuator-wire,CAD $41.54 per pack (about US$30). Ask Dynalloy for a bulk spool quote: much cheaper at this length
+Muscles,18,Mini push-pull solenoid 5 V,"Adafruit #2776 (3 mm throw, 80 g)",Soft-press stage on every muscle,4.46,80.28,Adafruit,https://www.adafruit.com/products/2776,10+ price
+Muscles,10,Superelastic nitinol wire (per foot),"0.5 mm superelastic NiTi, ASTM F2063",Finger flexure joints,0.99,9.90,eBay seller,https://www.ebay.com/itm/286359278651,Or McMaster super-elastic nitinol wire
+Drive,18,Power shift register,"TI TPIC6A595 (8 x 350 mA, SOIC-24)",Switches the 126 fiber groups (16 used + 2 spare),2.79,50.22,Texas Instruments,https://www.ti.com/product/TPIC6A595,TI direct price; Digi-Key carries TPIC6A595DWR too
+Drive,18,SOIC-24 to DIP adapter,Chip Quik PA0009,Lets you hand-solder the shift registers onto perfboard,5.29,95.22,Digi-Key,https://www.digikey.de/en/products/detail/chip-quik-inc/PA0009/5014725,
+Drive,2,16-ch PWM driver,Adafruit PCA9685 #815,Solenoid PWM (18 channels),14.95,29.90,Adafruit,https://www.adafruit.com/product/815,
+Drive,20,Logic-level N-MOSFET,AO3400A (SOT-23),Switches each solenoid (18 + 2 spare),0.40,8.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=AO3400A,Search link: any AO3400A listing works
+Drive,20,Schottky diode,SS14 / 1N5819,Solenoid flyback protection,0.15,3.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=SS14,Search link
+Sensing,6,8-ch ADC breakout,Adafruit ADS7830 #5836,"3 for tendon positions, 3 for fiber/coolant/battery temperatures",5.95,35.70,Adafruit,https://www.adafruit.com/product/5836,
+Sensing,18,Linear Hall sensor,TI DRV5055A1QDBZR,Tendon position feedback,0.84,15.12,Digi-Key,https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A1EDBZRQ1/10448320,
+Sensing,1,"Magnets, 100 pack",2 x 1 mm N52 disc,One on each tendon yoke for the Hall sensors,14.00,14.00,JC Magnetics,https://jc-magnetics.com/2mmx1mm-magnet-disc-N52,
+Sensing,24,10k NTC thermistor,"Eaton NRBG104F3950B1F (glass bead, 3950)",18 fiber bundles + coolant + battery + Peltier + spares,0.54,12.96,Digi-Key,https://www.digikey.com.mx/en/products/detail/eaton-electronics-division/NRBG104F3950B1F/15928010,10+ price
+Touch,8,Barometric pressure sensor,Adafruit BMP390 #4816,"6 touch zones + 2 spare, cast in silicone",10.95,87.60,Adafruit,https://www.adafruit.com/product/4816,
+Touch,2,I2C multiplexer,Adafruit TCA9548A #2717 (set to 0x72 / 0x73),"One for touch sensors, one for buzzers",6.95,13.90,Adafruit,https://www.adafruit.com/product/2717,Approximate price
+Feedback,6,LRA buzzer,"Vybronics VG1040003D (10 mm, 2 G)","Forearm buzzers, one per touch zone",6.03,36.18,Digi-Key,https://www.digikey.com.mx/en/products/detail/vybronics-inc/VG1040003D/10285886,
+Feedback,6,Haptic driver,Adafruit DRV2605L #2305,Drives each LRA with strength + patterns,7.95,47.70,Adafruit,https://www.adafruit.com/products/2305,
+EMG,7,Dry-electrode EMG sensor,DFRobot / OYMotion SEN0240,6 on his forearm + 1 spare,49.50,346.50,DFRobot,https://www.dfrobot.com/search-emg.html,
+Lights,4,Addressable RGB LED 2020,OPSCO SK6805-EC20 (2 x 2 mm),Nail lights (2 used + 2 spare),0.20,0.80,LCSC,https://www.lcsc.com/product-detail/C2890036.html,Approximate price; sold in small reels
+Lights,1,Level shifter,Adafruit 74AHCT125 #1787,3.3 V to 5 V data for the nail LEDs,1.50,1.50,Adafruit,https://www.adafruit.com/product/1787,Approximate price
+Lights,2,High-power white LED,Cree XLamp XP-G3 XPGDWT-01-0000-00ME3,Hidden flashlight (+1 spare),1.44,2.88,Digi-Key,https://www.digikey.com/en/products/detail/creeled-inc/XPGDWT-01-0000-00ME3/5994317,
+Lights,2,LED driver IC,"PT4115 (1.2 A buck, PWM dim)","Flashlight driver (+ 68 uH inductor, SS14, 0.33 ohm sense resistor)",0.50,1.00,Digi-Key,https://www.digikey.com/en/products/detail/evvo/PT4115/22482069,Approximate price
+Cooling,1,Piezo micropump,Bartels BP7 (or mp6),Near-silent coolant pump,86.00,86.00,Darwin Microfluidics,https://darwin-microfluidics.com/products/bartels-mp6-micropump,79 EUR (about US$86)
+Cooling,1,Micropump driver,Bartels mp-Lowdriver,Drives the pump from the 5 V rail,88.50,88.50,Darwin Microfluidics,https://darwin-microfluidics.com/products/mp-lowdriver-controller,
+Cooling,2,Peltier module 15 x 15 mm,"Same Sky (CUI) CP20147H (2 A, 3.8 V)",Chills coolant under heavy use (+1 spare),15.83,31.66,Digi-Key,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CP20147H/6217100,Approximate price
+Cooling,1,Peltier driver,Adafruit DRV8871 #3190,Peltier on/off/strength,7.50,7.50,Adafruit,https://www.adafruit.com/products/3190,
+Cooling,1,"Silicone tubing, 10 ft",1/16 in ID x 1/8 in OD,Coolant loop,6.40,6.40,US Plastic,https://www.usplastic.com/catalog/item.aspx?itemid=134741,
+Cooling,1,"PTFE tubing, 25 ft",Parker 1 mm ID x 3 mm OD,Liners for fiber bundles + Bowden housings through the wrist,50.19,50.19,Zoro,https://www.zoro.com/parker-tubing-1mm-id-ptfe-natural-25-ft-201-0300100-nt-25/i/G2241434,
+Cooling,1,"Phase-change wax, ~100 g",Paraffin melting 30-32 C (e.g. Rubitherm RT31),Silent heat buffer,20.00,20.00,Any supplier,,Generic: no single link
+Cooling,1,Aluminium sheet + thermal pads,"1 mm 6061, ~80 x 60 mm",Heat spreader on the cuff,15.00,15.00,Any supplier,,Generic: no single link
+Power,4,21700 Li-ion cell,Molicel P45B 4500 mAh,"2S2P pack: 7.2 V, 9 Ah",6.99,27.96,18650battery.com,https://18650battery.com/products/molicel-p45b-21700-4500mah-45a-battery,
+Power,1,2S BMS with balancing,2S 20 A protection board,Pack protection,12.00,12.00,Newegg,https://www.newegg.com/p/2S7-090G-01D93,Generic listing; any 2S 20 A balanced BMS
+Power,1,USB-C 2S charger board,5 V USB to 8.4 V boost charger (IP2326 type),Charging from any USB-C charger,11.33,11.33,Newegg,https://www.newegg.com/p/2S7-07JP-1JVV2,
+Power,1,Power monitor,Adafruit INA228 #5832,"Battery %, current, power stats",14.95,14.95,Adafruit,https://www.adafruit.com/product/5832,
+Power,1,5 V regulator,Pololu D36V50F5 (5.5 A),"LEDs, buzzers, EMG, solenoids, pump",34.95,34.95,Pololu,https://www.pololu.com/product/4091,
+Power,1,Fuse holder + 10 A fuse + latching switch,"Mini blade fuse, 10 A switch",Short protection + main power,10.00,10.00,Any supplier,,Generic: no single link
+Mechanical,1,"Chrome steel balls, 1/4 in (100)","Grade 52100, McMaster 9528K15",Thumb ball joint (+spares),12.00,12.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price (McMaster hides prices until checkout)
+Mechanical,1,"Chrome steel balls, 3/16 in (100)","Grade 52100, McMaster 9528K13",Index knuckle ball joint (+spares),10.00,10.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price
+Mechanical,1,Heat-set inserts M2 (100),CNC Kitchen M2 short,Printed parts,12.00,12.00,Prusa,https://www.prusa3d.com/product/heat-set-inserts-m2-short-100-pcs/,Approximate price
+Mechanical,1,Heat-set inserts M2.5 (100),CNC Kitchen M2.5 standard,Printed parts,12.00,12.00,Prusa,https://www.prusa3d.com/product/heat-set-inserts-m2-5-standard-100-pcs/,Approximate price
+Mechanical,1,Screw kit M2 / M2.5,Stainless button + countersunk,Assembly,12.00,12.00,Any supplier,,Generic: no single link
+Materials,2,PETG filament 1 kg,Polymaker PETG 1.75 mm,Structure,19.99,39.98,Staples,https://www.staples.com/polymaker-petg-filament-1-75mm-1kg-grey-pb05003/product_24795084,
+Materials,1,TPU filament 0.5 kg,95A TPU 1.75 mm,Grip pads + cushion ring,20.00,20.00,Any supplier,,Generic: no single link
+Materials,1,Platinum silicone,Smooth-On Dragon Skin 10 (trial unit),Lifelike skin,37.50,37.50,Smooth-On,https://shop.smooth-on.com/platinum-cure-silicone-rubber/dragon-skin-tade-series,
+Materials,1,Soft silicone,Smooth-On Ecoflex 00-30 (trial unit),Cushion ring + touch-sensor potting,32.99,32.99,Smooth-On,https://shop.smooth-on.com/platinum-cure-silicone-rubber/ecoflex-trade-series,
+Materials,1,Silicone pigments,Smooth-On Silc Pig 9-pack sampler,Skin color match,39.91,39.91,Smooth-On,https://shop.smooth-on.com/silc-pig-silicone-pigments,
+Materials,1,Clear resin parts,Clear/frosted resin print (service or resin printer),Nail caps + flashlight window,20.00,20.00,Any supplier,,Generic: no single link
+Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40.00,40.00,Any supplier,,Generic: no single link
+Wiring,1,Perfboard + headers,Double-sided proto boards,Shift-register + sensor boards,15.00,15.00,Any supplier,,Generic: no single link
+Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15.00,15.00,Any supplier,,Generic: no single link

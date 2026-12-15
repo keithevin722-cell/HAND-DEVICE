@@ -12,16 +12,33 @@ float Controller::indexSideLimit(float bend01) {
   return limit::INDEX_SIDE_MAX_DEG + (limit::INDEX_SIDE_BENT_DEG - limit::INDEX_SIDE_MAX_DEG) * bend01;
 }
 
-// Two-stage recruitment: 0..0.35 effort = solenoid only (soft), above that nitinol
-// units join one after another (fast fiber units first, strength unit last).
-void Controller::stage(float effort, bool gentle, float& solenoid, float unit[N_UNITS]) {
+// Two-stage recruitment: 0..0.35 effort = solenoid only (soft). Above that, nitinol fibers
+// are recruited one by one, up to all 23, like motor units in real muscle.
+void Controller::stage(float effort, bool gentle, float& solenoid, uint8_t& fibers) {
   effort = clampf(effort, 0, 1);
   const float SOFT = 0.35f;
   solenoid = clampf(effort / SOFT, 0, 1);
-  for (int u = 0; u < N_UNITS; u++) unit[u] = 0;
+  fibers = 0;
   if (gentle || effort <= SOFT) return;
-  float firm = (effort - SOFT) / (1 - SOFT);          // 0..1 across the three units
-  for (int u = 0; u < N_UNITS; u++) unit[u] = clampf(firm * N_UNITS - u, 0, 1);
+  float firm = (effort - SOFT) / (1 - SOFT);
+  fibers = (uint8_t)lroundf(firm * FIBERS_PER_MUSCLE);
+  if (fibers > FIBERS_PER_MUSCLE) fibers = FIBERS_PER_MUSCLE;
+}
+
+// Pick fiber groups that add up to exactly `fibers`: the 1- and 2-fiber groups give the
+// remainder, and k of the five 4-fiber groups are chosen by a rotating window so each
+// group rests in turn. Muscles are offset so they don't all swap at once.
+uint8_t Controller::groupMask(int fibers, uint32_t now_ms, int m) {
+  if (fibers <= 0) return 0;
+  if (fibers > FIBERS_PER_MUSCLE) fibers = FIBERS_PER_MUSCLE;
+  int k = fibers / 4, r = fibers % 4;
+  if (k > 5) k = 5;
+  uint8_t mask = 0;
+  if (r & 1) mask |= 1 << 0;
+  if (r & 2) mask |= 1 << 1;
+  int start = (int)((now_ms / ROTATE_MS + (uint32_t)m) % 5);
+  for (int i = 0; i < k; i++) mask |= 1 << (2 + (start + i) % 5);
+  return mask;
 }
 
 // Nail colour by pressure fraction: off -> blue -> green -> yellow -> red.
@@ -42,7 +59,7 @@ void Controller::pressureColor(float f, uint8_t rgb[3]) {
   rgb[0] = 255; rgb[1] = 30; rgb[2] = 20;
 }
 
-// 2S Li-ion resting-voltage curve (per pack), rough but good enough with the INA226 trend.
+// 2S Li-ion resting-voltage curve (per pack), rough but good enough with the INA228 current trend.
 float Controller::batteryPct2S(float v) {
   static const float V[] = {6.0f, 6.6f, 7.0f, 7.3f, 7.5f, 7.7f, 7.9f, 8.1f, 8.4f};
   static const float P[] = {0, 5, 15, 30, 45, 60, 75, 90, 100};
@@ -174,34 +191,41 @@ void Controller::step(const Inputs& in, Outputs& out) {
   const uint8_t closers[] = {FPL, OP_ROLL, OP_PULL, FPB_S, FPB_D, ADP_O, FDP, FDS, LUM};
   for (uint8_t m : closers) eff[m] = clampf(eff[m] + grip_effort_ * 0.6f, 0, 1);
 
-  float total_a = 0;
+  float total_fibers = 0, total_sol_a = 0;
+  bool moving = false;
   for (int m = 0; m < N_MUSCLES; m++) {
     // per-bundle temperature lock with hysteresis
     if (in.wire_c[m] >= limit::WIRE_CUTOFF_C) wire_lock_[m] = true;
     else if (in.wire_c[m] <= limit::WIRE_RESUME_C) wire_lock_[m] = false;
     if (wire_lock_[m]) fault_flags |= 0x01;
 
-    stage(eff[m], gentle || wire_lock_[m], out.solenoid[m], out.unit[m]);
+    stage(eff[m], gentle || wire_lock_[m], out.solenoid[m], out.fibers[m]);
 
-    // firm-stage timeout: nitinol can't hold forever, the solenoid takes over
-    bool firm = out.unit[m][0] > 0;
+    // firm-stage timeout: fibers can't hold forever, the solenoid takes over
+    bool firm = out.fibers[m] > 0;
     if (firm && firm_since_ms_[m] == 0) firm_since_ms_[m] = in.now_ms ? in.now_ms : 1;
     if (!firm) firm_since_ms_[m] = 0;
     if (firm && in.now_ms - firm_since_ms_[m] > limit::FIRM_STAGE_MAX_MS) {
-      for (int u = 0; u < N_UNITS; u++) out.unit[m][u] = 0;
+      out.fibers[m] = 0;
       out.solenoid[m] = 1;
     }
-    total_a += out.solenoid[m] * limit::SOLENOID_CURRENT_A;
-    for (int u = 0; u < N_UNITS; u++) total_a += out.unit[m][u] * limit::UNIT_CURRENT_A[u];
+    if (out.fibers[m] != last_fibers_[m]) moving = true;
+    last_fibers_[m] = out.fibers[m];
+    total_fibers += out.fibers[m];
+    total_sol_a += out.solenoid[m] * limit::SOLENOID_CURRENT_A;
   }
+  // full heating power while fibers are changing, reduced power once they hold
+  out.fiber_duty = moving ? 1.0f : limit::FIBER_HOLD_DUTY;
 
-  // ---------- power governor: shed load if over the total-current cap
-  float measured = in.battery_a > 0 ? in.battery_a : total_a;
+  // ---------- power governor: shed fibers if over the total-current cap
+  float est = total_sol_a + total_fibers * limit::FIBER_CURRENT_A * out.fiber_duty;
+  float measured = in.battery_a > 0 ? in.battery_a : est;
   if (measured > limit::TOTAL_CURRENT_A) {
     fault_flags |= 0x08;
     float s = limit::TOTAL_CURRENT_A / measured;
-    for (int m = 0; m < N_MUSCLES; m++) for (int u = 0; u < N_UNITS; u++) out.unit[m][u] *= s;
+    for (int m = 0; m < N_MUSCLES; m++) out.fibers[m] = (uint8_t)(out.fibers[m] * s);
   }
+  for (int m = 0; m < N_MUSCLES; m++) out.groups[m] = groupMask(out.fibers[m], in.now_ms, m);
 
   // ---------- nail lights (off in lifelike mode)
   if (!settings.lifelike && settings.nails) {
@@ -230,7 +254,7 @@ void Controller::step(const Inputs& in, Outputs& out) {
   // ---------- cooling
   float hottest = 0;
   bool firm_any = false;
-  for (int m = 0; m < N_MUSCLES; m++) { hottest = fmaxf(hottest, in.wire_c[m]); if (out.unit[m][0] > 0) firm_any = true; }
+  for (int m = 0; m < N_MUSCLES; m++) { hottest = fmaxf(hottest, in.wire_c[m]); if (out.fibers[m] > 0) firm_any = true; }
   out.pump = settings.cooling == 2 || firm_any || hottest > 45;
   if (settings.cooling != 0 && (in.coolant_c > 28 || hottest > 70))
     out.peltier = settings.cooling == 2 ? 1.0f : clampf((in.coolant_c - 26) / 6, 0.3f, 1.0f);

@@ -28,7 +28,9 @@ struct Inputs {             // one control tick of sensor data
 
 struct Outputs {
   float solenoid[N_MUSCLES];          // duty 0..1
-  float unit[N_MUSCLES][N_UNITS];     // duty 0..1
+  uint8_t fibers[N_MUSCLES];          // how many of the 23 fibers are recruited
+  uint8_t groups[N_MUSCLES];          // which of the 7 fiber groups are on (bit g = group g)
+  float fiber_duty = 1.0f;            // global shift-register OE duty (hold power)
   bool  muscles_enabled = true;       // drives PCA9685 OE
   uint8_t nail_rgb[2][3];             // thumb, index
   float buzz[N_ZONES];                // 0..1 intensity
@@ -62,13 +64,14 @@ class Controller {
 
   // exposed for tests
   static float indexSideLimit(float knuckle_bend01);
-  static void stage(float effort, bool gentle, float& solenoid, float unit[N_UNITS]);
+  static void stage(float effort, bool gentle, float& solenoid, uint8_t& fibers);
+  static uint8_t groupMask(int fibers, uint32_t now_ms, int muscle);
   static void pressureColor(float frac, uint8_t rgb[3]);
   static float batteryPct2S(float volts);
   Posture postureFromEmg(const float emg[N_EMG]) const;
   void allocate(const Posture& p, float effort[N_MUSCLES]) const;
   float gripEffort() const { return grip_effort_; }
-  bool unitLocked(int m) const { return wire_lock_[m]; }
+  bool fibersLocked(int m) const { return wire_lock_[m]; }
 
  private:
   float grip_effort_ = 0, grip_i_ = 0;
@@ -77,6 +80,7 @@ class Controller {
   uint32_t slip_until_ms_ = 0;
   bool wire_lock_[N_MUSCLES] = {};
   uint32_t firm_since_ms_[N_MUSCLES] = {};
+  uint8_t last_fibers_[N_MUSCLES] = {};
   uint32_t flash_on_ms_ = 0;
   bool flash_was_on_ = false;
   uint32_t panic_until_ms_ = 0;

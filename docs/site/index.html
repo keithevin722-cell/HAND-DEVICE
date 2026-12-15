@@ -36,7 +36,7 @@ svg.dev{width:100%;height:auto;display:block}
    <h1>Building a new thumb and index finger</h1>
    <p>A 3D-printed partial-hand device shaped from a mirror image of the other hand. It's held on by a palm plate and forearm cuff, and covered in color-matched silicone skin. It's being built so it can be powered by forearm muscle signals later on.</p>
    <div class="now"><b>Up next: measurements and scans</b><span class="mute">Segment lengths from the good hand, plus fit sizes from the other hand.</span></div>
-   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a> · <a href="#electronics" style="color:var(--blue);font-weight:600">Electronics</a> · <a href="app.html" style="color:var(--blue);font-weight:600">Open the companion app</a></p>
+   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a> · <a href="#electronics" style="color:var(--blue);font-weight:600">Electronics</a> · <a href="parts.html" style="color:var(--blue);font-weight:600">Parts list</a> · <a href="app.html" style="color:var(--blue);font-weight:600">Open the companion app</a></p>
   </div>
   <svg class="dev" viewBox="0 0 520 440" role="img" aria-label="Drawing of the device: forearm cuff, wrist hinge, palm plate, printed thumb and index finger beside three natural fingers">
    <defs>
@@ -306,25 +306,25 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <h2>All the electronics are designed, and the app works today</h2>
   <p class="mute">One ESP32-S3 controller in the forearm cuff runs everything. It reads his forearm muscles, drives every tendon push-pull, feels through the finger pads, and keeps every safety limit locked in.</p>
   <div class="kf">
-   <div><b>18</b><span>muscles, each a solenoid + 3 nitinol units</span></div>
-   <div><b>72</b><span>drive channels</span></div>
+   <div><b>18</b><span>muscles, each a solenoid + 23 nitinol fibers</span></div>
+   <div><b>126</b><span>fiber groups + 18 solenoid channels</span></div>
    <div><b>6</b><span>EMG sensors on his forearm</span></div>
    <div><b>6</b><span>touch zones + 6 forearm buzzers</span></div>
    <div><b>5–10 h</b><span>normal use per charge (65 Wh)</span></div>
   </div>
-  <a class="ewire" href="img/wiring.webp?v=20261215d" target="_blank" rel="noopener"><img src="img/wiring.webp?v=20261215d" alt="Wiring overview: battery and power on the left, ESP32-S3 in the middle, I2C buses to PWM drivers, ADCs, touch-sensor and buzzer multiplexers, muscles in the cuff, and sensors, nail LEDs and flashlight in the hand"></a>
+  <a class="ewire" href="img/wiring.webp?v=20261215f" target="_blank" rel="noopener"><img src="img/wiring.webp?v=20261215f" alt="Wiring overview: battery and power on the left, ESP32-S3 in the middle, I2C buses to PWM drivers, ADCs, touch-sensor and buzzer multiplexers, muscles in the cuff, and sensors, nail LEDs and flashlight in the hand"></a>
   <div class="etwo">
    <div>
-    <h3 style="margin:0">Parts budget: about $1,954</h3>
-    <ul class="ecost"><li><span>Solenoids + nitinol</span><div class="eb"><i style="width:100%"></i></div><b>$374</b></li><li><span>Cooling loop</span><div class="eb"><i style="width:96%"></i></div><b>$360</b></li><li><span>Muscle sensors (EMG)</span><div class="eb"><i style="width:69%"></i></div><b>$259</b></li><li><span>Filament, silicone, resin</span><div class="eb"><i style="width:52%"></i></div><b>$195</b></li><li><span>Muscle drivers</span><div class="eb"><i style="width:41%"></i></div><b>$154</b></li><li><span>Position + temperature</span><div class="eb"><i style="width:32%"></i></div><b>$118</b></li><li><span>Touch sensors</span><div class="eb"><i style="width:30%"></i></div><b>$111</b></li><li><span>Battery + power</span><div class="eb"><i style="width:26%"></i></div><b>$98</b></li><li><span>Buzzers</span><div class="eb"><i style="width:24%"></i></div><b>$91</b></li><li><span>Wiring</span><div class="eb"><i style="width:23%"></i></div><b>$85</b></li><li><span>Hardware</span><div class="eb"><i style="width:15%"></i></div><b>$56</b></li><li><span>Controller</span><div class="eb"><i style="width:8%"></i></div><b>$30</b></li><li><span>Nail lights + flashlight</span><div class="eb"><i style="width:6%"></i></div><b>$22</b></li></ul>
-    <p class="mute" style="font-size:13px">Estimated prices for premium parts. The full list with part numbers is in the repo.</p>
+    <h3 style="margin:0">Parts budget: about $2,317</h3>
+    <ul class="ecost"><li><span>Nitinol fiber + solenoids</span><div class="eb"><i style="width:100%"></i></div><b>$750</b></li><li><span>Muscle sensors (EMG)</span><div class="eb"><i style="width:46%"></i></div><b>$346</b></li><li><span>Cooling loop</span><div class="eb"><i style="width:41%"></i></div><b>$305</b></li><li><span>Filament, silicone, resin</span><div class="eb"><i style="width:25%"></i></div><b>$190</b></li><li><span>Fiber + solenoid drivers</span><div class="eb"><i style="width:25%"></i></div><b>$186</b></li><li><span>Battery + power</span><div class="eb"><i style="width:15%"></i></div><b>$111</b></li><li><span>Touch sensors</span><div class="eb"><i style="width:14%"></i></div><b>$102</b></li><li><span>Buzzers</span><div class="eb"><i style="width:11%"></i></div><b>$84</b></li><li><span>Position + temperature</span><div class="eb"><i style="width:10%"></i></div><b>$78</b></li><li><span>Wiring</span><div class="eb"><i style="width:9%"></i></div><b>$70</b></li><li><span>Hardware</span><div class="eb"><i style="width:8%"></i></div><b>$58</b></li><li><span>Controller</span><div class="eb"><i style="width:4%"></i></div><b>$30</b></li><li><span>Nail lights + flashlight</span><div class="eb"><i style="width:1%"></i></div><b>$6</b></li></ul>
+    <p class="mute" style="font-size:13px">Prices checked Dec 2026. <a href="parts.html">See every part with prices and buy links</a>.</p>
    </div>
    <div class="elinks">
     <h3 style="margin:0 0 8px">What's built</h3>
-    <p><b>Firmware:</b> grip control, two-stage drive, slip reflex, buzzers, lights, cooling and safety. The decision logic passes 150+ automated checks.</p>
+    <p><b>Firmware:</b> grip control, two-stage drive, slip reflex, buzzers, lights, cooling and safety. The decision logic passes 1,400+ automated checks.</p>
     <p><b>Companion app:</b> runs in Chrome on Android or a computer, and in the Bluefy browser on iPhone. <a href="app.html">Open the app</a> and tap Demo to try it now.</p>
     <p><b>Cuff and palm plate:</b> every bay is sized for the real parts. The final shapes come from his scans.</p>
-    <p><a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/electronics">Electronics + parts list</a> · <a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/firmware">Firmware</a></p>
+    <p><a href="parts.html">Parts list with links</a> · <a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/electronics">Electronics</a> · <a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/firmware">Firmware</a></p>
    </div>
   </div>
  </div>
@@ -422,7 +422,8 @@ const log=[
  ["Dec 15, 2026","Planned a two-stage drive: a solenoid on every tendon for soft presses, with nitinol joining in for more force. Added touch sensors in the finger pads, a slip reflex, and forearm buzzers so he can feel pressure."],
  ["Dec 15, 2026","Added color nail lights that show grip pressure, a hidden flashlight in the index fingertip, and plans for a Bluetooth companion app with settings and stats."],
  ["Dec 15, 2026","Gave the index knuckle its own mini swashplate so the finger swings side to side, capped at 30° each way by a physical stop and the firmware. Switched the fast muscle units to thin nitinol fiber."],
- ["Dec 15, 2026","Designed all of the electronics (18 muscles, 72 channels, wiring diagram and parts list), wrote the firmware, built the companion app, and modeled the forearm cuff and palm plate with bays for every part."]
+ ["Dec 15, 2026","Designed all of the electronics (18 muscles, 72 channels, wiring diagram and parts list), wrote the firmware, built the companion app, and modeled the forearm cuff and palm plate with bays for every part."],
+ ["Dec 15, 2026","Switched every muscle to 23 hair-thin nitinol fibers that switch on in groups: more grip heats more fibers, and the groups take turns so none overheat. Added a full parts list with prices and buy links."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
