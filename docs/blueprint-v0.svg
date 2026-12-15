@@ -77,17 +77,24 @@
 <text x="399.0" y="1002.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">→ differential pull rolls the thumb</text>
 <text x="399.0" y="1020.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Ball socket ⌀6.35 (1/4" steel ball)</text>
 <text x="399.0" y="1038.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Thickness 4.5</text>
-<text x="720.0" y="865.0" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Thumb base · side view</text>
-<rect x="720.0" y="1013.0" width="324.0" height="27.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
-<rect x="828.0" y="941.0" width="108.0" height="72.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
-<circle cx="882.0" cy="914.4" r="28.6" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
-<line x1="720.0" y1="1062" x2="1044.0" y2="1062" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
-<text x="882.0" y="1057.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 36 flange</text>
-<line x1="1060.0" y1="941.0" x2="1060.0" y2="1040.0" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
-<text x="1066.0" y="994.5" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">11</text>
-<text x="1084.0" y="931.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Steel ball stud (stand-in shown)</text>
-<text x="1084.0" y="949.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">12 PTFE-liner holes ⌀2.4 in flange</text>
-<text x="1084.0" y="967.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">4 × M2.5 screws to palm plate</text>
+<text x="600.0" y="885.0" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Thumb base · side section</text>
+<rect x="600.0" y="1033.0" width="360.0" height="27.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M676.5 1033.0 L726.0 997.0 L726.0 961.0 L834.0 961.0 L834.0 997.0 L883.5 1033.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<circle cx="780.0" cy="934.4" r="28.6" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M690.0 1060.0 L717.0 1038.4 L717.0 1042.2 Q780.0 996.8 843.0 1042.2 L843.0 1038.4 L870.0 1060.0" fill="#ffb27a" fill-opacity=".18" stroke="#ffb27a" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="600.0" y1="1086" x2="960.0" y2="1086" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="780.0" y="1081.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 40 flange</text>
+<line x1="717.0" y1="1114" x2="843.0" y2="1114" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="780.0" y="1109.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 14 pocket</text>
+<line x1="976.0" y1="1019.5" x2="976.0" y2="1060.0" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="982.0" y="1043.8" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">4.5 deep</text>
+<text x="1060.0" y="941.0" font-size="13" font-weight="700" text-anchor="start" fill="#ffb27a">Underside relief pocket (orange):</text>
+<text x="1060.0" y="959.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">clears the bony point, no pressure on it</text>
+<text x="1060.0" y="977.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Countersunk opening, 3 mm flare, domed top</text>
+<text x="1060.0" y="995.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Groove around it for a soft cushion ring</text>
+<text x="1060.0" y="1013.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Size and position are placeholders: measure the bump</text>
+<text x="1060.0" y="1043.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">12 PTFE-liner holes ⌀2.4 at R13.2 / R16.2</text>
+<text x="1060.0" y="1061.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">4 × M2.5 countersunk screws to palm plate</text>
 <rect x="970" y="1190" width="400" height="100" fill="none" stroke="#e8f1fb" stroke-width="1.5"/>
 <text x="984.0" y="1218.0" font-size="16" font-weight="700" text-anchor="start" fill="#ffffff">HAND-DEVICE · Draft parts v0</text>
 <text x="984.0" y="1240.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Units: mm · Scale: 9 px = 1 mm on screen</text>

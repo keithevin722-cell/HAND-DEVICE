@@ -72,17 +72,31 @@ def swashplate(cx, cy):
     text(cx + r + 24, cy + 78, f"Thickness {swash_t}", 12, fill=DIM)
 
 def thumb_base(x, y):
-    text(x, y - 175, "Thumb base · side view", 18, w=700)
-    fw, ft, pw, ph = (swash_d + 6) * S, 3 * S, 12 * S, 11 * S
-    add(f'<rect x="{x:.1f}" y="{y-ft:.1f}" width="{fw:.1f}" height="{ft:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
-    px = x + fw / 2 - pw / 2
-    add(f'<rect x="{px:.1f}" y="{y-ft-ph+ft:.1f}" width="{pw:.1f}" height="{ph-ft:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
-    add(f'<circle cx="{x+fw/2:.1f}" cy="{y-ph-ball/2*S+2:.1f}" r="{ball/2*S:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
-    hdim(x, x + fw, y + 22, f"⌀ {swash_d+6} flange")
-    vdim(x + fw + 16, y - ph, y, "11")
-    text(x + fw + 40, y - ph - 10, "Steel ball stud (stand-in shown)", 12, fill=DIM)
-    text(x + fw + 40, y - ph + 8, "12 PTFE-liner holes ⌀2.4 in flange", 12, fill=DIM)
-    text(x + fw + 40, y - ph + 26, "4 × M2.5 screws to palm plate", 12, fill=DIM)
+    text(x, y - 175, "Thumb base · side section", 18, w=700)
+    fl, ft, pw, ph = 40, 3, 12, 11
+    relief_d, depth, flare = 14, 4.5, 3
+    fw = fl * S
+    cx = x + fw / 2
+    # flange + tapered post
+    add(f'<rect x="{x:.1f}" y="{y-ft*S:.1f}" width="{fw:.1f}" height="{ft*S:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
+    cone = (relief_d + 2*flare + 3) * S / 2
+    add(f'<path d="M{cx-cone:.1f} {y-ft*S:.1f} L{cx-pw*S/2:.1f} {y-(depth+2.5)*S:.1f} L{cx-pw*S/2:.1f} {y-ph*S:.1f} L{cx+pw*S/2:.1f} {y-ph*S:.1f} L{cx+pw*S/2:.1f} {y-(depth+2.5)*S:.1f} L{cx+cone:.1f} {y-ft*S:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
+    add(f'<circle cx="{cx:.1f}" cy="{y-ph*S-ball/2*S+2:.1f}" r="{ball/2*S:.1f}" fill="none" stroke="{LN}" stroke-width="1.6"/>')
+    # relief pocket (hidden lines): flared opening, straight wall, dome top
+    o, r = (relief_d/2 + flare) * S, relief_d/2 * S
+    wall_top = y - (depth - relief_d*0.18) * S
+    add(f'<path d="M{cx-o:.1f} {y:.1f} L{cx-r:.1f} {y-flare*0.8*S:.1f} L{cx-r:.1f} {wall_top:.1f} Q{cx:.1f} {y-(depth+relief_d*0.18)*S:.1f} {cx+r:.1f} {wall_top:.1f} L{cx+r:.1f} {y-flare*0.8*S:.1f} L{cx+o:.1f} {y:.1f}" fill="#ffb27a" fill-opacity=".18" stroke="#ffb27a" stroke-width="1.4" stroke-dasharray="5 3"/>')
+    hdim(x, x + fw, y + 26, f"⌀ {fl} flange")
+    hdim(cx - r, cx + r, y + 54, f"⌀ {relief_d} pocket")
+    vdim(x + fw + 16, y - depth*S, y, f"{depth} deep")
+    tx = x + fw + 100
+    text(tx, y - ph*S - 20, "Underside relief pocket (orange):", 13, w=700, fill="#ffb27a")
+    text(tx, y - ph*S - 2, "clears the bony point, no pressure on it", 12, fill=DIM)
+    text(tx, y - ph*S + 16, f"Countersunk opening, {flare} mm flare, domed top", 12, fill=DIM)
+    text(tx, y - ph*S + 34, "Groove around it for a soft cushion ring", 12, fill=DIM)
+    text(tx, y - ph*S + 52, "Size and position are placeholders: measure the bump", 12, fill=DIM)
+    text(tx, y - ph*S + 82, "12 PTFE-liner holes ⌀2.4 at R13.2 / R16.2", 12, fill=DIM)
+    text(tx, y - ph*S + 100, "4 × M2.5 countersunk screws to palm plate", 12, fill=DIM)
 
 W, H = 1400, 1320
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Archivo, Arial, sans-serif">')
@@ -93,7 +107,7 @@ add(f'<rect x="16" y="16" width="{W-32}" height="{H-32}" fill="none" stroke="{LN
 finger(70, 190, index, "Index finger · side view")
 finger(70, 560, thumb, "Thumb · side view")
 swashplate(240, 960)
-thumb_base(720, 1040)
+thumb_base(600, 1060)
 # title block
 tx, ty = W - 430, H - 130
 add(f'<rect x="{tx}" y="{ty}" width="400" height="100" fill="none" stroke="{LN}" stroke-width="1.5"/>')

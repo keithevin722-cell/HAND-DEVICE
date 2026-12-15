@@ -212,7 +212,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
    </figure>
    <ul>
     <li><b>In the animation:</b> the index finger curls and straightens on its flexure joints. The thumb circles and rolls on the swashplate, then curls its tip.</li>
-    <li><b>Thumb</b> sits on the swashplate, which tilts and rolls on a 1/4" steel ball. The 12 tendons below it run to the forearm muscles.</li>
+    <li><b>Thumb</b> sits on the swashplate, which tilts and rolls on a 1/4" steel ball. The thumb base has a cushioned relief pocket underneath, so it never presses on the bony point on his hand. The 12 tendons below it run to the forearm muscles.</li>
     <li><b>Index finger</b> has three segments joined by nitinol flexure strips. Each one has a pull tendon (orange) and a return tendon (blue).</li>
     <li>Every finger segment is hollow, with guide tubes for the tendons and a center channel for wiring and coolant.</li>
     <li>Fingertips have a nail bed and fingerprint ridges. The other segments have a pocket on the palm side for a soft grip pad.</li>
@@ -275,7 +275,8 @@ const log=[
  ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."],
  ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."],
  ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."],
- ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."]
+ ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."],
+ ["Dec 15, 2026","Added a countersunk relief pocket under the thumb base. It sits over the bony point on his hand so nothing presses on it, with a groove for a soft cushion ring around it."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');

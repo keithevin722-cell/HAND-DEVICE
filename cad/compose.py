@@ -64,7 +64,7 @@ sheet("index_distal", "Index · fingertip", [("back", "Back: nail bed"), ("palm"
 sheet("thumb_proximal", "Thumb · proximal segment", finger_views, "32 mm · mounts on the swashplate · push-pull tendon tubes")
 sheet("thumb_distal", "Thumb · tip", [("back", "Back: nail bed"), ("palm", "Pad: fingerprint ridges"), ("cut", "Cutaway: tendon anchor pocket")], "28 mm · rounded tip")
 sheet("swashplate", "Swashplate", [("top", "Top: numbered points 1-12"), ("bottom", "Underside: stiffening ribs"), ("cut", "Cutaway: ball socket, angled holes")], "30 mm · two tendon rings · holes tilted ±12° for thumb roll · snap-fit ball cup")
-sheet("thumb_base", "Thumb base", [("top", "Top: ball stud, gussets"), ("bottom", "Underside: countersunk screws"), ("cut", "Cutaway: insert pocket, liner holes")], "Mounts to the palm plate · 12 PTFE liner holes · 1/4\" steel ball")
+sheet("thumb_base", "Thumb base", [("top", "Top: ball stud, gussets"), ("bottom", "Underside: relief pocket over the bony point"), ("cut", "Cutaway: relief pocket, insert pocket")], "Mounts to the palm plate · countersunk relief clears the bony point · 12 PTFE liner holes · 1/4\" steel ball")
 
 a = crop(Image.open(f"{RAW}/assembly.png"))
 a.thumbnail((1800, 1100))

@@ -33,6 +33,16 @@ flex_l      = 8;
 core_d      = 3.0;   // center wiring / coolant pass-through
 pad_depth   = 0.7;   // pocket for TPU grip pad
 
+/* [Thumb base underside relief: clears the bony point on his hand] */
+relief_d      = 14;    // pocket diameter at its deepest (placeholder, measure the bump + 3 mm)
+relief_depth  = 4.5;   // how far the point sticks out + ~1.5 mm clearance (placeholder)
+relief_flare  = 3;     // countersink flare at the opening, so there's no hard edge
+relief_offset = [0,0]; // move the pocket to sit over the point (x, y)
+cushion_w     = 1.4;   // groove for a soft silicone/foam ring around the opening
+
+base_ring  = [16.2, 13.2];  // thumb base tendon-hole rings (outside the relief pocket)
+base_flange = 40;
+
 /* [Swashplate] */
 swash_d  = 30;
 swash_t  = 4.5;
@@ -173,17 +183,28 @@ module swashplate() {
 module thumb_base(show_ball=true) {
   color(PRINT) difference() {
     union() {
-      hull() { cylinder(d=swash_d+6, h=2.4); translate([0,0,0.6]) cylinder(d=swash_d+7, h=1.2); }
+      hull() { cylinder(d=base_flange-1, h=2.4); translate([0,0,0.6]) cylinder(d=base_flange, h=1.2); }
       cylinder(d=12, h=10.5);
-      cylinder(d1=18, d2=12, h=5);
+      cylinder(d1=relief_d+2*relief_flare+3, d2=12, h=relief_depth+2.5);
       for (a=[30:60:330]) rotate([0,0,a]) translate([5.5,-0.8,2.4]) rotate([0,-90,0]) rotate([0,0,0]) linear_extrude(1.6) polygon([[0,0],[6.5,0],[0,7]]);
       translate([0,0,10.5]) cylinder(d1=6, d2=3.4, h=2.2);
     }
     for (r=[0:1]) for (i=[0:ring_n-1]) rotate([0,0,i*360/ring_n + r*(180/ring_n)])
-      translate([ring_r[r]+2.2,0,-1]) { cylinder(d=2.4, h=5, $fn=24); translate([0,0,2.6]) cylinder(d1=2.4, d2=3.6, h=0.9, $fn=24); }
-    for (a=[0:90:270]) rotate([0,0,a+45]) translate([(swash_d+6)/2-2.4,0,-1]) { cylinder(d=2.7, h=6, $fn=24); translate([0,0,2.2]) cylinder(d1=2.7, d2=5, h=1.3, $fn=24); }
+      translate([base_ring[r],0,-1]) { cylinder(d=2.4, h=5, $fn=24); translate([0,0,2.6]) cylinder(d1=2.4, d2=3.6, h=0.9, $fn=24); }
+    for (a=[0:90:270]) rotate([0,0,a+45]) translate([base_flange/2-2.6,0,-1]) { cylinder(d=2.7, h=6, $fn=24); translate([0,0,2.2]) cylinder(d1=2.7, d2=5, h=1.3, $fn=24); }
     translate([0,0,-1]) cylinder(d=core_d, h=20);
     translate([0,0,8]) cylinder(d=3.2, h=8, $fn=24);
+    // underside relief: countersunk, dome-topped pocket over the bony point
+    translate([relief_offset[0], relief_offset[1], 0]) {
+      translate([0,0,-0.01]) cylinder(d1=relief_d+2*relief_flare, d2=relief_d, h=relief_flare*0.8, $fn=64);
+      cylinder(d=relief_d, h=relief_depth - relief_d*0.18, $fn=64);
+      translate([0,0,relief_depth - relief_d*0.18]) scale([1,1,0.36]) sphere(d=relief_d, $fn=64);
+      // cushion ring groove around the opening
+      translate([0,0,-0.01]) difference() {
+        cylinder(d=relief_d+2*relief_flare+0.8+2*cushion_w, h=0.9, $fn=64);
+        cylinder(d=relief_d+2*relief_flare+0.8, h=2, center=true, $fn=64);
+      }
+    }
   }
   if (show_ball) color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
 }
@@ -209,7 +230,7 @@ module thumb_unit(tilt=22) {
       translate([0,0,thumb_prox[0]+0.6]) rotate([-16,0,0]) segment(thumb_dist, true);
     }
   }
-  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2)
+  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=base_ring[r])
     tendon_line([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E);
 }
 
@@ -233,7 +254,7 @@ module thumb_unit_s(tilt=22) {
       flexj(thumb_prox[0]+0.4, thumb_prox[2], 14) P("thumb_distal");
     }
   }
-  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2)
+  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=base_ring[r])
     tendon_line([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E);
 }
 module assembly() {
@@ -267,7 +288,7 @@ module animate_scene(t) {
       }
     }
     // the tendons on the side the plate tilts toward are pulling
-    for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2, d=abs(((a - az + 540) % 360) - 180))
+    for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=base_ring[r], d=abs(((a - az + 540) % 360) - 180))
       tendon_a([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E, d < 60);
   }
   // index finger

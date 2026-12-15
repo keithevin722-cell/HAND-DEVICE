@@ -60,6 +60,12 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 - Alternatives considered: 6 cables with 2 per point (more friction and space), and push-pull rods with rockers in the cuff (push cables buckle and add friction at the wrist).
 
 
+### Thumb base relief pocket
+- The underside of the thumb base has a **countersunk, dome-topped relief pocket** that sits over the bony point on his hand, so there's **no direct pressure** on it.
+- The flared opening (no hard edge) plus a groove for a **soft silicone or foam cushion ring** spreads the load around the point instead of onto it.
+- The size (`relief_d`, `relief_depth`) and position (`relief_offset`) are placeholders in `cad/hand_device.scad`. Set them from the measurements (see `docs/measurements.md`).
+- The base's tendon holes moved out to R13.2 / R16.2 and the flange grew to ⌀40 to clear the pocket.
+
 ## Index finger
 
 - Three segments with **superelastic nitinol flexures** in place of hinge pins: silent, smooth, springs back.
