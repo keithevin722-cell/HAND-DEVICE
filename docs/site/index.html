@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +95,99 @@ ol.st{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-colum
 </section>
 
 <style>
+.cpt h2{margin-bottom:.2em}
+svg.concept{width:100%;height:auto;display:block;margin-top:18px}
+.concept text{font-size:14px;font-weight:600;fill:var(--ink)}
+.concept .s{font-weight:400;fill:var(--mute);font-size:13px}
+.concept .w{fill:#fff}
+.concept .ld{stroke:var(--mute);stroke-width:1.2;fill:none}
+.cwrap{overflow-x:auto}
+.cwrap svg{min-width:640px}
+</style>
+<section class="band cpt">
+ <div class="wrap">
+  <h2>Forearm muscles drive the new thumb and finger</h2>
+  <p class="mute">Concept, not final. Thin nitinol muscle wires in the forearm cuff work in pairs like real muscles. They pull through cables in the wrist to a thumb that can tilt and roll in any direction. A quiet liquid loop keeps the wires cool.</p>
+  <div class="cwrap">
+<svg class="concept" viewBox="0 0 960 470" font-family="Archivo, system-ui, sans-serif" role="img" aria-label="Design concept: forearm cuff with nitinol muscle wires in antagonist pairs, liquid cooling loop with piezo pump, Peltier and wax buffer, Bowden cables through the wrist to a swashplate thumb and a flexure index finger">
+ <defs>
+  <linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a73"/><stop offset="1" stop-color="#1d3557"/></linearGradient>
+  <linearGradient id="pr" x1="0" x2="1"><stop offset="0" stop-color="#ff8a45"/><stop offset="1" stop-color="#e5560a"/></linearGradient>
+ </defs>
+ 
+
+ <!-- forearm cuff -->
+ <rect x="30" y="150" width="470" height="170" rx="40" fill="url(#cuff)"/>
+ <!-- heat spreader fins on top -->
+ <g fill="#9aa4ae">
+  <rect x="300" y="128" width="170" height="22" rx="4"/>
+  <rect x="306" y="112" width="8" height="20" rx="2"/><rect x="326" y="112" width="8" height="20" rx="2"/><rect x="346" y="112" width="8" height="20" rx="2"/><rect x="366" y="112" width="8" height="20" rx="2"/><rect x="386" y="112" width="8" height="20" rx="2"/><rect x="406" y="112" width="8" height="20" rx="2"/><rect x="426" y="112" width="8" height="20" rx="2"/><rect x="446" y="112" width="8" height="20" rx="2"/>
+ </g>
+ <!-- coolant loop -->
+ <path d="M80 180 H470 V290 H80 Z" fill="none" stroke="#2ec4b6" stroke-width="5" stroke-dasharray="2 0" opacity=".9"/>
+ <!-- nitinol antagonist pairs -->
+ <g stroke-width="3" stroke-linecap="round">
+  <line x1="100" y1="205" x2="455" y2="205" stroke="#ff6a13"/><line x1="100" y1="215" x2="455" y2="215" stroke="#7fb3ff"/>
+  <line x1="100" y1="232" x2="455" y2="232" stroke="#ff6a13"/><line x1="100" y1="242" x2="455" y2="242" stroke="#7fb3ff"/>
+  <line x1="100" y1="259" x2="455" y2="259" stroke="#ff6a13"/><line x1="100" y1="269" x2="455" y2="269" stroke="#7fb3ff"/>
+ </g>
+ <!-- pump, peltier, wax, battery -->
+ <circle cx="80" cy="235" r="18" fill="#2ec4b6"/><text x="70" y="240" class="w" style="font-size:12px">P</text>
+ <rect x="372" y="152" width="40" height="24" rx="3" fill="#e9eef3" stroke="#141a21"/>
+ <rect x="150" y="288" width="90" height="22" rx="6" fill="#f2d16b"/>
+ <rect x="270" y="288" width="110" height="22" rx="6" fill="#0f1f35" stroke="#7fb3ff"/>
+
+ <!-- wrist + bowden cables -->
+ <rect x="498" y="195" width="34" height="80" rx="10" fill="#0f1f35"/>
+ <g fill="none" stroke="#c9d2db" stroke-width="3"><path d="M455 215 C530 210 560 200 610 205"/><path d="M455 242 C530 240 570 230 640 222"/><path d="M455 269 C530 270 560 260 610 258"/></g>
+
+ <!-- palm plate + natural fingers -->
+ <path d="M540 180 Q560 140 620 130 L800 140 Q830 220 800 330 L560 330 Q530 280 540 180 Z" fill="#e9c5a6"/>
+ <path d="M540 180 Q560 140 620 130 L690 132 L680 330 L560 330 Q530 280 540 180 Z" fill="url(#cuff)" opacity=".95"/>
+ <g fill="#e9c5a6">
+  <rect x="800" y="148" width="140" height="34" rx="17"/>
+  <rect x="806" y="196" width="128" height="32" rx="16"/>
+  <rect x="800" y="244" width="100" height="28" rx="14"/>
+ </g>
+ <!-- printed index with flexures -->
+ <g fill="url(#pr)"><rect x="790" y="106" width="58" height="32" rx="12"/><rect x="854" y="106" width="48" height="32" rx="12"/><rect x="908" y="108" width="42" height="28" rx="14"/></g>
+ <g fill="#cfd6dd"><rect x="847" y="114" width="8" height="16" rx="2"/><rect x="901" y="114" width="8" height="16" rx="2"/></g>
+ <!-- swashplate thumb -->
+ <circle cx="612" cy="300" r="14" fill="#c0c7cf" stroke="#141a21"/>
+ <ellipse cx="612" cy="300" rx="34" ry="9" fill="none" stroke="#ff6a13" stroke-width="4" transform="rotate(-25 612 300)"/>
+ <g stroke="#141a21" stroke-width="2.5"><line x1="586" y1="320" x2="575" y2="262"/><line x1="640" y1="292" x2="640" y2="240"/><line x1="600" y1="285" x2="610" y2="230"/></g>
+ <g transform="rotate(35 612 300)" fill="url(#pr)"><rect x="596" y="318" width="34" height="56" rx="14"/><rect x="598" y="378" width="30" height="42" rx="14"/></g>
+
+ <!-- labels -->
+ <g class="ld">
+  <line x1="420" y1="112" x2="540" y2="60"/><line x1="392" y1="152" x2="392" y2="80"/>
+  <line x1="80" y1="217" x2="40" y2="100"/>
+  <line x1="200" y1="210" x2="170" y2="80"/>
+  <line x1="195" y1="310" x2="170" y2="380"/><line x1="325" y1="310" x2="330" y2="380"/>
+  <line x1="120" y1="290" x2="90" y2="424"/>
+  <line x1="515" y1="275" x2="470" y2="420"/>
+  <line x1="820" y1="106" x2="760" y2="40"/><line x1="905" y1="112" x2="905" y2="70"/>
+  <line x1="650" y1="300" x2="720" y2="400"/>
+  <line x1="870" y1="230" x2="870" y2="300"/>
+ </g>
+ <text x="545" y="56">Heat spreader</text><text x="545" y="72" class="s">silent, no fan</text>
+ <text x="300" y="60">Peltier</text><text x="300" y="76" class="s">only under heavy use</text>
+ <text x="20" y="80">Piezo pump</text><text x="20" y="96" class="s">near silent</text>
+ <text x="130" y="44">Nitinol muscle wires</text><text x="130" y="60" class="s">thin, in antagonist pairs</text>
+ <text x="130" y="396">Wax buffer</text><text x="130" y="412" class="s">soaks up bursts</text>
+ <text x="300" y="396">Battery + controller</text><text x="300" y="412" class="s">EMG in, PWM out</text>
+ <text x="20" y="440" class="s">teal loop = coolant around every wire</text>
+ <text x="400" y="436">Bowden cables</text><text x="400" y="452" class="s">through the wrist</text>
+ <text x="700" y="34">Printed index</text><text x="850" y="62" class="s">nitinol flexures</text>
+ <text x="690" y="420">Swashplate thumb</text><text x="690" y="436" class="s">ball joint + 3 rods</text>
+ <text x="830" y="320">His own fingers</text>
+</svg>
+
+  </div>
+ </div>
+</section>
+
+<style>
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .log{list-style:none;padding:0;margin:0}
@@ -141,7 +234,8 @@ const stages=[
 const log=[
  ["Dec 12, 2026","Project started. Planned the design: a mirrored shape, palm plate with forearm cuff, silicone skin, and room for muscle-signal control later."],
  ["Dec 12, 2026","Set up the project files and a measurements sheet."],
- ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."]
+ ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."],
+ ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
