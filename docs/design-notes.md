@@ -81,6 +81,47 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 - **One servo** for strong grip (details later).
 - **Bowden cables** carry the pull through the wrist, so wrist bending doesn't change the tendon lengths.
 
+## Two-stage drive: solenoid + nitinol on every tendon
+
+Like real muscle, small fast fibers handle gentle work and big strong fibers join for force.
+
+- **Every nitinol bundle gets a solenoid partner:** a soft-iron core (430 stainless, so it won't rust in the coolant loop) inside a coil, in the forearm cuff.
+- **They're joined side by side (in parallel)** at a small yoke where the tendon starts, so their forces **add**. In series, the solenoid would just stretch the cool nitinol.
+- **Stage 1 (soft):** the solenoid alone handles light presses, like touching a screen, holding paper or a gentle pinch. Instant, silent, and no heat in the wire.
+- **Stage 2 (firm):** when more force is needed, the nitinol sub-bundles are recruited one by one (motor-unit style) on top of the solenoid.
+- **Push-pull still applies:** each antagonist (return) tendon gets the same solenoid + nitinol pair.
+- **Free position sensing:** the coil's inductance changes as the core moves, so the controller knows where each tendon is.
+- Pulse the solenoid (PWM) at low holding power once it's in place, to limit coil heat.
+- Shield the coils and keep them away from the EMG electrodes (magnetic noise).
+
+## Touch sensors in the fingers
+
+- **Locations:** the index fingertip pad, the thumb tip pad, and the grip pads on every segment (index proximal and middle, thumb proximal). About 6 zones, with room for more.
+- **Sensor options:**
+  - **FSRs** (thin force-sensitive resistors): simple and cheap, good to start with.
+  - **MEMS barometric sensors cast in silicone:** much more sensitive and natural-feeling, and they can detect slip vibration. Upgrade path.
+- They sit under the TPU grip pads and the silicone skin, wired through the center channel.
+
+## Control loop
+
+1. His **EMG** sets the target, meaning how hard he wants to press.
+2. The **solenoid** presses first, and the **touch sensors** read the real force.
+3. Below target: more solenoid. Past the solenoid's limit: **recruit nitinol** sub-bundles.
+4. Above target: back off (nitinol first, then solenoid). The antagonists help release.
+5. **Slip reflex:** if the sensors detect sliding (vibration or a sudden force drop), grip tightens automatically.
+6. Safety limits: a maximum grip force, wire temperature cutoffs, and a timeout on stage 2.
+
+## Touch feedback: buzzers on the forearm
+
+So he can **feel** what the fingers feel.
+
+- **Multiple small vibration motors** (coin ERMs, or LRAs for crisper feel) inside the forearm cuff, against the skin with soft padding.
+- **One buzzer per touch zone,** laid out on the forearm in the same arrangement as the fingers. Thumb zones on the thumb side, index zones beside them, tip buzzers closest to the wrist. His brain learns the map quickly.
+- **Intensity follows pressure:** a light touch is a faint buzz, a hard grip is strong.
+- **Patterns for events:** a quick double pulse means slip detected, a long pulse means grip locked or holding, and a distinct pattern means overheat or low battery.
+- Driven from the same controller (PWM through small driver chips, e.g. DRV2605 for LRAs).
+- Keep them away from the EMG electrodes. Vibration can show up as noise, so the firmware can pause the buzz for a few ms while sampling EMG.
+
 ## Cooling: silent liquid loop
 
 - Each wire runs in a thin tube of coolant (water + glycol, or a dielectric fluid).
@@ -111,3 +152,4 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 4. Cooling loop (pump, then wax, then Peltier)
 5. Silicone skin
 6. EMG control
+7. Solenoid stage, touch sensors and forearm buzzers (sensors and buzzers can be tested early on the bench)

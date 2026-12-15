@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, touch sensing with forearm buzzer feedback, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +189,57 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
 </section>
 
 <style>
+.touch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.touch .wrap{grid-template-columns:minmax(0,1fr)}}
+.loop{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.loop li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;background:var(--band);border-radius:10px;padding:10px 12px}
+.loop b.k{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--or);color:#1a0c02}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.stage div{border-radius:10px;padding:12px;border:1px solid var(--line)}
+.stage div b{display:block;font-size:18px}
+.buzz{width:100%;height:auto;display:block;margin-top:12px}
+.buzz text{font:600 12px Archivo,sans-serif;fill:var(--ink)}
+</style>
+<section class="band touch">
+ <div class="wrap">
+  <div>
+   <h2>Gentle touches are quick and soft, and strong grips build on them</h2>
+   <p class="mute">Every tendon has two drivers working together, like the small and large fibers in real muscle.</p>
+   <div class="stage">
+    <div><b>Soft: solenoid</b>An iron core in a coil. Instant and silent, for screens, paper and gentle pinches.</div>
+    <div><b>Firm: + nitinol</b>Muscle wires join in on top when he wants more pressure.</div>
+   </div>
+   <h3 style="margin:22px 0 4px">How a press works</h3>
+   <ul class="loop">
+    <li><b class="k">1</b><span>His forearm muscle signal sets how hard he wants to press.</span></li>
+    <li><b class="k">2</b><span>The solenoid presses, and touch sensors in the finger pads read the real force.</span></li>
+    <li><b class="k">3</b><span>Need more? Nitinol is added bit by bit. Too much? It eases off.</span></li>
+    <li><b class="k">4</b><span>If something starts to slip, the grip tightens on its own, like a reflex.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h2>He feels what the fingers feel</h2>
+   <p class="mute">Small buzzers inside the forearm cuff, one for each touch zone, laid out in the same order as the fingers. A light touch is a faint buzz and a hard grip is strong. Short patterns signal slip, grip locked, or low battery.</p>
+   <svg class="buzz" viewBox="0 0 520 300" role="img" aria-label="Forearm cuff seen from inside with six buzzers: thumb tip, thumb pad, index tip, index middle, index proximal and palm, arranged like the fingers">
+    <rect x="20" y="40" width="480" height="200" rx="60" fill="var(--band)" stroke="var(--line)"/>
+    <text x="30" y="28" style="fill:var(--mute);font-weight:400">wrist end</text><text x="420" y="28" style="fill:var(--mute);font-weight:400">elbow end</text>
+    <g>
+     <circle cx="110" cy="95" r="20" fill="#ff6a13"/><circle cx="200" cy="95" r="20" fill="#ff6a13" opacity=".7"/>
+     <circle cx="110" cy="185" r="20" fill="#7fb3ff"/><circle cx="200" cy="185" r="20" fill="#7fb3ff" opacity=".8"/><circle cx="290" cy="185" r="20" fill="#7fb3ff" opacity=".6"/>
+     <circle cx="380" cy="140" r="20" fill="#9aa8b5"/>
+    </g>
+    <g style="fill:var(--ink)">
+     <text x="110" y="62" text-anchor="middle">Thumb tip</text><text x="200" y="62" text-anchor="middle">Thumb pad</text>
+     <text x="110" y="226" text-anchor="middle">Index tip</text><text x="200" y="226" text-anchor="middle">Index mid</text><text x="290" y="226" text-anchor="middle">Index base</text>
+     <text x="380" y="176" text-anchor="middle">Spare</text>
+    </g>
+    <text x="260" y="280" text-anchor="middle" style="fill:var(--mute);font-weight:400">Inside of the cuff, against the forearm. Layout is a concept.</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<style>
 .parts{background:var(--band)}
 .asm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:18px}
 @media(max-width:760px){.asm{grid-template-columns:minmax(0,1fr)}}
@@ -276,7 +327,8 @@ const log=[
  ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."],
  ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."],
  ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."],
- ["Dec 15, 2026","Added a countersunk relief pocket under the thumb base. It sits over the bony point on his hand so nothing presses on it, with a groove for a soft cushion ring around it."]
+ ["Dec 15, 2026","Added a countersunk relief pocket under the thumb base. It sits over the bony point on his hand so nothing presses on it, with a groove for a soft cushion ring around it."],
+ ["Dec 15, 2026","Planned a two-stage drive: a solenoid on every tendon for soft presses, with nitinol joining in for more force. Added touch sensors in the finger pads, a slip reflex, and forearm buzzers so he can feel pressure."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
