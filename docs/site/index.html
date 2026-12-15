@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders of the draft 3D-printed parts with a blueprint sheet, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -206,8 +206,12 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <h2>First draft of the parts to print</h2>
   <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
   <div class="asm">
-   <img src="img/assembly.webp" alt="Assembled draft: thumb on the swashplate and ball joint with 12 tendons below, beside the three-segment index finger with its push-pull tendons">
+   <figure style="margin:0">
+    <video src="img/animation.mp4" poster="img/animation-poster.webp" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
+    <figcaption class="mute" style="font-size:14px;text-align:center;margin-top:8px">The pieces moving together. Thicker tendons are the ones pulling.</figcaption>
+   </figure>
    <ul>
+    <li><b>In the animation:</b> the index finger curls and straightens on its flexure joints. The thumb circles and rolls on the swashplate, then curls its tip.</li>
     <li><b>Thumb</b> sits on the swashplate, which tilts and rolls on a 1/4" steel ball. The 12 tendons below it run to the forearm muscles.</li>
     <li><b>Index finger</b> has three segments joined by nitinol flexure strips. Each one has a pull tendon (orange) and a return tendon (blue).</li>
     <li>Every finger segment is hollow, with guide tubes for the tendons and a center channel for wiring and coolant.</li>
@@ -270,7 +274,8 @@ const log=[
  ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."],
  ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."],
  ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."],
- ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."]
+ ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."],
+ ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');

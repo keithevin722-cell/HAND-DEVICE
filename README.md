@@ -28,6 +28,8 @@ A lifelike, 3D-printed partial-hand prosthetic that replaces a missing **thumb a
 
 ![Assembled draft](docs/renders/assembly.png)
 
+**Animation:** [docs/renders/animation.mp4](docs/renders/animation.mp4). The index curls and straightens, and the thumb tilts, rolls and curls on the swashplate. The pulling tendons are drawn thicker. Render it with `part="animate"` and `$t` from 0 to 1.
+
 Each picture below shows three views of the part, including a cutaway.
 
 | Part | Views | Print file |

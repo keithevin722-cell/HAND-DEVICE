@@ -241,6 +241,50 @@ module assembly() {
   translate([24,0,0]) index_finger_s();
 }
 
+
+// ---------- animation (part="animate", drive $t from 0 to 1) ----------
+// Index curls and straightens; thumb circles on the swashplate, rolls toward
+// the fingers, then curls its tip. Active pull tendons get thicker.
+function ease(x) = (1 - cos(360*x)) / 2;          // 0 -> 1 -> 0 over one cycle
+module tendon_a(a, b, c, on) color(c) hull() { translate(a) sphere(on ? 0.85 : 0.4, $fn=10); translate(b) sphere(on ? 0.85 : 0.4, $fn=10); }
+
+module animate_scene(t) {
+  curl  = ease(t);                    // index curl 0..1..0
+  az    = 360 * t;                    // thumb tilt direction sweeps a full circle
+  tilt  = 8 + 14 * ease(t*2 % 1);     // tilt opens and closes twice
+  roll  = 25 * sin(360*t);            // roll toward / away from the fingers
+  tcurl = ease((t + 0.25) % 1);       // thumb tip curl, offset in phase
+
+  // thumb unit
+  translate([-30,0,0]) {
+    P("thumb_base");
+    color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
+    translate([0,0,12.7+ball_d/2-0.6]) rotate([0,0,az]) rotate([tilt,0,0]) rotate([0,0,-az+roll]) translate([0,0,-swash_t-0.5]) {
+      P("swashplate");
+      translate([0,0,swash_t+3.5]) {
+        P("thumb_proximal");
+        flexj(thumb_prox[0]+0.4, thumb_prox[2], 4 + 40*tcurl) P("thumb_distal");
+      }
+    }
+    // the tendons on the side the plate tilts toward are pulling
+    for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2, d=abs(((a - az + 540) % 360) - 180))
+      tendon_a([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E, d < 60);
+  }
+  // index finger
+  translate([24,0,0]) {
+    b = 4 + 62*curl;
+    P("index_proximal");
+    flexj(index_prox[0]+0.4, index_prox[2], b) {
+      P("index_middle");
+      flexj(index_mid[0]+0.4, index_mid[2], b*0.85) P("index_distal");
+    }
+    let(dy=index_prox[2]*flat*0.27) {
+      tendon_a([0,-dy,-26],[0,-dy,0], TENDON_F, curl > 0.15 && sin(360*t) > 0);   // flexor pulls while curling
+      tendon_a([0, dy,-26],[0, dy,0], TENDON_E, sin(360*t) < 0);                   // extensor pulls while opening
+    }
+  }
+}
+
 // ---------- layout ----------
 module show(p) {
   if (p=="index_proximal") segment(index_prox);
@@ -251,6 +295,7 @@ module show(p) {
   if (p=="swashplate")     swashplate();
   if (p=="thumb_base")     thumb_base(ball);
   if (p=="assembly")       assembly();
+  if (p=="animate")        animate_scene($t);
 }
 
 module cutaway() difference() { children(); translate([0,-60,-60]) cube([120,120,200]); }
@@ -259,6 +304,6 @@ if (part=="all") {
   names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base"];
   for (i=[0:len(names)-1]) translate([i*40, 0, 0]) show(names[i]);
 } else {
-  fing = part!="swashplate" && part!="thumb_base" && part!="assembly";
+  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate";
   rotate(lay && fing ? [0,90,0] : [0,0,0]) if (cut) cutaway() show(part); else show(part);
 }
