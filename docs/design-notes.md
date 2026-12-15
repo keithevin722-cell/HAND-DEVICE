@@ -4,18 +4,40 @@ Concept drawing: [design-concept.svg](design-concept.svg)
 
 Goal: **as lifelike as possible**, in both looks and motion. Ideas are listed with the reasons behind them, so they can be revisited later.
 
-> **Design rule: push-pull on every muscle.** Every motion gets an antagonist pair, one set to pull and one set to pull back, just like real muscles. No movement relies on a spring or gravity alone to return. This covers every swashplate rod, every thumb joint and every index joint.
+> **Design rule: push-pull on every muscle.** Every motion gets an antagonist pair, one set to pull and one set to pull back, just like real muscles. No movement relies on a spring or gravity alone to return. This covers every swashplate tendon, every thumb joint and every index joint.
 
 ## Thumb: swashplate on a ball joint
 
 - A **ball joint** at the old CMC location (the base of the thumb) is the pivot.
-- The thumb base is a **swashplate** with **3 pushrods at 120°**. Moving them in different amounts tilts the thumb in any direction: across the palm, out, up, and every blend in between.
+- The thumb base is a **swashplate** with tendon attachment points around its ring. Pulling them in different amounts tilts the thumb in any direction: across the palm, out, up, and every blend in between.
 - **Thumb roll (opposition):** either use a 3-link spherical mechanism (angled ball links, so differential motion also rotates the plate), or build the roll into the thumb mount so it rolls as it tilts toward the fingers.
 - The real joint for reference: the thumb CMC is a saddle joint, modeled in biomechanics as two **offset, non-perpendicular axes**. That geometry is what makes the natural roll.
 - Use a metal ball (RC ball link) in a printed nylon socket to cut wear.
 - The silicone skin needs a **loose fold** over the thumb base.
 - MCP and IP: hinges that curl together, each with a flexor/extensor pair.
-- **Each of the 3 swashplate rods is driven push-pull** by its own antagonist wire set, so the thumb is actively held in every position.
+- The swashplate is driven by **8 tendons** (see below), so the thumb is actively held in every position.
+
+### Thumb tendons: 8 points modeled on his real thumb muscles
+
+**Principle:** tendons only pull. With the plate on a ball joint, tendons spread around it act as each other's antagonists. Controlling N movements takes at least N + 1 pull-only tendons. The thumb base has 3 movements (two tilts + roll), so 8 tendons gives smooth blending, adjustable stiffness (co-contraction: pull all at once to tense the thumb), and redundancy if one wire fails.
+
+| # | Muscle | Real location | Job | Attaches to |
+|---|---|---|---|---|
+| 1 | FPL, flexor pollicis longus | Forearm (likely still there) | Curls the thumb tip | Runs through to the IP joint |
+| 2 | EPL, extensor pollicis longus | Forearm (likely still there) | Pulls the thumb back, straightens it | Runs through to the IP joint |
+| 3 | EPB, extensor pollicis brevis | Forearm (likely still there) | Straightens the base | MCP / plate |
+| 4 | APL, abductor pollicis longus | Forearm (likely still there) | Swings the thumb out | Plate |
+| 5 | APB, abductor pollicis brevis | Palm (gone) | Lifts the thumb up from the palm | Plate |
+| 6 | FPB, flexor pollicis brevis | Palm (gone) | Bends the base across the palm | Plate / MCP |
+| 7 | OP, opponens pollicis | Palm (gone) | **Rolls the thumb toward the fingers** | Plate, angled for roll |
+| 8 | AdP, adductor pollicis | Palm (gone) | Pulls the thumb in against the palm | Plate |
+
+- Attachment points are spaced around the swashplate ring. Some are **angled clockwise and some counterclockwise**, so differential pull gives roll in both directions.
+- Each muscle is a bundle of thin nitinol wires with its own drive channel (MOSFET) and its own branch of the cooling loop.
+- **Firmware:** tension distribution, meaning the movement target gets shared out as tension across all 8. A minimum tension keeps every wire taut (none go slack), and co-contraction sets stiffness.
+- **EMG mapping later:** FPL, EPL, EPB and APL live in the forearm, so his brain still fires them. Their sensors can drive their matching wires directly. The palm muscles (5–8) get blended in by the firmware.
+- Alternatives considered: 6 cables with 2 per point (more friction and space), and push-pull rods with rockers in the cuff (push cables buckle and add friction at the wrist).
+
 
 ## Index finger
 
