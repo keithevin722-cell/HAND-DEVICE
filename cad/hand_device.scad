@@ -1,12 +1,17 @@
-// HAND-DEVICE: parametric draft parts (v0)
+// HAND-DEVICE: parametric draft parts (v1, detailed)
 // ALL SIZES ARE PLACEHOLDERS (typical adult hand) until real measurements
 // from docs/measurements.md replace them. Units: mm.
 //
-// Render one part:  openscad -D 'part="index_proximal"' -o out.stl hand_device.scad
+// Export one part:  openscad -D 'part="index_proximal"' -o out.stl hand_device.scad
 // Parts: index_proximal, index_middle, index_distal, thumb_proximal,
-//        thumb_distal, swashplate, thumb_base, all
+//        thumb_distal, swashplate, thumb_base, assembly, all
+// Add -D 'cut=true' for a cutaway (render only, don't print).
 
 part = "all";
+cut  = false;
+lay  = false;
+ball = true;    // show the steel ball on thumb_base (set false when exporting STL)
+from_stl = true; // assembly imports exported STLs (fast preview)   // render helper: lay finger parts horizontal
 
 /* [Index finger: length, base width, tip width] */
 index_prox   = [45, 19, 17.5];
@@ -19,90 +24,221 @@ thumb_dist   = [28, 20, 17];
 
 /* [Construction] */
 wall        = 1.6;   // shell wall
-cap         = 1.6;   // end-cap thickness
-depth_ratio = 0.82;  // finger thickness / width (fingers are slightly flat)
-tendon_d    = 1.3;   // tendon hole (nitinol bundle / PTFE liner)
-flex_w      = 0.7;   // slot for superelastic nitinol flexure strip
-flex_l      = 7;
-core_d      = 3.0;   // center wiring/coolant pass-through
+cap         = 1.8;   // end-cap thickness
+flat        = 0.80;  // finger thickness / width
+tendon_d    = 1.3;   // tendon bore (nitinol bundle in PTFE liner)
+tube_od     = 3.2;   // internal tendon guide tube
+flex_w      = 0.7;   // superelastic nitinol flexure strip slot
+flex_l      = 8;
+core_d      = 3.0;   // center wiring / coolant pass-through
+pad_depth   = 0.7;   // pocket for TPU grip pad
 
 /* [Swashplate] */
-swash_d      = 30;
-swash_t      = 4.5;
-ring_r       = [12, 8.5];   // outer / inner tendon rings
-ring_n       = 6;           // points per ring -> 12 total
-ball_d       = 6.35;        // 1/4" steel ball (RC ball link)
+swash_d  = 30;
+swash_t  = 4.5;
+ring_r   = [12, 8.5];
+ring_n   = 6;
+ball_d   = 6.35;     // 1/4" steel ball
 
-$fn = 64;
+PRINT = [1.0, 0.45, 0.12];   // orange PETG/nylon
+STEEL = [0.78, 0.80, 0.84];
+TENDON_F = [1.0, 0.55, 0.2];
+TENDON_E = [0.45, 0.65, 1.0];
 
-// ---------- finger segment ----------
-// Hollow tapered shell along +Z, closed caps with tendon holes:
-// flexor (palm side, -Y), extensor (back side, +Y), plus flexure slot.
-module section(w, z) translate([0,0,z]) scale([1, depth_ratio, 1]) cylinder(d=w, h=0.01);
+$fn = 72;
 
-module shell(len, w0, w1, tip) {
-  difference() {
-    hull() { section(w0, 0); section(w1, len);
-             if (tip) translate([0,0,len]) scale([1,depth_ratio,depth_ratio]) sphere(d=w1*0.98); }
-    hull() { section(w0-2*wall, cap); section(w1-2*wall, len-cap); }
+// ---------- helpers ----------
+module slice(w, z, s=1) translate([0,0,z]) scale([1, flat, 1]) cylinder(d=w*s, h=0.01);
+module eblob(w, z, sx=1, sy=1, sz=1, oy=0) translate([0, oy, z]) scale([w*sx/2, w*flat*sy/2, w*sz/2]) sphere(1, $fn=48);
+
+// Organic outer body: rounded condyles at both joints, slight waist,
+// knuckle bulge on the back, fleshy pad on the palm side.
+module body(len, w0, w1, tip) {
+  wm = (w0+w1)/2;
+  hull() {
+    eblob(w0, w0*0.22, 1, 1, 0.45);
+    slice(w0, w0*0.22);
+    slice(wm, len*0.5, 0.91);
+    if (tip) {
+      eblob(w1, len - w1*0.42, 1, 1, 0.95);
+      eblob(w1, len - w1*0.55, 0.92, 0.9, 0.7, -w1*flat*0.10);
+    } else {
+      slice(w1, len - w1*0.22);
+      eblob(w1, len - w1*0.22, 1, 1, 0.45);
+    }
+    // blended into the hull so they read as soft anatomy, not bumps
+    eblob(w0, w0*0.42, 0.78, 1.12, 0.5, w0*flat*0.06);          // knuckle on the back
+    eblob(wm, len*0.52, 0.86, 1.1, len/wm*0.62, -wm*flat*0.07); // fleshy palm pad
   }
 }
 
-module seg_holes(len, w0, w1, tip) {
-  // tip segments: tendons anchor inside, so holes only at the base end
-  for (z = tip ? [-1] : [-1, len-cap-1]) {
-    w = (z < 0) ? w0 : w1;
-    // flexor + extensor tendon holes
-    for (s = [-1, 1]) translate([0, s*w*depth_ratio*0.30, z]) cylinder(d=tendon_d, h=cap+2+w);
-    // flexure strip slot (centered, joint axis along X)
-    translate([-flex_l/2, -flex_w/2, z]) cube([flex_l, flex_w, cap+2]);
-    translate([0,0,z]) cylinder(d=core_d, h=cap+2);
+module cavity(len, w0, w1, tip) {
+  hull() {
+    slice(w0-2*wall, cap);
+    slice((w0+w1)/2-2*wall, len*0.5, 0.95);
+    slice(w1-2*wall, len - cap - (tip ? w1*0.45 : 0));
   }
+}
+
+module tubes(len, w0, w1, tip) {
+  ends = len - (tip ? w1*0.5 : 0);
+  for (s=[-1,1]) translate([0, s*w1*flat*0.27, 0]) cylinder(d=tube_od, h=ends);
+  cylinder(d=core_d+1.6, h=ends);
+}
+module bores(len, w0, w1, tip) {
+  ends = len - (tip ? w1*0.5 : 0);
+  for (s=[-1,1]) translate([0, s*w1*flat*0.27, -1]) cylinder(d=tendon_d, h=ends+(tip?0.6:2));
+  translate([0,0,-1]) cylinder(d=core_d, h=ends+(tip?-1:2));
+  if (tip) translate([0,0,ends-3]) scale([1,flat,1]) cylinder(d=w1*0.45, h=2.4);
+}
+
+module joints(len, w0, w1, tip) {
+  for (z = tip ? [0] : [0, len]) {
+    translate([-flex_l/2, -flex_w/2, z-4]) cube([flex_l, flex_w, 8]);
+    for (x=[-flex_l/2+1.5, flex_l/2-1.5]) translate([x, -6, z + (z==0 ? 2.6 : -2.6)]) rotate([-90,0,0]) cylinder(d=1.1, h=12, $fn=16);
+    translate([0,0,z + (z==0 ? 0.6 : -0.6)]) difference() {
+      scale([1,flat,1]) cylinder(d=(z==0?w0:w1)+2, h=0.6, center=true);
+      scale([1,flat,1]) cylinder(d=(z==0?w0:w1)-0.8, h=2, center=true);
+    }
+  }
+}
+
+module pad_pocket(len, w0, w1, tip) {
+  wm=(w0+w1)/2;
+  z0 = len*0.18; z1 = len*(tip?0.78:0.82);
+  translate([0, -0.62*wm*flat + pad_depth, 0])
+    hull() for (z=[z0,z1]) translate([0,0,z]) rotate([90,0,0]) cylinder(d=wm*0.62, h=5);
+}
+
+module tip_details(len, w1) {
+  // nail plate: flat 0.5 mm pocket on the back of the tip
+  translate([0, w1*flat*0.5 - 0.5, len - w1*1.05]) rotate([-4,0,0])
+    hull() { translate([0,0,0]) scale([w1*0.30,1,1]) rotate([-90,0,0]) cylinder(r=1, h=4, $fn=48);
+             translate([0,0,w1*0.62]) scale([w1*0.33,1,w1*0.25]) rotate([-90,0,0]) cylinder(r=1, h=4, $fn=48); }
+  for (i=[0:6]) translate([0, -w1*flat*0.42, len - w1*0.95 + i*1.25])
+    rotate([90,0,0]) difference() {
+      cylinder(d=w1*0.62 - abs(i-3)*1.1, h=3, center=true, $fn=48);
+      cylinder(d=w1*0.62 - abs(i-3)*1.1 - 0.5, h=4, center=true, $fn=48);
+      translate([-w1,0,-5]) cube([2*w1,w1,10]);
+    }
 }
 
 module segment(p, tip=false) {
-  len = p[0]; w0 = p[1]; w1 = p[2];
-  difference() { shell(len, w0, w1, tip); seg_holes(len, w0, w1, tip); }
+  len=p[0]; w0=p[1]; w1=p[2];
+  color(PRINT) difference() {
+    union() {
+      difference() { body(len, w0, w1, tip); cavity(len, w0, w1, tip); }
+      intersection() { tubes(len, w0, w1, tip); body(len, w0, w1, tip); }
+      intersection() {
+        body(len, w0, w1, tip);
+        for (z=[len*0.33, len*0.66]) translate([0,0,z]) scale([1,flat,1]) cylinder(d=w0, h=1.2);
+      }
+    }
+    bores(len, w0, w1, tip);
+    joints(len, w0, w1, tip);
+    if (!tip) pad_pocket(len, w0, w1, tip);
+    if (tip) tip_details(len, w1);
+  }
 }
 
 // ---------- swashplate ----------
 module swashplate() {
-  difference() {
+  color(PRINT) difference() {
     union() {
-      cylinder(d=swash_d, h=swash_t);
-      // ball cup boss
-      translate([0,0,swash_t]) cylinder(d1=ball_d+5, d2=ball_d+3, h=2.5);
+      hull() { cylinder(d=swash_d-1.6, h=swash_t); translate([0,0,0.8]) cylinder(d=swash_d, h=swash_t-1.6); }
+      translate([0,0,swash_t]) cylinder(d1=ball_d+5.5, d2=ball_d+3.2, h=3);
+      for (a=[0:60:300]) rotate([0,0,a+15]) translate([ball_d/2+1, -0.8, -1.6]) cube([swash_d/2-ball_d/2-2.5, 1.6, 1.6]);
+      translate([0,0,-1.6]) cylinder(d=ball_d+4, h=1.6);
     }
-    // tendon points: two rings, offset so pulls blend
-    for (r = [0:1]) for (i = [0:ring_n-1]) {
+    for (r=[0:1]) for (i=[0:ring_n-1]) {
       a = i*360/ring_n + r*(180/ring_n);
-      // angled 12 deg tangentially (alternating) for thumb roll
-      rotate([0,0,a]) translate([ring_r[r],0,-1])
-        rotate([0, 0, 0]) rotate([ (i%2==0 ? 12 : -12), 0, 0]) cylinder(d=tendon_d+0.2, h=swash_t+2);
+      rotate([0,0,a]) translate([ring_r[r],0,-3]) rotate([(i%2==0?12:-12),0,0]) cylinder(d=tendon_d+0.25, h=swash_t+6, $fn=24);
+      rotate([0,0,a]) translate([ring_r[r],0,swash_t-0.6]) cylinder(d1=tendon_d+0.2, d2=tendon_d+1.6, h=0.7, $fn=24);
     }
-    // ball socket (snap-in, slightly under half)
-    translate([0,0,swash_t+0.4]) sphere(d=ball_d+0.15);
-    translate([0,0,-1]) cylinder(d=core_d, h=swash_t+4);
-    // thumb mount screw holes
-    for (a=[45,225]) rotate([0,0,a]) translate([4.6,0,swash_t-3]) cylinder(d=2.2, h=6);
+    for (r=[0:1]) for (i=[0:ring_n-1]) {
+      a = i*360/ring_n + r*(180/ring_n);
+      rr = ring_r[r] + (r==0 ? 2.6 : -2.4);
+      rotate([0,0,a]) translate([rr,0,swash_t-0.4]) rotate([0,0,90])
+        linear_extrude(1) text(str(r*ring_n+i+1), size=2.2, halign="center", valign="center", font="Liberation Sans:style=Bold");
+    }
+    translate([0,0,swash_t+0.5]) sphere(d=ball_d+0.15, $fn=48);
+    for (a=[0,90]) rotate([0,0,a]) translate([-0.4, -(ball_d+6)/2, swash_t+1]) cube([0.8, ball_d+6, 3]);
+    translate([0,0,-3]) cylinder(d=core_d, h=swash_t+8);
+    for (a=[45,225]) rotate([0,0,a]) translate([5.2,0,-2]) cylinder(d=2.0, h=8, $fn=24);
+    translate([swash_d/2-0.6,0,-1]) cylinder(d=1.6, h=swash_t+2, $fn=16);
   }
 }
 
-// ---------- thumb base (mounts to palm plate, carries ball stud) ----------
-module thumb_base() {
-  difference() {
+// ---------- thumb base ----------
+module thumb_base(show_ball=true) {
+  color(PRINT) difference() {
     union() {
-      cylinder(d=swash_d+6, h=3);           // flange to palm plate
-      cylinder(d=12, h=11);                 // post
-      translate([0,0,11+ball_d/2-0.5]) sphere(d=ball_d);  // stand-in for steel ball
+      hull() { cylinder(d=swash_d+6, h=2.4); translate([0,0,0.6]) cylinder(d=swash_d+7, h=1.2); }
+      cylinder(d=12, h=10.5);
+      cylinder(d1=18, d2=12, h=5);
+      for (a=[30:60:330]) rotate([0,0,a]) translate([5.5,-0.8,2.4]) rotate([0,-90,0]) rotate([0,0,0]) linear_extrude(1.6) polygon([[0,0],[6.5,0],[0,7]]);
+      translate([0,0,10.5]) cylinder(d1=6, d2=3.4, h=2.2);
     }
-    // 12 tendon pass-throughs matching the plate rings
     for (r=[0:1]) for (i=[0:ring_n-1]) rotate([0,0,i*360/ring_n + r*(180/ring_n)])
-      translate([ring_r[r]+1.5,0,-1]) cylinder(d=2.4, h=5);   // fits PTFE liner
-    // flange screws
-    for (a=[0:90:270]) rotate([0,0,a+45]) translate([(swash_d+6)/2-3,0,-1]) cylinder(d=2.6, h=5);
-    translate([0,0,-1]) cylinder(d=core_d, h=12);
+      translate([ring_r[r]+2.2,0,-1]) { cylinder(d=2.4, h=5, $fn=24); translate([0,0,2.6]) cylinder(d1=2.4, d2=3.6, h=0.9, $fn=24); }
+    for (a=[0:90:270]) rotate([0,0,a+45]) translate([(swash_d+6)/2-2.4,0,-1]) { cylinder(d=2.7, h=6, $fn=24); translate([0,0,2.2]) cylinder(d1=2.7, d2=5, h=1.3, $fn=24); }
+    translate([0,0,-1]) cylinder(d=core_d, h=20);
+    translate([0,0,8]) cylinder(d=3.2, h=8, $fn=24);
   }
+  if (show_ball) color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
+}
+
+// ---------- assembly preview ----------
+module tendon_line(a, b, c) color(c) hull() { translate(a) sphere(0.45, $fn=8); translate(b) sphere(0.45, $fn=8); }
+
+module index_finger(bend=14) {
+  segment(index_prox);
+  translate([0,0,index_prox[0]+0.6]) rotate([-bend,0,0]) {
+    segment(index_mid);
+    translate([0,0,index_mid[0]+0.6]) rotate([-bend,0,0]) segment(index_dist, true);
+  }
+  for (s=[-1,1]) tendon_line([0, s*index_prox[2]*flat*0.27, -26], [0, s*index_prox[2]*flat*0.27, 0], s<0?TENDON_F:TENDON_E);
+}
+
+module thumb_unit(tilt=22) {
+  thumb_base();
+  translate([0,0,12.7+ball_d/2-0.6]) rotate([tilt, 0, 18]) translate([0,0,-swash_t-0.5]) {
+    swashplate();
+    translate([0,0,swash_t+3.5]) {
+      segment(thumb_prox);
+      translate([0,0,thumb_prox[0]+0.6]) rotate([-16,0,0]) segment(thumb_dist, true);
+    }
+  }
+  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2)
+    tendon_line([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E);
+}
+
+module P(n) if (from_stl) color(PRINT) import(str("../stl/", n, "_v1.stl")); else show(n);
+module flexj(z, w, a) translate([0,-w*flat*0.42,z]) rotate([a,0,0]) translate([0,w*flat*0.42,0]) children();
+module index_finger_s(bend=12) {
+  P("index_proximal");
+  flexj(index_prox[0]+0.4, index_prox[2], bend) {
+    P("index_middle");
+    flexj(index_mid[0]+0.4, index_mid[2], bend) P("index_distal");
+  }
+  for (s=[-1,1]) tendon_line([0, s*index_prox[2]*flat*0.27, -26], [0, s*index_prox[2]*flat*0.27, 0], s<0?TENDON_F:TENDON_E);
+}
+module thumb_unit_s(tilt=22) {
+  P("thumb_base");
+  color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
+  translate([0,0,12.7+ball_d/2-0.6]) rotate([tilt, 0, 18]) translate([0,0,-swash_t-0.5]) {
+    P("swashplate");
+    translate([0,0,swash_t+3.5]) {
+      P("thumb_proximal");
+      flexj(thumb_prox[0]+0.4, thumb_prox[2], 14) P("thumb_distal");
+    }
+  }
+  for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=ring_r[r]+2.2)
+    tendon_line([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E);
+}
+module assembly() {
+  translate([-30,0,0]) thumb_unit_s();
+  translate([24,0,0]) index_finger_s();
 }
 
 // ---------- layout ----------
@@ -113,10 +249,16 @@ module show(p) {
   if (p=="thumb_proximal") segment(thumb_prox);
   if (p=="thumb_distal")   segment(thumb_dist, true);
   if (p=="swashplate")     swashplate();
-  if (p=="thumb_base")     thumb_base();
+  if (p=="thumb_base")     thumb_base(ball);
+  if (p=="assembly")       assembly();
 }
+
+module cutaway() difference() { children(); translate([0,-60,-60]) cube([120,120,200]); }
 
 if (part=="all") {
   names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base"];
-  for (i=[0:len(names)-1]) translate([i*38, 0, 0]) show(names[i]);
-} else show(part);
+  for (i=[0:len(names)-1]) translate([i*40, 0, 0]) show(names[i]);
+} else {
+  fing = part!="swashplate" && part!="thumb_base" && part!="assembly";
+  rotate(lay && fing ? [0,90,0] : [0,0,0]) if (cut) cutaway() show(part); else show(part);
+}

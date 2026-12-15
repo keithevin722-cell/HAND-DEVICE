@@ -22,31 +22,38 @@ A lifelike, 3D-printed partial-hand prosthetic that replaces a missing **thumb a
 | 5 | Full silicone skin over the skeleton | — |
 | 6 | Servos + EMG sensors on the forearm cuff | Forearm EMG |
 
-## Parts and blueprints (draft v0)
+## Parts and blueprints (draft v1)
 
-> **Placeholder sizes** from a typical adult hand. Update the numbers at the top of `cad/hand_device.scad` (and `cad/make_blueprint.py`) from `docs/measurements.md`, then re-export.
+> **Placeholder sizes** from a typical adult hand. Update the numbers at the top of `cad/hand_device.scad` (and `cad/make_blueprint.py`) from `docs/measurements.md`, then run `cad/render.sh` and re-export the STLs.
 
-![All draft parts](docs/renders/all_parts.png)
+![Assembled draft](docs/renders/assembly.png)
 
-| Part | Render | Print file |
+Each picture below shows three views of the part, including a cutaway.
+
+| Part | Views | Print file |
 |---|---|---|
-| Index · proximal (45 mm) | [view](docs/renders/index_proximal.png) | [STL](stl/index_proximal_v0.stl) |
-| Index · middle (26 mm) | [view](docs/renders/index_middle.png) | [STL](stl/index_middle_v0.stl) |
-| Index · tip (22 mm) | [view](docs/renders/index_distal.png) | [STL](stl/index_distal_v0.stl) |
-| Thumb · proximal (32 mm) | [view](docs/renders/thumb_proximal.png) | [STL](stl/thumb_proximal_v0.stl) |
-| Thumb · tip (28 mm) | [view](docs/renders/thumb_distal.png) | [STL](stl/thumb_distal_v0.stl) |
-| Swashplate (30 mm, 12 tendon points) | [view](docs/renders/swashplate.png) | [STL](stl/swashplate_v0.stl) |
-| Thumb base (ball stud + flange) | [view](docs/renders/thumb_base.png) | [STL](stl/thumb_base_v0.stl) |
+| Index · proximal (45 mm) | [view](docs/renders/index_proximal.png) | [STL](stl/index_proximal_v1.stl) |
+| Index · middle (26 mm) | [view](docs/renders/index_middle.png) | [STL](stl/index_middle_v1.stl) |
+| Index · tip (22 mm) | [view](docs/renders/index_distal.png) | [STL](stl/index_distal_v1.stl) |
+| Thumb · proximal (32 mm) | [view](docs/renders/thumb_proximal.png) | [STL](stl/thumb_proximal_v1.stl) |
+| Thumb · tip (28 mm) | [view](docs/renders/thumb_distal.png) | [STL](stl/thumb_distal_v1.stl) |
+| Swashplate (30 mm, 12 numbered tendon points) | [view](docs/renders/swashplate.png) | [STL](stl/swashplate_v1.stl) |
+| Thumb base (ball stud + flange) | [view](docs/renders/thumb_base.png) | [STL](stl/thumb_base_v1.stl) |
+
+![Index proximal](docs/renders/index_proximal.png)
+![Swashplate](docs/renders/swashplate.png)
+
+**What's modeled:** finger-shaped hollow segments with a knuckle and a palm pad, push-pull tendon guide tubes, a center wiring and coolant channel, stiffening ribs, nitinol flexure slots with retention pin holes, and grip-pad pockets. The tips have a nail bed, fingerprint ridges and an internal tendon anchor. The swashplate has a chamfered rim, numbered points 1–12, ±12° angled holes, a snap-fit ball cup and underside ribs. The thumb base has gussets, countersunk M2.5 screw holes, PTFE liner holes and an insert pocket for the ball stud.
 
 **Blueprint:** [docs/blueprint-v0.svg](docs/blueprint-v0.svg) ([PNG](docs/renders/blueprint-v0.png))
 
-![Blueprint v0](docs/renders/blueprint-v0.png)
-
-**Source:** `cad/hand_device.scad` (OpenSCAD, parametric). Export one part with:
+**Source:** `cad/hand_device.scad` (OpenSCAD 2021+, parametric). Export a part:
 
 ```
-openscad -D 'part="swashplate"' -o stl/swashplate_v0.stl cad/hand_device.scad
+openscad -D 'part="swashplate"' -D ball=false -o stl/swashplate_v1.stl cad/hand_device.scad
 ```
+
+Re-render every picture: `cad/render.sh` (needs `openscad`, `xvfb-run` and Python Pillow).
 
 The palm plate and forearm cuff aren't modeled yet. They get built from the hand scans.
 

@@ -190,10 +190,13 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
 
 <style>
 .parts{background:var(--band)}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
-.pg li{background:#f7f9fb;border-radius:12px;padding:10px;text-align:center;color:#141a21}
-.pg img{width:100%;height:150px;object-fit:contain;display:block}
-.pg b{display:block;font-size:15px;margin-top:6px}.pg span{font-size:13px;color:#5a6672}
+.asm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:18px}
+@media(max-width:760px){.asm{grid-template-columns:minmax(0,1fr)}}
+.asm img{width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px}
+.asm ul{margin:0;padding-left:1.1em}.asm li{margin:6px 0}
+.pg{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.pg li{border-radius:12px;overflow:hidden;background:#f8f9fb}
+.pg a{display:block}.pg img{width:100%;height:auto;display:block}
 .bp{display:block;margin-top:26px;border-radius:12px;overflow:hidden}
 .bp img{width:100%;height:auto;display:block}
 .warn{display:inline-block;background:var(--or);color:#1a0c02;font-weight:600;font-size:14px;padding:4px 10px;border-radius:99px}
@@ -202,9 +205,18 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
  <div class="wrap">
   <h2>First draft of the parts to print</h2>
   <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
+  <div class="asm">
+   <img src="img/assembly.webp" alt="Assembled draft: thumb on the swashplate and ball joint with 12 tendons below, beside the three-segment index finger with its push-pull tendons">
+   <ul>
+    <li><b>Thumb</b> sits on the swashplate, which tilts and rolls on a 1/4" steel ball. The 12 tendons below it run to the forearm muscles.</li>
+    <li><b>Index finger</b> has three segments joined by nitinol flexure strips. Each one has a pull tendon (orange) and a return tendon (blue).</li>
+    <li>Every finger segment is hollow, with guide tubes for the tendons and a center channel for wiring and coolant.</li>
+    <li>Fingertips have a nail bed and fingerprint ridges. The other segments have a pocket on the palm side for a soft grip pad.</li>
+   </ul>
+  </div>
   <ul class="pg" id="pg"></ul>
   <a class="bp" href="img/blueprint-v0.webp" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
-  <p class="mute">Blueprint v0, all sizes in mm. Tap to open it full size.</p>
+  <p class="mute">Blueprint v0, all sizes in mm. Tap any picture to open it full size.</p>
  </div>
 </section>
 
@@ -257,20 +269,16 @@ const log=[
  ["Dec 12, 2026","Set up the project files and a measurements sheet."],
  ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."],
  ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."],
- ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."]
+ ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."],
+ ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
 const parts=[
- ["index_proximal","Index · proximal","45 mm, hollow, 2 tendons"],
- ["index_middle","Index · middle","26 mm, flexure slots"],
- ["index_distal","Index · tip","22 mm, rounded tip"],
- ["thumb_proximal","Thumb · proximal","32 mm"],
- ["thumb_distal","Thumb · tip","28 mm"],
- ["swashplate","Swashplate","30 mm, 12 tendon points"],
- ["thumb_base","Thumb base","Ball stud + flange"]
+ ["index_proximal","Index proximal segment"],["index_middle","Index middle segment"],["index_distal","Index fingertip"],
+ ["thumb_proximal","Thumb proximal segment"],["thumb_distal","Thumb tip"],["swashplate","Swashplate"],["thumb_base","Thumb base"]
 ];
-document.getElementById('pg').innerHTML=parts.map(p=>`<li><img src="img/${p[0]}.webp" alt="${p[1]} render" loading="lazy"><b>${p[1]}</b><span>${p[2]}</span></li>`).join('');
+document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp" target="_blank" rel="noopener"><img src="img/${p[0]}.webp" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
 document.getElementById('pbar').style.width='11%';
 }
 </script>
