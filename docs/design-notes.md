@@ -4,6 +4,8 @@ Concept drawing: [design-concept.svg](design-concept.svg)
 
 Goal: **as lifelike as possible**, in both looks and motion. Ideas are listed with the reasons behind them, so they can be revisited later.
 
+> **Design rule: push-pull on every muscle.** Every motion gets an antagonist pair, one set to pull and one set to pull back, just like real muscles. No movement relies on a spring or gravity alone to return. This covers every swashplate rod, every thumb joint and every index joint.
+
 ## Thumb: swashplate on a ball joint
 
 - A **ball joint** at the old CMC location (the base of the thumb) is the pivot.
@@ -12,12 +14,13 @@ Goal: **as lifelike as possible**, in both looks and motion. Ideas are listed wi
 - The real joint for reference: the thumb CMC is a saddle joint, modeled in biomechanics as two **offset, non-perpendicular axes**. That geometry is what makes the natural roll.
 - Use a metal ball (RC ball link) in a printed nylon socket to cut wear.
 - The silicone skin needs a **loose fold** over the thumb base.
-- MCP and IP: hinges that curl together.
+- MCP and IP: hinges that curl together, each with a flexor/extensor pair.
+- **Each of the 3 swashplate rods is driven push-pull** by its own antagonist wire set, so the thumb is actively held in every position.
 
 ## Index finger
 
 - Three segments with **superelastic nitinol flexures** in place of hinge pins: silent, smooth, springs back.
-- One tendon to curl, with the flexures or an antagonist doing the return.
+- **Push-pull tendons:** a flexor to curl and an extensor to straighten. The flexures add a gentle spring but don't do the return on their own.
 
 ## Actuation: hybrid
 
