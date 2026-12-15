@@ -140,11 +140,12 @@ const stages=[
 ];
 const log=[
  ["Dec 12, 2026","Project started. Planned the design: a mirrored shape, palm plate with forearm cuff, silicone skin, and room for muscle-signal control later."],
- ["Dec 12, 2026","Set up the project files and a measurements sheet."]
+ ["Dec 12, 2026","Set up the project files and a measurements sheet."],
+ ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
-document.getElementById('pbar').style.width='8%';
+document.getElementById('pbar').style.width='11%';
 }
 </script>
 </body>
