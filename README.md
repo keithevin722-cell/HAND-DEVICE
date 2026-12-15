@@ -1,8 +1,10 @@
 # HAND-DEVICE
 
+**Progress site:** https://keithevin722-cell.github.io/HAND-DEVICE/ (served from `docs/site`, and it redeploys automatically on every push)
+
 A lifelike, 3D-printed partial-hand prosthetic that replaces a missing **thumb and index finger** (both rays gone down to the wrist, at the scaphoid). It's built so powered control from forearm muscle signals (EMG) can be added later.
 
-> **Private repo.** Hand scans and measurements are personal medical data. Don't make this public without the wearer's OK.
+> **Public repo, with the wearer's OK.** Hand photos and fit notes are included.
 
 ## Goals
 
