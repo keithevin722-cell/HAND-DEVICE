@@ -17,9 +17,9 @@ Goal: **as lifelike as possible**, in both looks and motion. Ideas are listed wi
 - MCP and IP: hinges that curl together, each with a flexor/extensor pair.
 - The swashplate is driven by **8 tendons** (see below), so the thumb is actively held in every position.
 
-### Thumb tendons: 8 points modeled on his real thumb muscles
+### Thumb tendons: 8 base muscles, split into 12+ points
 
-**Principle:** tendons only pull. With the plate on a ball joint, tendons spread around it act as each other's antagonists. Controlling N movements takes at least N + 1 pull-only tendons. The thumb base has 3 movements (two tilts + roll), so 8 tendons gives smooth blending, adjustable stiffness (co-contraction: pull all at once to tense the thumb), and redundancy if one wire fails.
+**Principle:** tendons only pull. With the plate on a ball joint, tendons spread around it act as each other's antagonists. Controlling N movements takes at least N + 1 pull-only tendons. The thumb base has 3 movements (two tilts + roll), so 8+ tendons gives smooth blending, adjustable stiffness (co-contraction: pull all at once to tense the thumb), and redundancy if one wire fails.
 
 | # | Muscle | Real location | Job | Attaches to |
 |---|---|---|---|---|
@@ -36,6 +36,27 @@ Goal: **as lifelike as possible**, in both looks and motion. Ideas are listed wi
 - Each muscle is a bundle of thin nitinol wires with its own drive channel (MOSFET) and its own branch of the cooling loop.
 - **Firmware:** tension distribution, meaning the movement target gets shared out as tension across all 8. A minimum tension keeps every wire taut (none go slack), and co-contraction sets stiffness.
 - **EMG mapping later:** FPL, EPL, EPB and APL live in the forearm, so his brain still fires them. Their sensors can drive their matching wires directly. The palm muscles (5–8) get blended in by the firmware.
+#### Going past 8: split heads + motor units
+
+**Split into real heads (target 12 points, room for 16):**
+
+| Muscle | Split into |
+|---|---|
+| FPB | superficial head + deep head |
+| AdP | oblique head + transverse head |
+| APL | 2–3 slips |
+| OP | roll part + pull-across part |
+
+Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at a slightly different angle for finer blending.
+
+**Motor-unit recruitment:** each muscle bundle is split into **3–5 separately powered sub-bundles**. A light pinch fires one, a hard grip fires all of them, just like real muscle fiber recruitment. It's smoother, there's less heat at light loads, and the muscle still works if a sub-bundle fails. Total is about 12 muscles × 3–5 units = **36–60 channels**.
+
+**Hardware implications:**
+- **Plate:** a ~25 mm plate has about 78 mm of rim, enough for about 12–16 points at roughly 5 mm spacing. Use **two stacked rings** (upper and lower) to fit 12 now with room for 16.
+- **Drivers:** PCA9685 16-channel PWM boards (stackable over I2C) feeding logic-level MOSFET arrays.
+- **Cooling:** a manifold branching per muscle, not per wire.
+- **Wrist:** group the tendons into **3–4 Bowden housings**.
+
 - Alternatives considered: 6 cables with 2 per point (more friction and space), and push-pull rods with rockers in the cuff (push cables buckle and add friction at the wrist).
 
 

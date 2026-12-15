@@ -74,6 +74,6 @@
  <text x="20" y="440" class="s">teal loop = coolant around every wire</text>
  <text x="400" y="436">Bowden cables</text><text x="400" y="452" class="s">through the wrist</text>
  <text x="700" y="34">Printed index</text><text x="850" y="62" class="s">nitinol flexures</text>
- <text x="690" y="420">Swashplate thumb</text><text x="690" y="436" class="s">ball joint + 8 tendons</text>
+ <text x="690" y="420">Swashplate thumb</text><text x="690" y="436" class="s">ball joint + 12 tendons</text>
  <text x="830" y="320">His own fingers</text>
 </svg>
