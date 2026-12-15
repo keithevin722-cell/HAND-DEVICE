@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders of the draft 3D-printed parts with a blueprint sheet, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,7 @@ svg.dev{width:100%;height:auto;display:block}
    <h1>Building a new thumb and index finger</h1>
    <p>A 3D-printed partial-hand device shaped from a mirror image of the other hand. It's held on by a palm plate and forearm cuff, and covered in color-matched silicone skin. It's being built so it can be powered by forearm muscle signals later on.</p>
    <div class="now"><b>Up next: measurements and scans</b><span class="mute">Segment lengths from the good hand, plus fit sizes from the other hand.</span></div>
+   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a></p>
   </div>
   <svg class="dev" viewBox="0 0 520 440" role="img" aria-label="Drawing of the device: forearm cuff, wrist hinge, palm plate, printed thumb and index finger beside three natural fingers">
    <defs>
@@ -188,6 +189,26 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
 </section>
 
 <style>
+.parts{background:var(--band)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.pg li{background:#f7f9fb;border-radius:12px;padding:10px;text-align:center;color:#141a21}
+.pg img{width:100%;height:150px;object-fit:contain;display:block}
+.pg b{display:block;font-size:15px;margin-top:6px}.pg span{font-size:13px;color:#5a6672}
+.bp{display:block;margin-top:26px;border-radius:12px;overflow:hidden}
+.bp img{width:100%;height:auto;display:block}
+.warn{display:inline-block;background:var(--or);color:#1a0c02;font-weight:600;font-size:14px;padding:4px 10px;border-radius:99px}
+</style>
+<section class="band parts" id="parts">
+ <div class="wrap">
+  <h2>First draft of the parts to print</h2>
+  <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
+  <ul class="pg" id="pg"></ul>
+  <a class="bp" href="img/blueprint-v0.webp" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
+  <p class="mute">Blueprint v0, all sizes in mm. Tap to open it full size.</p>
+ </div>
+</section>
+
+<style>
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .log{list-style:none;padding:0;margin:0}
@@ -235,10 +256,21 @@ const log=[
  ["Dec 12, 2026","Project started. Planned the design: a mirrored shape, palm plate with forearm cuff, silicone skin, and room for muscle-signal control later."],
  ["Dec 12, 2026","Set up the project files and a measurements sheet."],
  ["Dec 14, 2026","First reference photos of both hands. Confirmed the layout and noted the spots to keep padding on. Next round adds a ruler for real measurements."],
- ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."]
+ ["Dec 14, 2026","Worked out the moving parts: a swashplate thumb on a ball joint, nitinol muscle wires in pairs, and a silent liquid cooling loop."],
+ ["Dec 15, 2026","First draft parts modeled: index and thumb segments, the swashplate and the thumb base. Plus a blueprint sheet. Sizes are placeholders until measurements come in."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
+const parts=[
+ ["index_proximal","Index · proximal","45 mm, hollow, 2 tendons"],
+ ["index_middle","Index · middle","26 mm, flexure slots"],
+ ["index_distal","Index · tip","22 mm, rounded tip"],
+ ["thumb_proximal","Thumb · proximal","32 mm"],
+ ["thumb_distal","Thumb · tip","28 mm"],
+ ["swashplate","Swashplate","30 mm, 12 tendon points"],
+ ["thumb_base","Thumb base","Ball stud + flange"]
+];
+document.getElementById('pg').innerHTML=parts.map(p=>`<li><img src="img/${p[0]}.webp" alt="${p[1]} render" loading="lazy"><b>${p[1]}</b><span>${p[2]}</span></li>`).join('');
 document.getElementById('pbar').style.width='11%';
 }
 </script>

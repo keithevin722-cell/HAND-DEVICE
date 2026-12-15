@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1320" font-family="Archivo, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 Z" fill="#9fd0ff"/></marker><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 L0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern></defs>
+<rect width="1400" height="1320" fill="#123a63"/><rect width="1400" height="1320" fill="url(#g)"/>
+<rect x="16" y="16" width="1368" height="1288" fill="none" stroke="#e8f1fb" stroke-width="2"/>
+<text x="70.0" y="52.5" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Index finger · side view</text>
+<path d="M70.0 104.5 L475.0 111.2 L475.0 268.8 L70.0 275.5 Z" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M84.4 118.9 L460.6 125.7 L460.6 254.3 L84.4 261.1 Z" fill="none" stroke="#e8f1fb" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="64.0" y1="138.7" x2="481.0" y2="138.7" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="64.0" y1="241.3" x2="481.0" y2="241.3" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="70.0" y1="90.5" x2="475.0" y2="90.5" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="272.5" y="85.5" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">45</text>
+<text x="272.5" y="297.5" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">Proximal</text>
+<text x="272.5" y="313.5" font-size="11" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 19 → 17.5</text>
+<rect x="476.0" y="186.5" width="11.5" height="7" fill="#ffb27a"/>
+<path d="M481.0 111.2 L715.0 115.8 L715.0 264.2 L481.0 268.8 Z" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M495.4 125.7 L700.6 130.2 L700.6 249.8 L495.4 254.3 Z" fill="none" stroke="#e8f1fb" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="475.0" y1="142.8" x2="721.0" y2="142.8" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="475.0" y1="237.2" x2="721.0" y2="237.2" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="481.0" y1="97.25" x2="715.0" y2="97.25" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="598.0" y="92.2" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">26</text>
+<text x="598.0" y="290.8" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">Middle</text>
+<text x="598.0" y="306.8" font-size="11" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 17.5 → 16.5</text>
+<rect x="716.0" y="186.5" width="11.5" height="7" fill="#ffb27a"/>
+<path d="M721.0 115.8 L856.0 127.0 A63.0 63.0 0 0 1 856.0 253.0 L721.0 264.2 Z" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M735.4 130.2 L841.6 141.4 L841.6 238.6 L735.4 249.8 Z" fill="none" stroke="#e8f1fb" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="715.0" y1="145.4" x2="856.0" y2="145.4" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="715.0" y1="234.6" x2="856.0" y2="234.6" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="721.0" y1="101.75" x2="919.0" y2="101.75" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="820.0" y="96.8" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">22</text>
+<text x="820.0" y="286.2" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">Distal</text>
+<text x="820.0" y="302.2" font-size="11" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 16.5 → 14</text>
+<text x="70.0" y="341.5" font-size="11" font-weight="400" text-anchor="start" fill="#9fd0ff">Orange dashed = tendon paths (ext = extensor, back · flex = flexor, palm). Orange block = nitinol flexure joint.</text>
+<text x="70.0" y="413.5" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Thumb · side view</text>
+<path d="M70.0 465.5 L358.0 470.0 L358.0 650.0 L70.0 654.5 Z" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M84.4 479.9 L343.6 484.4 L343.6 635.6 L84.4 640.1 Z" fill="none" stroke="#e8f1fb" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="64.0" y1="503.3" x2="364.0" y2="503.3" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="64.0" y1="616.7" x2="364.0" y2="616.7" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="70.0" y1="451.5" x2="358.0" y2="451.5" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="214.0" y="446.5" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">32</text>
+<text x="214.0" y="676.5" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">Proximal</text>
+<text x="214.0" y="692.5" font-size="11" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 21 → 20</text>
+<rect x="359.0" y="556.5" width="11.5" height="7" fill="#ffb27a"/>
+<path d="M364.0 470.0 L539.5 483.5 A76.5 76.5 0 0 1 539.5 636.5 L364.0 650.0 Z" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<path d="M378.4 484.4 L525.1 497.9 L525.1 622.1 L378.4 635.6 Z" fill="none" stroke="#e8f1fb" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="358.0" y1="506.0" x2="539.5" y2="506.0" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="358.0" y1="614.0" x2="539.5" y2="614.0" stroke="#ffb27a" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="364.0" y1="456.0" x2="616.0" y2="456.0" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="490.0" y="451.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">28</text>
+<text x="490.0" y="672.0" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">Distal</text>
+<text x="490.0" y="688.0" font-size="11" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 20 → 17</text>
+<text x="70.0" y="720.5" font-size="11" font-weight="400" text-anchor="start" fill="#9fd0ff">Orange dashed = tendon paths (ext = extensor, back · flex = flexor, palm). Orange block = nitinol flexure joint.</text>
+<text x="105.0" y="795.0" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Swashplate · top view</text>
+<circle cx="240" cy="960" r="135.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<circle cx="240" cy="960" r="51.074999999999996" fill="none" stroke="#e8f1fb" stroke-width="1"/>
+<circle cx="240" cy="960" r="28.575" fill="none" stroke="#e8f1fb" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="240" cy="960" r="108.0" fill="none" stroke="#9fd0ff" stroke-width=".7" stroke-dasharray="2 4"/>
+<circle cx="348.0" cy="960.0" r="7.8" fill="#ffb27a"/>
+<circle cx="294.0" cy="866.5" r="7.8" fill="#ffb27a"/>
+<circle cx="186.0" cy="866.5" r="7.8" fill="#ffb27a"/>
+<circle cx="132.0" cy="960.0" r="7.8" fill="#ffb27a"/>
+<circle cx="186.0" cy="1053.5" r="7.8" fill="#ffb27a"/>
+<circle cx="294.0" cy="1053.5" r="7.8" fill="#ffb27a"/>
+<circle cx="240" cy="960" r="76.5" fill="none" stroke="#9fd0ff" stroke-width=".7" stroke-dasharray="2 4"/>
+<circle cx="306.3" cy="921.8" r="7.8" fill="#ffb27a"/>
+<circle cx="240.0" cy="883.5" r="7.8" fill="#ffb27a"/>
+<circle cx="173.7" cy="921.8" r="7.8" fill="#ffb27a"/>
+<circle cx="173.7" cy="998.2" r="7.8" fill="#ffb27a"/>
+<circle cx="240.0" cy="1036.5" r="7.8" fill="#ffb27a"/>
+<circle cx="306.3" cy="998.2" r="7.8" fill="#ffb27a"/>
+<line x1="105.0" y1="1119.0" x2="375.0" y2="1119.0" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="240.0" y="1114.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 30</text>
+<line x1="240" y1="960" x2="348.0" y2="960" stroke="#9fd0ff" stroke-width="1"/>
+<text x="399.0" y="930.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Outer ring R12 · 6 pts</text>
+<text x="399.0" y="948.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Inner ring R8.5 · 6 pts, offset 30°</text>
+<text x="399.0" y="966.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">12 tendon points, ⌀1.5</text>
+<text x="399.0" y="984.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Holes tilted ±12° (alternating)</text>
+<text x="399.0" y="1002.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">→ differential pull rolls the thumb</text>
+<text x="399.0" y="1020.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Ball socket ⌀6.35 (1/4" steel ball)</text>
+<text x="399.0" y="1038.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Thickness 4.5</text>
+<text x="720.0" y="865.0" font-size="18" font-weight="700" text-anchor="start" fill="#ffffff">Thumb base · side view</text>
+<rect x="720.0" y="1013.0" width="324.0" height="27.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<rect x="828.0" y="941.0" width="108.0" height="72.0" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<circle cx="882.0" cy="914.4" r="28.6" fill="none" stroke="#e8f1fb" stroke-width="1.6"/>
+<line x1="720.0" y1="1062" x2="1044.0" y2="1062" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="882.0" y="1057.0" font-size="12" font-weight="400" text-anchor="middle" fill="#9fd0ff">⌀ 36 flange</text>
+<line x1="1060.0" y1="941.0" x2="1060.0" y2="1040.0" stroke="#9fd0ff" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1066.0" y="994.5" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">11</text>
+<text x="1084.0" y="931.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Steel ball stud (stand-in shown)</text>
+<text x="1084.0" y="949.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">12 PTFE-liner holes ⌀2.4 in flange</text>
+<text x="1084.0" y="967.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">4 × M2.5 screws to palm plate</text>
+<rect x="970" y="1190" width="400" height="100" fill="none" stroke="#e8f1fb" stroke-width="1.5"/>
+<text x="984.0" y="1218.0" font-size="16" font-weight="700" text-anchor="start" fill="#ffffff">HAND-DEVICE · Draft parts v0</text>
+<text x="984.0" y="1240.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Units: mm · Scale: 9 px = 1 mm on screen</text>
+<text x="984.0" y="1260.0" font-size="12" font-weight="700" text-anchor="start" fill="#ffb27a">PLACEHOLDER SIZES (typical adult hand)</text>
+<text x="984.0" y="1278.0" font-size="12" font-weight="400" text-anchor="start" fill="#9fd0ff">Replace with real measurements before printing</text>
+</svg>
