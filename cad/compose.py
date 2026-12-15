@@ -60,9 +60,9 @@ def sheet(part, title, views, note):
 finger_views = [("back", "Back: knuckle"), ("palm", "Palm side: grip-pad pocket"), ("cut", "Cutaway: tendon tubes, ribs")]
 sheet("index_proximal", "Index · proximal segment", finger_views, "45 mm · hollow shell · flexor + extensor guide tubes · flexure slots at both joints")
 sheet("index_middle", "Index · middle segment", finger_views, "26 mm · knuckle bulge · pin holes hold the nitinol flexure strips")
-sheet("index_distal", "Index · fingertip", [("back", "Back: nail bed"), ("palm", "Pad: fingerprint ridges"), ("cut", "Cutaway: tendon anchor pocket")], "22 mm · rounded tip · tendons anchor inside the tip")
+sheet("index_distal", "Index · fingertip", [("back", "Back: nail bed (clear nail, LED below)"), ("palm", "Tip end: hidden flashlight lens"), ("cut", "Cutaway: flashlight + nail LED pockets")], "22 mm · nail LED · hidden flashlight in the tip · tendons anchor inside")
 sheet("thumb_proximal", "Thumb · proximal segment", finger_views, "32 mm · mounts on the swashplate · push-pull tendon tubes")
-sheet("thumb_distal", "Thumb · tip", [("back", "Back: nail bed"), ("palm", "Pad: fingerprint ridges"), ("cut", "Cutaway: tendon anchor pocket")], "28 mm · rounded tip")
+sheet("thumb_distal", "Thumb · tip", [("back", "Back: nail bed (clear nail, LED below)"), ("palm", "Pad: fingerprint ridges"), ("cut", "Cutaway: LED pocket, tendon anchor")], "28 mm · rounded tip")
 sheet("swashplate", "Swashplate", [("top", "Top: numbered points 1-12"), ("bottom", "Underside: stiffening ribs"), ("cut", "Cutaway: ball socket, angled holes")], "30 mm · two tendon rings · holes tilted ±12° for thumb roll · snap-fit ball cup")
 sheet("thumb_base", "Thumb base", [("top", "Top: ball stud, gussets"), ("bottom", "Underside: relief pocket over the bony point"), ("cut", "Cutaway: relief pocket, insert pocket")], "Mounts to the palm plate · countersunk relief clears the bony point · 12 PTFE liner holes · 1/4\" steel ball")
 

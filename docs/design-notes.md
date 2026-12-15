@@ -122,6 +122,49 @@ So he can **feel** what the fingers feel.
 - Driven from the same controller (PWM through small driver chips, e.g. DRV2605 for LRAs).
 - Keep them away from the EMG electrodes. Vibration can show up as noise, so the firmware can pause the buzz for a few ms while sampling EMG.
 
+## Fingernail lights
+
+- A **tiny addressable RGB LED** (2020 size, e.g. SK6805-2020) sits in a pocket under each nail (index and thumb). The nail cap is printed in **clear or frosted resin**, so the whole nail glows.
+- **Color follows pressure:** off at rest, then blue for a light touch, green for a medium grip, yellow for firm, and red for near max grip (also a warning).
+- Extra signals: a pulsing red for overheat, an amber blink for low battery, and a quick white flash when the grip locks.
+- **Off by default in "lifelike mode",** so the nails look real. He turns them on from the app.
+- Wires run from the LED pocket down a small channel into the center core (modeled in `index_distal` and `thumb_distal`).
+
+## Hidden flashlight (index fingertip)
+
+- A **mid-power white LED** (3535 size, about 0.5–1 W, roughly 50–100 lumens) on a small aluminum heat spreader, in a pocket in the index tip.
+- It shines out through a **3 mm lens at the very end of the fingertip.** A thin skin-tone silicone window over the lens hides it when off, and light passes through when on.
+- **Turned on from the app** or by a gesture (e.g. a thumb double-tap on the index pad, read by the touch sensors).
+- **Heat limit:** auto-dims after about 60 s at full power and has a temperature cutoff. It's close to skin and silicone.
+- Powered from the forearm battery through the center channel (modeled in `index_distal`).
+
+## Companion app (Bluetooth)
+
+The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. The phone app connects over BLE.
+
+**Toggles and settings**
+- Lifelike mode (all lights off) / nail lights on / flashlight
+- Forearm buzzers on/off and strength
+- Slip reflex on/off
+- Grip sensitivity (how much EMG = how much force) and max grip force
+- Solenoid-only "gentle mode" (nitinol disabled)
+- Cooling: auto / quiet / max
+- Gesture setup (e.g. what a double-tap does)
+
+**Stats and status**
+- Battery %, time remaining and charge cycles
+- Wire, coolant and coil temperatures
+- Live pressure per touch zone (a mirror of the nail colors)
+- Grip count, hours worn, peak force
+- EMG signal strength per channel (helps electrode placement)
+
+**Maintenance**
+- Calibration wizard (EMG, sensors, tendon positions)
+- Firmware updates over the air
+- Fault log (overheat events, sensor faults, failed wires)
+
+**Safety rule:** the app can only change settings within the firmware's hard limits. Max force and temperature cutoffs can't be overridden from the phone.
+
 ## Cooling: silent liquid loop
 
 - Each wire runs in a thin tube of coolant (water + glycol, or a dielectric fluid).
@@ -153,3 +196,4 @@ So he can **feel** what the fingers feel.
 5. Silicone skin
 6. EMG control
 7. Solenoid stage, touch sensors and forearm buzzers (sensors and buzzers can be tested early on the bench)
+8. Nail lights, flashlight and the companion app

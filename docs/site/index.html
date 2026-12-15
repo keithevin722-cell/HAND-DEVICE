@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, touch sensing with forearm buzzer feedback, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, touch sensing with forearm buzzer feedback, pressure-colored nail lights, a hidden fingertip flashlight, a companion app concept, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -240,6 +240,54 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
 </section>
 
 <style>
+.lights .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.lights .wrap{grid-template-columns:minmax(0,1fr)}}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.scale div{border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;font-weight:600;color:#10161d}
+.phone{max-width:300px;margin:0 auto;border-radius:34px;padding:14px;background:#10161d;box-shadow:0 0 0 2px var(--line)}
+.scr{border-radius:24px;background:#f4f6f9;color:#141a21;padding:16px 14px}
+.scr h4{margin:0 0 2px;font-size:18px}.scr .sub{font-size:13px;color:#5a6672;margin-bottom:12px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.stat div{background:#fff;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:#5a6672}
+.stat b{display:block;font-size:17px;color:#141a21}
+.tg{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px}
+.sw{width:40px;height:24px;border-radius:12px;background:#c9d2db;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on{background:#ff6a13}.sw.on::after{left:19px}
+</style>
+<section class="band lights">
+ <div class="wrap">
+  <div>
+   <h2>Nail lights show grip pressure, and a flashlight hides in the fingertip</h2>
+   <p class="mute">A tiny color LED under each clear nail glows by pressure. They're off in lifelike mode, so the nails look real.</p>
+   <div class="scale">
+    <div style="background:#e9eef3">Off<br><span style="font-weight:400">at rest</span></div>
+    <div style="background:#7fb3ff">Blue<br><span style="font-weight:400">light</span></div>
+    <div style="background:#5fd38d">Green<br><span style="font-weight:400">medium</span></div>
+    <div style="background:#ffd34d">Yellow<br><span style="font-weight:400">firm</span></div>
+    <div style="background:#ff6b5b">Red<br><span style="font-weight:400">near max</span></div>
+   </div>
+   <p style="margin-top:18px"><b>Hidden flashlight:</b> a small bright LED in the index fingertip shines through a 3 mm lens at the very tip. A thin skin-colored window keeps it invisible when it's off. Turn it on from the app or with a thumb double-tap.</p>
+   <p><b>Companion app:</b> connects over Bluetooth to switch features on and off, adjust grip strength and sensitivity, show battery, temperatures and live pressure, run calibration, and install updates. The safety limits stay locked in the hand itself.</p>
+  </div>
+  <div>
+   <div class="phone" role="img" aria-label="Concept of the companion app screen with battery, temperature and grip stats, and toggles for lifelike mode, nail lights, flashlight, buzzers and slip reflex">
+    <div class="scr">
+     <h4>Hand</h4><div class="sub">Connected · Lifelike mode</div>
+     <div class="stat"><div><b>82%</b>battery</div><div><b>31°C</b>wires</div><div><b>214</b>grips today</div></div>
+     <div class="tg">Lifelike mode<span class="sw on"></span></div>
+     <div class="tg">Nail lights<span class="sw"></span></div>
+     <div class="tg">Flashlight<span class="sw"></span></div>
+     <div class="tg">Forearm buzzers<span class="sw on"></span></div>
+     <div class="tg">Slip reflex<span class="sw on"></span></div>
+    </div>
+   </div>
+   <p class="mute" style="text-align:center;font-size:13px;margin-top:8px">App concept with sample numbers.</p>
+  </div>
+ </div>
+</section>
+
+<style>
 .parts{background:var(--band)}
 .asm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:18px}
 @media(max-width:760px){.asm{grid-template-columns:minmax(0,1fr)}}
@@ -258,7 +306,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
   <div class="asm">
    <figure style="margin:0">
-    <video src="img/animation.mp4?v=20261215b" poster="img/animation-poster.webp?v=20261215b" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
+    <video src="img/animation.mp4?v=20261215c" poster="img/animation-poster.webp?v=20261215c" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
     <figcaption class="mute" style="font-size:14px;text-align:center;margin-top:8px">The pieces moving together. Thicker tendons are the ones pulling.</figcaption>
    </figure>
    <ul>
@@ -270,7 +318,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
    </ul>
   </div>
   <ul class="pg" id="pg"></ul>
-  <a class="bp" href="img/blueprint-v0.webp?v=20261215b" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp?v=20261215b" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
+  <a class="bp" href="img/blueprint-v0.webp?v=20261215c" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp?v=20261215c" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
   <p class="mute">Blueprint v0, all sizes in mm. Tap any picture to open it full size.</p>
  </div>
 </section>
@@ -328,7 +376,8 @@ const log=[
  ["Dec 15, 2026","Detailed the parts: finger-shaped segments, nail beds, fingerprint ridges, grip-pad pockets, tendon guide tubes and numbered tendon points. New renders show three views of each part, including a cutaway, plus an assembled view."],
  ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."],
  ["Dec 15, 2026","Added a countersunk relief pocket under the thumb base. It sits over the bony point on his hand so nothing presses on it, with a groove for a soft cushion ring around it."],
- ["Dec 15, 2026","Planned a two-stage drive: a solenoid on every tendon for soft presses, with nitinol joining in for more force. Added touch sensors in the finger pads, a slip reflex, and forearm buzzers so he can feel pressure."]
+ ["Dec 15, 2026","Planned a two-stage drive: a solenoid on every tendon for soft presses, with nitinol joining in for more force. Added touch sensors in the finger pads, a slip reflex, and forearm buzzers so he can feel pressure."],
+ ["Dec 15, 2026","Added color nail lights that show grip pressure, a hidden flashlight in the index fingertip, and plans for a Bluetooth companion app with settings and stats."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
@@ -336,7 +385,7 @@ const parts=[
  ["index_proximal","Index proximal segment"],["index_middle","Index middle segment"],["index_distal","Index fingertip"],
  ["thumb_proximal","Thumb proximal segment"],["thumb_distal","Thumb tip"],["swashplate","Swashplate"],["thumb_base","Thumb base"]
 ];
-document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp?v=20261215b" target="_blank" rel="noopener"><img src="img/${p[0]}.webp?v=20261215b" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
+document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp?v=20261215c" target="_blank" rel="noopener"><img src="img/${p[0]}.webp?v=20261215c" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
 document.getElementById('pbar').style.width='11%';
 }
 </script>

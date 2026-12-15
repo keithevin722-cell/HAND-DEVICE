@@ -120,7 +120,20 @@ module pad_pocket(len, w0, w1, tip) {
     hull() for (z=[z0,z1]) translate([0,0,z]) rotate([90,0,0]) cylinder(d=wm*0.62, h=5);
 }
 
+// LED pocket under the nail (2020-size addressable RGB LED, e.g. SK6805-2020),
+// with a wire hole down to the center channel. Nail cap is printed in clear resin.
+led_pocket = [3.0, 1.4, 3.0];   // x (width), y (depth into finger), z (along finger)
+module nail_led(len, w1) {
+  translate([0, w1*flat*0.5 - 0.5 - led_pocket[1], len - w1*0.75])
+    translate([-led_pocket[0]/2, 0, -led_pocket[2]/2]) cube(led_pocket);
+  // wire channel from LED pocket to center core
+  hull() {
+    translate([0, w1*flat*0.5 - 1.2, len - w1*0.75]) rotate([90,0,0]) cylinder(d=1.2, h=0.1, $fn=16);
+    translate([0, 0, len - w1*0.75 - 3]) rotate([90,0,0]) cylinder(d=1.2, h=0.1, $fn=16);
+  }
+}
 module tip_details(len, w1) {
+  nail_led(len, w1);
   // nail plate: flat 0.5 mm pocket on the back of the tip
   translate([0, w1*flat*0.5 - 0.5, len - w1*1.05]) rotate([-4,0,0])
     hull() { translate([0,0,0]) scale([w1*0.30,1,1]) rotate([-90,0,0]) cylinder(r=1, h=4, $fn=48);
@@ -133,7 +146,23 @@ module tip_details(len, w1) {
     }
 }
 
-module segment(p, tip=false) {
+// Hidden flashlight in the index fingertip: a mid-power white LED (3535 size,
+// ~0.5-1 W) on a small aluminum star, shining out through a 3 mm lens at the
+// very end of the tip. A thin skin-tone silicone window hides the lens when off.
+light_lens_d = 3.2;
+light_led    = [4.0, 4.0, 2.4];
+module flashlight(len, w1) {
+  zl = len - w1*0.30;
+  translate([-light_led[0]/2, -light_led[1]/2, zl]) cube(light_led);           // LED + heat spreader pocket
+  translate([0,0,zl]) cylinder(d=light_lens_d, h=w1, $fn=32);                 // lens bore out the tip
+  translate([0,0,zl+light_led[2]+0.8]) cylinder(d=light_lens_d+1.6, h=0.6, $fn=32); // lens seat
+  hull() {                                                                     // power wires to the core
+    translate([0,0,zl]) cylinder(d=1.4, h=0.1, $fn=16);
+    translate([0,0,len - w1*0.5 - 1.5]) cylinder(d=1.4, h=0.1, $fn=16);
+  }
+}
+
+module segment(p, tip=false, light=false) {
   len=p[0]; w0=p[1]; w1=p[2];
   color(PRINT) difference() {
     union() {
@@ -148,6 +177,7 @@ module segment(p, tip=false) {
     joints(len, w0, w1, tip);
     if (!tip) pad_pocket(len, w0, w1, tip);
     if (tip) tip_details(len, w1);
+    if (light) flashlight(len, w1);
   }
 }
 
@@ -310,7 +340,7 @@ module animate_scene(t) {
 module show(p) {
   if (p=="index_proximal") segment(index_prox);
   if (p=="index_middle")   segment(index_mid);
-  if (p=="index_distal")   segment(index_dist, true);
+  if (p=="index_distal")   segment(index_dist, true, true);
   if (p=="thumb_proximal") segment(thumb_prox);
   if (p=="thumb_distal")   segment(thumb_dist, true);
   if (p=="swashplate")     swashplate();
