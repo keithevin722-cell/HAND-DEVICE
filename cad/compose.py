@@ -38,7 +38,7 @@ def recolor(im):
 def load(name):
     im = Image.open(f"{RAW}/{name}.png").convert("RGB")
     im = crop(im)
-    if name.endswith("_cut"):
+    if name.endswith("_cut") or name.startswith("cuff_"):
         im = recolor(im)
     return im
 
@@ -65,6 +65,11 @@ sheet("thumb_proximal", "Thumb · proximal segment", finger_views, "32 mm · mou
 sheet("thumb_distal", "Thumb · tip", [("back", "Back: nail bed (clear nail, LED below)"), ("palm", "Pad: fingerprint ridges"), ("cut", "Cutaway: LED pocket, tendon anchor")], "28 mm · rounded tip")
 sheet("swashplate", "Swashplate", [("top", "Top: numbered points 1-12"), ("bottom", "Underside: stiffening ribs"), ("cut", "Cutaway: ball socket, angled holes")], "30 mm · two tendon rings · holes tilted ±12° for thumb roll · snap-fit ball cup")
 sheet("thumb_base", "Thumb base", [("top", "Top: ball stud, gussets"), ("bottom", "Underside: relief pocket over the bony point"), ("cut", "Cutaway: relief pocket, insert pocket")], "Mounts to the palm plate · countersunk relief clears the bony point · 12 PTFE liner holes · 1/4\" steel ball")
+
+sheet("index_knuckle", "Index knuckle · mini swashplate", [("top", "Top: EXT / LUM / DI1 / PI1 points"), ("bottom", "Underside: ball socket, snap slits"), ("cut", "Cutaway: socket + center pass-through")], "20 mm · 4 tendons bend the knuckle and swing the finger side to side · 3/16\" steel ball")
+sheet("index_base", "Index base", [("top", "Top: ball stud + 30° side stops"), ("bottom", "Underside: countersunk screws"), ("cut", "Cutaway: stud insert, liner holes")], "Mounts in the palm plate · 4 liner holes + 2 for FDP/FDS")
+
+sheet("cuff", "Forearm cuff + palm plate (placeholder shapes)", [("back", "Back half: battery, boards, 18 solenoids"), ("palmside", "Palm half: 6 EMG windows, 6 buzzer pockets"), ("plate", "Palm plate: thumb + index mounts")], "Real shapes come from his scans · every bay is sized for the real parts so the layout can be test-fitted now")
 
 a = crop(Image.open(f"{RAW}/assembly.png"))
 a.thumbnail((1800, 1100))

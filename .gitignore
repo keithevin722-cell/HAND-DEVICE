@@ -12,3 +12,7 @@ build/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# PlatformIO
+firmware/.pio/
+firmware/test/t

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand device progress</title>
-<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, touch sensing with forearm buzzer feedback, pressure-colored nail lights, a hidden fingertip flashlight, a companion app concept, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
+<meta name="claude:search" content="A project progress page for a 3D-printed, lifelike partial-hand device that replaces a thumb and index finger. Shows a labeled drawing of the device, a concept diagram of its muscles and cooling, renders and an animation of the draft 3D-printed parts with a blueprint sheet, touch sensing with forearm buzzer feedback, pressure-colored nail lights, a hidden fingertip flashlight, a working companion app, the full electronics design with wiring and parts budget, a six-stage build tracker, a dated build log and what comes next. Looks like a clean workshop build journal with a printer-orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ svg.dev{width:100%;height:auto;display:block}
    <h1>Building a new thumb and index finger</h1>
    <p>A 3D-printed partial-hand device shaped from a mirror image of the other hand. It's held on by a palm plate and forearm cuff, and covered in color-matched silicone skin. It's being built so it can be powered by forearm muscle signals later on.</p>
    <div class="now"><b>Up next: measurements and scans</b><span class="mute">Segment lengths from the good hand, plus fit sizes from the other hand.</span></div>
-   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a></p>
+   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a> · <a href="#electronics" style="color:var(--blue);font-weight:600">Electronics</a> · <a href="app.html" style="color:var(--blue);font-weight:600">Open the companion app</a></p>
   </div>
   <svg class="dev" viewBox="0 0 520 440" role="img" aria-label="Drawing of the device: forearm cuff, wrist hinge, palm plate, printed thumb and index finger beside three natural fingers">
    <defs>
@@ -288,6 +288,49 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
 </section>
 
 <style>
+.elec .kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:16px 0}
+.elec .kf div{border-radius:12px;padding:12px;background:var(--band)}
+.elec .kf b{display:block;font-size:30px;line-height:1.1;color:var(--or)}
+.elec .kf span{font-size:14px;color:var(--mute)}
+.ewire{display:block;border-radius:12px;overflow:hidden;margin-top:8px;background:#f7f9fb}.ewire img{width:100%;height:auto;display:block}
+.ecost{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.ecost li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.eb{height:10px;background:var(--band);border-radius:99px;overflow:hidden}.eb i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.ecost b{text-align:right}
+.etwo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:760px){.etwo{grid-template-columns:minmax(0,1fr)}}
+.elinks a{color:var(--blue);font-weight:600}
+</style>
+<section class="band elec" id="electronics">
+ <div class="wrap">
+  <h2>All the electronics are designed, and the app works today</h2>
+  <p class="mute">One ESP32-S3 controller in the forearm cuff runs everything. It reads his forearm muscles, drives every tendon push-pull, feels through the finger pads, and keeps every safety limit locked in.</p>
+  <div class="kf">
+   <div><b>18</b><span>muscles, each a solenoid + 3 nitinol units</span></div>
+   <div><b>72</b><span>drive channels</span></div>
+   <div><b>6</b><span>EMG sensors on his forearm</span></div>
+   <div><b>6</b><span>touch zones + 6 forearm buzzers</span></div>
+   <div><b>5–10 h</b><span>normal use per charge (65 Wh)</span></div>
+  </div>
+  <a class="ewire" href="img/wiring.webp?v=20261215d" target="_blank" rel="noopener"><img src="img/wiring.webp?v=20261215d" alt="Wiring overview: battery and power on the left, ESP32-S3 in the middle, I2C buses to PWM drivers, ADCs, touch-sensor and buzzer multiplexers, muscles in the cuff, and sensors, nail LEDs and flashlight in the hand"></a>
+  <div class="etwo">
+   <div>
+    <h3 style="margin:0">Parts budget: about $1,954</h3>
+    <ul class="ecost"><li><span>Solenoids + nitinol</span><div class="eb"><i style="width:100%"></i></div><b>$374</b></li><li><span>Cooling loop</span><div class="eb"><i style="width:96%"></i></div><b>$360</b></li><li><span>Muscle sensors (EMG)</span><div class="eb"><i style="width:69%"></i></div><b>$259</b></li><li><span>Filament, silicone, resin</span><div class="eb"><i style="width:52%"></i></div><b>$195</b></li><li><span>Muscle drivers</span><div class="eb"><i style="width:41%"></i></div><b>$154</b></li><li><span>Position + temperature</span><div class="eb"><i style="width:32%"></i></div><b>$118</b></li><li><span>Touch sensors</span><div class="eb"><i style="width:30%"></i></div><b>$111</b></li><li><span>Battery + power</span><div class="eb"><i style="width:26%"></i></div><b>$98</b></li><li><span>Buzzers</span><div class="eb"><i style="width:24%"></i></div><b>$91</b></li><li><span>Wiring</span><div class="eb"><i style="width:23%"></i></div><b>$85</b></li><li><span>Hardware</span><div class="eb"><i style="width:15%"></i></div><b>$56</b></li><li><span>Controller</span><div class="eb"><i style="width:8%"></i></div><b>$30</b></li><li><span>Nail lights + flashlight</span><div class="eb"><i style="width:6%"></i></div><b>$22</b></li></ul>
+    <p class="mute" style="font-size:13px">Estimated prices for premium parts. The full list with part numbers is in the repo.</p>
+   </div>
+   <div class="elinks">
+    <h3 style="margin:0 0 8px">What's built</h3>
+    <p><b>Firmware:</b> grip control, two-stage drive, slip reflex, buzzers, lights, cooling and safety. The decision logic passes 150+ automated checks.</p>
+    <p><b>Companion app:</b> runs in Chrome on Android or a computer, and in the Bluefy browser on iPhone. <a href="app.html">Open the app</a> and tap Demo to try it now.</p>
+    <p><b>Cuff and palm plate:</b> every bay is sized for the real parts. The final shapes come from his scans.</p>
+    <p><a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/electronics">Electronics + parts list</a> · <a href="https://github.com/keithevin722-cell/HAND-DEVICE/tree/main/firmware">Firmware</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
 .parts{background:var(--band)}
 .asm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:18px}
 @media(max-width:760px){.asm{grid-template-columns:minmax(0,1fr)}}
@@ -306,11 +349,11 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <p><span class="warn">Placeholder sizes</span> <span class="mute">Each part is modeled on a typical adult hand. They get resized to his real measurements before anything is printed. The palm plate and forearm cuff are built from the hand scans, so they come later.</span></p>
   <div class="asm">
    <figure style="margin:0">
-    <video src="img/animation.mp4?v=20261215c" poster="img/animation-poster.webp?v=20261215c" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
+    <video src="img/animation.mp4?v=20261215d" poster="img/animation-poster.webp?v=20261215d" autoplay muted loop playsinline controls style="width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#f8f9fb;border-radius:12px" aria-label="Animation: the index finger curls and straightens while the thumb tilts and rolls on the swashplate; pulling tendons thicken"></video>
     <figcaption class="mute" style="font-size:14px;text-align:center;margin-top:8px">The pieces moving together. Thicker tendons are the ones pulling.</figcaption>
    </figure>
    <ul>
-    <li><b>In the animation:</b> the index finger curls and straightens on its flexure joints. The thumb circles and rolls on the swashplate, then curls its tip.</li>
+    <li><b>In the animation:</b> the index finger curls, straightens and swings side to side on its own knuckle swashplate (never more than 30° each way). The thumb circles and rolls on the swashplate, then curls its tip.</li>
     <li><b>Thumb</b> sits on the swashplate, which tilts and rolls on a 1/4" steel ball. The thumb base has a cushioned relief pocket underneath, so it never presses on the bony point on his hand. The 12 tendons below it run to the forearm muscles.</li>
     <li><b>Index finger</b> has three segments joined by nitinol flexure strips. Each one has a pull tendon (orange) and a return tendon (blue).</li>
     <li>Every finger segment is hollow, with guide tubes for the tendons and a center channel for wiring and coolant.</li>
@@ -318,7 +361,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
    </ul>
   </div>
   <ul class="pg" id="pg"></ul>
-  <a class="bp" href="img/blueprint-v0.webp?v=20261215c" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp?v=20261215c" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
+  <a class="bp" href="img/blueprint-v0.webp?v=20261215d" target="_blank" rel="noopener"><img src="img/blueprint-v0.webp?v=20261215d" alt="Blueprint sheet: index finger and thumb side views with lengths, swashplate top view with 12 tendon points, thumb base side view"></a>
   <p class="mute">Blueprint v0, all sizes in mm. Tap any picture to open it full size.</p>
  </div>
 </section>
@@ -377,15 +420,17 @@ const log=[
  ["Dec 15, 2026","Animated the assembled pieces to show how the finger curls and the thumb tilts and rolls, with the pulling tendons highlighted."],
  ["Dec 15, 2026","Added a countersunk relief pocket under the thumb base. It sits over the bony point on his hand so nothing presses on it, with a groove for a soft cushion ring around it."],
  ["Dec 15, 2026","Planned a two-stage drive: a solenoid on every tendon for soft presses, with nitinol joining in for more force. Added touch sensors in the finger pads, a slip reflex, and forearm buzzers so he can feel pressure."],
- ["Dec 15, 2026","Added color nail lights that show grip pressure, a hidden flashlight in the index fingertip, and plans for a Bluetooth companion app with settings and stats."]
+ ["Dec 15, 2026","Added color nail lights that show grip pressure, a hidden flashlight in the index fingertip, and plans for a Bluetooth companion app with settings and stats."],
+ ["Dec 15, 2026","Gave the index knuckle its own mini swashplate so the finger swings side to side, capped at 30° each way by a physical stop and the firmware. Switched the fast muscle units to thin nitinol fiber."],
+ ["Dec 15, 2026","Designed all of the electronics (18 muscles, 72 channels, wiring diagram and parts list), wrote the firmware, built the companion app, and modeled the forearm cuff and palm plate with bays for every part."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
 const parts=[
  ["index_proximal","Index proximal segment"],["index_middle","Index middle segment"],["index_distal","Index fingertip"],
- ["thumb_proximal","Thumb proximal segment"],["thumb_distal","Thumb tip"],["swashplate","Swashplate"],["thumb_base","Thumb base"]
+ ["thumb_proximal","Thumb proximal segment"],["thumb_distal","Thumb tip"],["swashplate","Swashplate"],["thumb_base","Thumb base"],["index_knuckle","Index knuckle swashplate"],["index_base","Index base"],["cuff","Forearm cuff and palm plate"]
 ];
-document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp?v=20261215c" target="_blank" rel="noopener"><img src="img/${p[0]}.webp?v=20261215c" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
+document.getElementById('pg').innerHTML=parts.map(p=>`<li><a href="img/${p[0]}.webp?v=20261215d" target="_blank" rel="noopener"><img src="img/${p[0]}.webp?v=20261215d" alt="${p[1]}: three views including a cutaway" loading="lazy"></a></li>`).join('');
 document.getElementById('pbar').style.width='11%';
 }
 </script>

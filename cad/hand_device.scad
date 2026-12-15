@@ -43,6 +43,14 @@ cushion_w     = 1.4;   // groove for a soft silicone/foam ring around the openin
 base_ring  = [16.2, 13.2];  // thumb base tendon-hole rings (outside the relief pocket)
 base_flange = 40;
 
+/* [Index knuckle mini swashplate] */
+k_plate_d = 20;     // mini swashplate diameter
+k_plate_t = 3.6;
+k_ring_r  = 7.2;    // 4 tendon points at 90 deg: EXT (back), LUM (palm), DI1 (thumb side), PI1 (middle side)
+k_ball_d  = 4.76;   // 3/16" steel ball
+k_pass_d  = 4.2;    // center pass-through for FDP + FDS tendons and wiring
+k_side_max = 30;    // HARD LIMIT: side swing (toward thumb / middle finger), degrees each way
+
 /* [Swashplate] */
 swash_d  = 30;
 swash_t  = 4.5;
@@ -239,6 +247,49 @@ module thumb_base(show_ball=true) {
   if (show_ball) color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
 }
 
+
+// ---------- index knuckle (MCP) mini swashplate ----------
+module index_knuckle() {
+  color(PRINT) difference() {
+    union() {
+      hull() { cylinder(d=k_plate_d-1.2, h=k_plate_t); translate([0,0,0.6]) cylinder(d=k_plate_d, h=k_plate_t-1.2); }
+      translate([0,0,k_plate_t]) cylinder(d1=k_plate_d-2, d2=index_prox[1]*0.82, h=3);   // seat for the proximal segment
+    }
+    // 4 tendon points: +Y back (EXT), -Y palm (LUM), +X thumb side (DI1), -X middle side (PI1)
+    for (a=[0:90:270]) rotate([0,0,a]) translate([k_ring_r,0,-1]) cylinder(d=tendon_d+0.25, h=k_plate_t+6, $fn=24);
+    labels=["DI1","EXT","PI1","LUM"];
+    for (i=[0:3]) rotate([0,0,i*90]) translate([k_ring_r+0.2,0,k_plate_t+3-0.5]) rotate([0,0,90])
+      linear_extrude(1) text(labels[i], size=1.6, halign="center", valign="center", font="Liberation Sans:style=Bold");
+    // ball socket from below, and center pass-through for FDP/FDS
+    translate([0,0,-0.6]) sphere(d=k_ball_d+0.15, $fn=40);
+    cylinder(d=k_pass_d, h=20, $fn=32);
+    for (a=[0,90]) rotate([0,0,a]) translate([-0.35, -(k_ball_d+3)/2, -1]) cube([0.7, k_ball_d+3, 2.2]);
+    // screw holes to fix the proximal segment
+    for (a=[45,225]) rotate([0,0,a]) translate([5,0,0]) cylinder(d=1.8, h=10, $fn=20);
+  }
+}
+
+module index_base(show_ball=true) {   // mounts in the palm plate, carries the knuckle ball stud
+  color(PRINT) difference() {
+    union() {
+      hull() { cylinder(d=k_plate_d+8, h=2.2); translate([0,0,0.5]) cylinder(d=k_plate_d+9, h=1.2); }
+      cylinder(d1=13, d2=8, h=6);
+      translate([0,0,6]) cylinder(d1=5, d2=3, h=1.6);
+      // side-swing stops (thumb side +X, middle-finger side -X): the knuckle plate's
+      // underside lands on these at k_side_max. Palm and back directions stay open for bending.
+      // two posts per side, flanking the DI1 / PI1 tendon holes
+      for (sx=[-1,1]) for (sy=[-1,1]) let(x=8*cos(30), c=7.6+k_ball_d/2-0.4, ztop=c+0.6-x*sin(k_side_max)-0.25)
+        translate([sx*x, sy*4, 0]) hull() { translate([0,0,ztop-0.6]) cylinder(d=2.2, h=0.6, $fn=24); cylinder(d=3.2, h=1, $fn=24); }
+    }
+    for (a=[0:90:270]) rotate([0,0,a]) translate([k_ring_r+2,0,-1]) { cylinder(d=2.4, h=5, $fn=24); translate([0,0,2.3]) cylinder(d1=2.4, d2=3.4, h=0.8, $fn=24); }
+    // FDP/FDS pass beside the stud (two holes) since the stud is solid
+    for (s=[-1,1]) translate([s*3.2, -3.2, -1]) cylinder(d=1.8, h=10, $fn=20);
+    for (a=[0:120:240]) rotate([0,0,a+30]) translate([(k_plate_d+8)/2-2.2,0,-1]) { cylinder(d=2.2, h=5, $fn=20); translate([0,0,1.7]) cylinder(d1=2.2, d2=4, h=1, $fn=20); }
+    translate([0,0,4]) cylinder(d=2.5, h=6, $fn=20);
+  }
+  if (show_ball) color(STEEL) translate([0,0,7.6+k_ball_d/2-0.4]) sphere(d=k_ball_d, $fn=40);
+}
+
 // ---------- assembly preview ----------
 module tendon_line(a, b, c) color(c) hull() { translate(a) sphere(0.45, $fn=8); translate(b) sphere(0.45, $fn=8); }
 
@@ -266,13 +317,22 @@ module thumb_unit(tilt=22) {
 
 module P(n) if (from_stl) color(PRINT) import(str("../stl/", n, "_v1.stl")); else show(n);
 module flexj(z, w, a) translate([0,-w*flat*0.42,z]) rotate([a,0,0]) translate([0,w*flat*0.42,0]) children();
-module index_finger_s(bend=12) {
+module index_finger_s(bend=12, side=0, kflex=0) {
+  P("index_base");
+  color(STEEL) translate([0,0,7.6+k_ball_d/2-0.4]) sphere(d=k_ball_d, $fn=40);
+  translate([0,0,7.6+k_ball_d/2-0.4]) rotate([kflex,side,0]) translate([0,0,0.6]) {
+    P("index_knuckle");
+    translate([0,0,k_plate_t+3]) index_chain(bend);
+  }
+  for (a=[0:90:270]) let(rr=k_ring_r+2) tendon_line([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.6, rr*sin(a)*0.6, -22], (a==90||a==0)?TENDON_E:TENDON_F);
+  for (x=[-3.2,3.2]) tendon_line([x,-3.2,0],[x*0.6,-2,-22], TENDON_F);
+}
+module index_chain(bend) {
   P("index_proximal");
   flexj(index_prox[0]+0.4, index_prox[2], bend) {
     P("index_middle");
     flexj(index_mid[0]+0.4, index_mid[2], bend) P("index_distal");
   }
-  for (s=[-1,1]) tendon_line([0, s*index_prox[2]*flat*0.27, -26], [0, s*index_prox[2]*flat*0.27, 0], s<0?TENDON_F:TENDON_E);
 }
 module thumb_unit_s(tilt=22) {
   P("thumb_base");
@@ -321,18 +381,28 @@ module animate_scene(t) {
     for (r=[0:1]) for (i=[0:ring_n-1]) let(a=i*360/ring_n + r*(180/ring_n), rr=base_ring[r], d=abs(((a - az + 540) % 360) - 180))
       tendon_a([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.55, rr*sin(a)*0.55, -24], (i%2==0)?TENDON_F:TENDON_E, d < 60);
   }
-  // index finger
+  // index finger on its knuckle swashplate: curls, and swings side to side
+  // (side swing narrows as the knuckle bends, like real collateral ligaments)
   translate([24,0,0]) {
-    b = 4 + 62*curl;
-    P("index_proximal");
-    flexj(index_prox[0]+0.4, index_prox[2], b) {
-      P("index_middle");
-      flexj(index_mid[0]+0.4, index_mid[2], b*0.85) P("index_distal");
+    b    = 4 + 62*curl;
+    kfl  = 30*curl;                                   // knuckle bend
+    side = 26*sin(720*t) * (1 - 0.85*curl);           // side swing (max 30, the hard stop), narrows when bent
+    P("index_base");
+    color(STEEL) translate([0,0,7.6+k_ball_d/2-0.4]) sphere(d=k_ball_d, $fn=40);
+    translate([0,0,7.6+k_ball_d/2-0.4]) rotate([kfl, side, 0]) translate([0,0,0.6]) {
+      P("index_knuckle");
+      translate([0,0,k_plate_t+3]) {
+        P("index_proximal");
+        flexj(index_prox[0]+0.4, index_prox[2], b) {
+          P("index_middle");
+          flexj(index_mid[0]+0.4, index_mid[2], b*0.85) P("index_distal");
+        }
+      }
     }
-    let(dy=index_prox[2]*flat*0.27) {
-      tendon_a([0,-dy,-26],[0,-dy,0], TENDON_F, curl > 0.15 && sin(360*t) > 0);   // flexor pulls while curling
-      tendon_a([0, dy,-26],[0, dy,0], TENDON_E, sin(360*t) < 0);                   // extensor pulls while opening
-    }
+    // knuckle tendons: EXT(+Y) LUM(-Y) DI1(+X) PI1(-X); thicker = pulling
+    for (k=[[0,90,TENDON_E, curl<0.1 && sin(360*t)<0], [1,270,TENDON_F, curl>0.15], [2,0,TENDON_E, side>4], [3,180,TENDON_F, side<-4]])
+      let(a=k[1], rr=k_ring_r+2) tendon_a([rr*cos(a), rr*sin(a), 0], [rr*cos(a)*0.6, rr*sin(a)*0.6, -22], k[2], k[3]);
+    for (x=[-3.2,3.2]) tendon_a([x,-3.2,0],[x*0.6,-2,-22], TENDON_F, curl > 0.15 && sin(360*t) > 0);
   }
 }
 
@@ -345,6 +415,8 @@ module show(p) {
   if (p=="thumb_distal")   segment(thumb_dist, true);
   if (p=="swashplate")     swashplate();
   if (p=="thumb_base")     thumb_base(ball);
+  if (p=="index_knuckle")  index_knuckle();
+  if (p=="index_base")     index_base(ball);
   if (p=="assembly")       assembly();
   if (p=="animate")        animate_scene($t);
 }
@@ -352,9 +424,9 @@ module show(p) {
 module cutaway() difference() { children(); translate([0,-60,-60]) cube([120,120,200]); }
 
 if (part=="all") {
-  names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base"];
+  names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base","index_knuckle","index_base"];
   for (i=[0:len(names)-1]) translate([i*40, 0, 0]) show(names[i]);
 } else {
-  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate";
+  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate" && part!="index_knuckle" && part!="index_base";
   rotate(lay && fing ? [0,90,0] : [0,0,0]) if (cut) cutaway() show(part); else show(part);
 }

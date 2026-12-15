@@ -1,6 +1,15 @@
 # HAND-DEVICE
 
 **Progress site:** https://keithevin722-cell.github.io/HAND-DEVICE/ (served from `docs/site`, and it redeploys automatically on every push)
+**Companion app:** https://keithevin722-cell.github.io/HAND-DEVICE/app.html (Chrome/Edge on Android or a computer, Bluefy on iPhone; tap **Demo** to try it without the hand)
+
+| Area | Where |
+|---|---|
+| Mechanical parts (OpenSCAD, parametric) | `cad/hand_device.scad`, `cad/cuff_palm.scad`, renders in `docs/renders/` |
+| Electronics: architecture, pin map, power budget, wiring | [`electronics/`](electronics/README.md) · [parts list (BOM)](electronics/bom.csv) · [wiring diagram](electronics/wiring.svg) |
+| Firmware (ESP32-S3) | [`firmware/`](firmware/README.md) |
+| Companion app | `docs/site/app.html` |
+| Design decisions | [`docs/design-notes.md`](docs/design-notes.md) |
 
 A lifelike, 3D-printed partial-hand prosthetic that replaces a missing **thumb and index finger** (both rays gone down to the wrist, at the scaphoid). It's built so powered control from forearm muscle signals (EMG) can be added later.
 
@@ -42,7 +51,10 @@ Each picture below shows three views of the part, including a cutaway.
 | Thumb · proximal (32 mm) | [view](docs/renders/thumb_proximal.png) | [STL](stl/thumb_proximal_v1.stl) |
 | Thumb · tip (28 mm) | [view](docs/renders/thumb_distal.png) | [STL](stl/thumb_distal_v1.stl) |
 | Swashplate (30 mm, 12 numbered tendon points) | [view](docs/renders/swashplate.png) | [STL](stl/swashplate_v1.stl) |
-| Thumb base (ball stud + flange) | [view](docs/renders/thumb_base.png) | [STL](stl/thumb_base_v1.stl) |
+| Thumb base (ball stud + flange + relief pocket) | [view](docs/renders/thumb_base.png) | [STL](stl/thumb_base_v1.stl) |
+| Index knuckle mini swashplate (4 tendons) | [view](docs/renders/index_knuckle.png) | [STL](stl/index_knuckle_v1.stl) |
+| Index base (ball stud + 30° side stops) | [view](docs/renders/index_base.png) | [STL](stl/index_base_v1.stl) |
+| Forearm cuff back + palm halves, palm plate (**placeholder shapes**) | [view](docs/renders/cuff.png) | [back](stl/cuff_back_v1_placeholder.stl) · [palm](stl/cuff_palm_v1_placeholder.stl) · [plate](stl/palm_plate_v1_placeholder.stl) |
 
 ![Index proximal](docs/renders/index_proximal.png)
 ![Swashplate](docs/renders/swashplate.png)
@@ -59,7 +71,7 @@ openscad -D 'part="swashplate"' -D ball=false -o stl/swashplate_v1.stl cad/hand_
 
 Re-render every picture: `cad/render.sh` (needs `openscad`, `xvfb-run` and Python Pillow).
 
-The palm plate and forearm cuff aren't modeled yet. They get built from the hand scans.
+The palm plate and forearm cuff are **placeholder shapes**. Every electronics bay is sized for the real parts, but the shells get reshaped to his scans before printing.
 
 ## Layout
 

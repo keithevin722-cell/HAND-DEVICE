@@ -1,0 +1,61 @@
+Section,Qty,Part,Example part / spec,Role,Est. unit USD,Est. total USD
+Control,1,ESP32-S3 dev board,ESP32-S3-DevKitC-1-N16R8,Main controller: BLE app link + Wi-Fi updates + 2 I2C buses,15,15
+Control,1,Spare ESP32-S3 board,ESP32-S3-DevKitC-1-N16R8,Bench testing / backup,15,15
+Drive,5,16-ch PWM driver,PCA9685 breakout (I2C 0x40-0x44),80 PWM channels: 18 solenoids + 54 nitinol motor units + 8 spare,15,75
+Drive,9,8-ch low-side MOSFET board,AO3400A logic-level N-MOSFET x8 (3.3 V gate),Switches nitinol + solenoid current (72 used),8,72
+Drive,72,Schottky diode,SS14 / 1N5819,Flyback protection (solenoids) and reverse protection,0.1,7.2
+Muscles,18,Mini push-pull solenoid,"5 V-6 V frame solenoid, 20x12x11 mm, ~5 mm stroke (e.g. JF-0530B class)",Soft-press stage on every tendon,4,72
+Muscles,60,Nitinol fiber (metres),Dynalloy Flexinol 0.002 in (0.05 mm) HT 90 °C or Toki BioMetal Fiber 50 µm,Motor units 1-2 (fast/fine): 18 muscles x 2 units x 5 fibers x 0.3 m + spare,2.5,150
+Muscles,25,Nitinol muscle wire (metres),Dynalloy Flexinol 0.004 in (0.10 mm) HT 90 °C,Motor unit 3 (strength): 18 muscles x 4 wires x 0.3 m + spare,2.5,62.5
+Muscles,10,Nitinol muscle wire 0.006 in (metres),Dynalloy Flexinol 0.006 in (0.15 mm) HT,Grip-heavy muscles (FDP / FPL),3.5,35
+Muscles,2,Superelastic nitinol strip,0.5 mm x 6 mm superelastic NiTi strip (300 mm),Flexure joints,20,40
+Muscles,1,Crimps + yokes kit,Brass crimp tubes 0.5/1.0 mm + printed yokes,Joins solenoid + nitinol on each tendon,15,15
+Sensing,3,8-ch 12-bit I2C ADC,TI ADS7128 on mini breakout (bus A 0x10-0x12),18 tendon position (Hall) channels + 6 spare,9,27
+Sensing,3,8-ch 12-bit I2C ADC,TI ADS7128 on mini breakout (bus B 0x10-0x12),18 nitinol bundle temperatures + 6 spare,9,27
+Sensing,18,Linear Hall sensor,TI DRV5055A1 (ratiometric) + 2 mm N52 magnet on each yoke,Tendon position feedback,1.5,27
+Sensing,1,Magnet assortment,2x1 mm N52 disc magnets (50 pcs),For Hall position sensing,10,10
+Sensing,18,10k NTC thermistor,0402/glass bead 10k B3950,Nitinol bundle temperature,0.5,9
+Sensing,3,Temperature sensor,TMP117 (bus B 0x48-0x4A),"Coolant, battery, Peltier hot side",6,18
+Touch,8,Barometric pressure sensor (touch),Bosch BMP390 bare + mini flex (cast in silicone),6 touch zones + 2 spare: fingertips + grip pads,6,48
+Touch,8,Bench touch sensor,FSR 402 short tail,Bench testing / fallback,7,56
+Touch,1,I2C multiplexer,TCA9548A (0x70) on palm plate,One channel per touch sensor (BMP390s share an address),7,7
+Feedback,6,Linear resonant actuator,10 mm coin LRA (e.g. Precision Microdrives C10-100),Forearm buzzers: one per touch zone,6,36
+Feedback,6,Haptic driver,TI DRV2605L breakout,Drives each LRA with strength + patterns,8,48
+Feedback,1,I2C multiplexer,TCA9548A (0x71),One channel per DRV2605L (fixed address 0x5A),7,7
+EMG,6,Dry-electrode EMG sensor,DFRobot SEN0240 (OYMotion) analog EMG,Reads his forearm muscles: no gel needed for daily wear,37,222
+EMG,1,Spare EMG sensor,DFRobot SEN0240,Spare / 7th channel,37,37
+Lights,4,Addressable RGB LED,SK6805-2020 (2 used + 2 spare),Nail lights,1,4
+Lights,1,Level shifter,74AHCT1G125,3.3 V -> 5 V data for nail LEDs,1,1
+Lights,2,High-power white LED,Cree XLamp XP-G3 (3.45 mm) on 10 mm star,Hidden flashlight (+1 spare),6,12
+Lights,1,Constant-current LED driver,PT4115 / AL8860 module set to 350 mA,Flashlight driver (PWM dim),5,5
+Cooling,1,Piezo micropump,Bartels mp6 + mp6-OEM driver,Near-silent coolant pump,250,250
+Cooling,2,Small Peltier module,"15x15 mm thermoelectric, 3-5 V, <=2 A",Chills coolant under heavy use (+1 spare),12,24
+Cooling,1,Peltier driver,DRV8871 or logic MOSFET + PWM,Peltier on/off/strength,6,6
+Cooling,1,Aluminium heat spreader,1 mm 6061 sheet ~80x60 mm + thermal pad,Silent hot-side heat dump on the cuff,12,12
+Cooling,1,Cold plate,Micro copper cold plate 15x15 mm (or printed channel on copper),Coolant-to-Peltier contact,15,15
+Cooling,1,Tubing set,1/16 in ID silicone + 0.5/1.0 mm PTFE + barbs + clamps,Coolant loop around every bundle,25,25
+Cooling,1,Phase-change wax,Rubitherm RT31 (or 30-32 °C paraffin) 100 g,Silent heat buffer,20,20
+Cooling,1,Coolant,70/30 distilled water / propylene glycol,Loop fluid,8,8
+Power,4,21700 Li-ion cell,Molicel P45B 4500 mAh,2S2P pack: 7.2 V 9 Ah,8,32
+Power,1,2S BMS,2S 10-15 A protection board with balancing,Pack protection,10,10
+Power,1,USB-C 2S charger,IP2326-based USB-C 2S charger board (15 W),Charging,12,12
+Power,1,Power monitor,INA226 breakout (bus B 0x45),"Battery %, current, power stats",8,8
+Power,1,5 V buck regulator,Pololu D36V50F5 (5 A),"LEDs, LRAs, EMG sensors, solenoid logic",25,25
+Power,1,Main fuse + holder,10 A blade fuse (mini),Pack short protection,5,5
+Power,1,Power switch,Latching pushbutton or slide 10 A,Main on/off,6,6
+Mechanical,4,Steel ball / RC ball link,1/4 in (6.35 mm) chrome steel ball,Thumb ball joint (+spares),2,8
+Mechanical,4,Steel ball,3/16 in (4.76 mm) chrome steel ball,Index knuckle ball joint (+spares),1.5,6
+Mechanical,1,M2 / M2.5 screw kit,Stainless button + countersunk,Assembly,12,12
+Mechanical,1,Threaded inserts,M2 / M2.5 brass heat-set,Printed parts,10,10
+Mechanical,1,Bowden housing,1.5 mm OD PTFE-lined housing (6 m),Tendons through the wrist,20,20
+Materials,1,PETG or nylon filament,1 kg (PETG) / PA12-CF optional,Structure,30,30
+Materials,1,TPU filament,95A 0.5 kg,Grip pads + cushion ring,20,20
+Materials,1,Clear resin parts,Clear/frosted resin (printed by service or resin printer),Nail caps + flashlight lens window,20,20
+Materials,1,Platinum silicone,Smooth-On Dragon Skin 10 Medium trial unit,Skin,35,35
+Materials,1,Silicone pigments,Smooth-On Silc Pig sampler,Skin colour match,30,30
+Materials,1,Soft silicone,Smooth-On Ecoflex 00-30 trial unit,Cushion ring + touch sensor potting,30,30
+Materials,1,Mold making,Mold Star 15 or printed molds + release,Skin molds,30,30
+Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40,40
+Wiring,1,Flex cable,0.5 mm pitch FFC 10-pin + connectors,Palm to cuff signal link,15,15
+Wiring,1,Perfboard / proto PCBs,Double-sided proto boards,Bench harness,15,15
+Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15,15

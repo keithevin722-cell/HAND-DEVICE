@@ -66,6 +66,14 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
 - The size (`relief_d`, `relief_depth`) and position (`relief_offset`) are placeholders in `cad/hand_device.scad`. Set them from the measurements (see `docs/measurements.md`).
 - The base's tendon holes moved out to R13.2 / R16.2 and the flange grew to ⌀40 to clear the pocket.
 
+## Index knuckle: mini swashplate
+
+- A real index MCP joint bends and straightens, **swings side to side about 20–30° when straight**, and twists a little. So the index base gets its own **mini swashplate on a 3/16" (4.76 mm) steel ball.**
+- **4 tendons around it:** EXT (straighten), LUM (bend the knuckle), DI1 (swing toward the thumb), PI1 (swing toward the middle finger). FDP and FDS pass through the center to curl the finger.
+- **Side swing is limited to 30° each way, max.** Two **physical stops** on the index base (thumb side and middle-finger side) catch the knuckle plate at 30°, and the **firmware limit** is the same 30°. The palm and back directions stay open so the knuckle can still bend fully.
+- **Side swing narrows as the knuckle bends,** like real collateral ligaments: 30° straight, down to about 5° at full bend (firmware).
+- The index now has 6 muscles, for **18 muscles total** (72 drive channels).
+
 ## Index finger
 
 - Three segments with **superelastic nitinol flexures** in place of hinge pins: silent, smooth, springs back.
@@ -80,6 +88,12 @@ Together with FPL, EPL, EPB and APB, that's **about 12 points**, each pulling at
   - Position sensing from the wire's own resistance.
 - **One servo** for strong grip (details later).
 - **Bowden cables** carry the pull through the wrist, so wrist bending doesn't change the tendon lengths.
+
+## Nitinol fiber for fast motor units
+
+- **Units 1–2 of every muscle:** bundles of **0.05 mm (0.002") nitinol fiber**, 5 per bundle. Thin fiber cools in about 0.25 s vs about 1 s for 0.10 mm, so movement and release feel natural. Four to five fibers pull about the same as one 0.10 mm wire.
+- **Unit 3:** 0.10 mm wire bundle (4 wires) for strong grip.
+- Fibers are fragile: twist or braid each bundle and crimp it as a group. A snapped fiber only weakens its unit.
 
 ## Two-stage drive: solenoid + nitinol on every tendon
 
@@ -187,7 +201,9 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 - Keep straps and hard edges off the **scar** on the back of the hand and the **callused middle knuckle** (see `scans/photos-2026-12-14/NOTES.md`).
 - Vent heat away from the arm.
 
-## Build order
+## Assembly and test order
+
+Everything is designed now: mechanics, electronics, firmware and app. This is the order to assemble and test it, so each layer is proven before the next goes on.
 
 1. Fit: palm plate, forearm cuff, fixed thumb
 2. Motion: swashplate thumb and flexure index, pulled by hand or by a test servo

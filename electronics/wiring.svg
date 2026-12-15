@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" font-family="Archivo, Arial, sans-serif">
+<style>.t{font-size:15px;font-weight:700;fill:#141a21}.s{font-size:12.5px;fill:#4a5663}.w{font-size:12px;font-weight:700}.h{font-size:22px;font-weight:800;fill:#141a21}.c{font-size:13px;fill:#4a5663}</style>
+<rect width="1600" height="1060" fill="#f7f9fb"/>
+<text x="30" y="42" class="h">HAND-DEVICE · wiring overview</text>
+<text x="30" y="64" class="c">Block level. Exact pins and addresses are in electronics/README.md. Forearm cuff on the left and middle, hand on the right.</text>
+<rect x="30" y="100" width="210" height="92" rx="10" fill="#fff1f1" stroke="#e5484d" stroke-width="1.6"/>
+<text x="42" y="122" class="t">Battery 2S2P 21700</text>
+<text x="42" y="142" class="s">Molicel P45B ×4</text>
+<text x="42" y="159" class="s">7.2 V · 9 Ah · ≈65 Wh</text>
+<rect x="30" y="215" width="210" height="76" rx="10" fill="#fff1f1" stroke="#e5484d" stroke-width="1.6"/>
+<text x="42" y="237" class="t">BMS 2S + USB-C charger</text>
+<text x="42" y="257" class="s">balancing, 10–15 A protection</text>
+<rect x="30" y="314" width="210" height="76" rx="10" fill="#fff1f1" stroke="#e5484d" stroke-width="1.6"/>
+<text x="42" y="336" class="t">Fuse 10 A + main switch</text>
+<text x="42" y="356" class="s">panic button on GPIO 21</text>
+<rect x="30" y="413" width="210" height="76" rx="10" fill="#fff1f1" stroke="#e5484d" stroke-width="1.6"/>
+<text x="42" y="435" class="t">INA226 power monitor</text>
+<text x="42" y="455" class="s">battery %, current (bus B)</text>
+<rect x="30" y="512" width="210" height="76" rx="10" fill="#fff7e6" stroke="#f5a524" stroke-width="1.6"/>
+<text x="42" y="534" class="t">5 V buck (5 A)</text>
+<text x="42" y="554" class="s">Pololu D36V50F5 · EN GPIO 15</text>
+<path d="M135 192 L135 215" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M135 291 L135 314" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M135 390 L135 413" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M135 489 L135 512" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M240 450 L270 450 L270 980 L600 980" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="290" y="972" class="w" fill="#e5484d">7.2 V rail → nitinol + solenoids + Peltier</text>
+<path d="M240 550 L300 550 L300 640" fill="none" stroke="#f5a524" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="308" y="600" class="w" fill="#f5a524">5 V rail</text>
+<rect x="30" y="640" width="210" height="120" rx="10" fill="#effaf2" stroke="#16a34a" stroke-width="1.6"/>
+<text x="42" y="662" class="t">6× dry EMG sensors</text>
+<text x="42" y="682" class="s">DFRobot SEN0240</text>
+<text x="42" y="699" class="s">on the inside of the cuff</text>
+<text x="42" y="716" class="s">over his forearm muscles</text>
+<text x="42" y="733" class="s">shielded from solenoids</text>
+<path d="M240 700 L420 700" fill="none" stroke="#16a34a" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="250" y="692" class="w" fill="#16a34a">EMG 1–6 → GPIO 1,2,4,5,6,7</text>
+<rect x="420" y="470" width="230" height="300" rx="10" fill="#eef4ff" stroke="#1d3557" stroke-width="1.6"/>
+<text x="432" y="492" class="t">ESP32-S3</text>
+<text x="432" y="512" class="s">DevKitC-1 N16R8</text>
+<text x="432" y="529" class="s"></text>
+<text x="432" y="546" class="s">Bluetooth LE → phone app</text>
+<text x="432" y="563" class="s">Wi-Fi → firmware updates</text>
+<text x="432" y="580" class="s"></text>
+<text x="432" y="597" class="s">I2C bus A: GPIO 8/9</text>
+<text x="432" y="614" class="s">I2C bus B: GPIO 17/18</text>
+<text x="432" y="631" class="s">OE kill: GPIO 10</text>
+<text x="432" y="648" class="s">Nail LEDs: GPIO 11</text>
+<text x="432" y="665" class="s">Flashlight PWM: GPIO 12</text>
+<text x="432" y="682" class="s">Peltier PWM: GPIO 13</text>
+<text x="432" y="699" class="s">Pump EN: GPIO 14</text>
+<rect x="760" y="100" width="250" height="92" rx="10" fill="#fff4ec" stroke="#ff6a13" stroke-width="1.6"/>
+<text x="772" y="122" class="t">5× PCA9685 (0x40–0x44)</text>
+<text x="772" y="142" class="s">80 PWM channels (72 used)</text>
+<text x="772" y="159" class="s">OE ← GPIO 10 (kill switch)</text>
+<rect x="760" y="215" width="250" height="76" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="772" y="237" class="t">3× ADS7128 (0x10–0x12)</text>
+<text x="772" y="257" class="s">18 tendon positions (Hall)</text>
+<rect x="760" y="314" width="250" height="92" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="772" y="336" class="t">TCA9548A 0x70</text>
+<text x="772" y="356" class="s">→ 8× BMP390 touch sensors</text>
+<text x="772" y="373" class="s">(lives on the palm plate)</text>
+<rect x="760" y="429" width="250" height="92" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="772" y="451" class="t">TCA9548A 0x71</text>
+<text x="772" y="471" class="s">→ 6× DRV2605L → 6 LRAs</text>
+<text x="772" y="488" class="s">forearm buzzers</text>
+<path d="M650 520 L700 520 L700 146 L760 146" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="660" y="340" class="w" fill="#3b82f6">I2C bus A</text>
+<path d="M700 253 L760 253" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M700 360 L760 360" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M700 475 L760 475" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<rect x="760" y="560" width="250" height="76" rx="10" fill="#f5f0ff" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="772" y="582" class="t">3× ADS7128 (bus B)</text>
+<text x="772" y="602" class="s">18 nitinol thermistors</text>
+<rect x="760" y="650" width="250" height="76" rx="10" fill="#f5f0ff" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="772" y="672" class="t">3× TMP117 + INA226</text>
+<text x="772" y="692" class="s">coolant · battery · Peltier</text>
+<path d="M650 600 L720 600 L720 688 L760 688" fill="none" stroke="#8b5cf6" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="662" y="594" class="w" fill="#8b5cf6">I2C bus B</text>
+<path d="M720 598 L760 598" fill="none" stroke="#8b5cf6" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M240 440 L255 440 L255 460 L690 460 L690 640 L720 640" fill="none" stroke="#8b5cf6" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="1080" y="100" width="250" height="92" rx="10" fill="#fff4ec" stroke="#ff6a13" stroke-width="1.6"/>
+<text x="1092" y="122" class="t">9× MOSFET boards</text>
+<text x="1092" y="142" class="s">AO3400A low-side ×72</text>
+<text x="1092" y="159" class="s">flyback diodes on solenoids</text>
+<path d="M1010 146 L1080 146" fill="none" stroke="#ff6a13" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="1018" y="138" class="w" fill="#ff6a13">PWM ×72</text>
+<rect x="1080" y="215" width="250" height="120" rx="10" fill="#fff4ec" stroke="#ff6a13" stroke-width="1.6"/>
+<text x="1092" y="237" class="t">18 muscles (forearm cuff)</text>
+<text x="1092" y="257" class="s">each: 1 solenoid (soft)</text>
+<text x="1092" y="274" class="s">+ 3 nitinol motor units (firm)</text>
+<text x="1092" y="291" class="s">joined in parallel at a yoke</text>
+<text x="1092" y="308" class="s">Hall + magnet = position</text>
+<text x="1092" y="325" class="s">thermistor on each bundle</text>
+<path d="M1205 192 L1205 215" fill="none" stroke="#ff6a13" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M600 980 L1060 980 L1060 170 L1080 170" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M1080 300 L1040 300 L1040 253 L1010 253" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<path d="M1080 320 L1030 320 L1030 598 L1010 598" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="1080" y="429" width="250" height="76" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="1092" y="451" class="t">6× LRA buzzers</text>
+<text x="1092" y="471" class="s">inside the cuff, finger-ordered</text>
+<path d="M1010 467 L1080 467" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<rect x="420" y="820" width="230" height="120" rx="10" fill="#ecfbf8" stroke="#14b8a6" stroke-width="1.6"/>
+<text x="432" y="842" class="t">Cooling</text>
+<text x="432" y="862" class="s">Bartels mp6 pump ← GPIO 14</text>
+<text x="432" y="879" class="s">Peltier ← DRV8871 ← GPIO 13</text>
+<text x="432" y="896" class="s">cold plate + wax buffer</text>
+<text x="432" y="913" class="s">heat spreader on cuff</text>
+<path d="M535 770 L535 820" fill="none" stroke="#0ea5e9" stroke-width="2.6"  stroke-linejoin="round"/>
+<rect x="760" y="820" width="250" height="120" rx="10" fill="#eef9ff" stroke="#0ea5e9" stroke-width="1.6"/>
+<text x="772" y="842" class="t">Lights</text>
+<text x="772" y="862" class="s">Nail LEDs SK6805 ×2</text>
+<text x="772" y="879" class="s">  ← 74AHCT125 ← GPIO 11</text>
+<text x="772" y="896" class="s">Flashlight XP-G3</text>
+<text x="772" y="913" class="s">  ← PT4115 350 mA ← GPIO 12</text>
+<path d="M650 740 L690 740 L690 880 L760 880" fill="none" stroke="#0ea5e9" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="698" y="860" class="w" fill="#0ea5e9">GPIO</text>
+<rect x="1380" y="90" width="200" height="880" rx="18" fill="#fff" stroke="#c9d2db" stroke-dasharray="6 5"/>
+<text x="1394" y="118" class="t">Hand (palm + fingers)</text>
+<rect x="1395" y="140" width="170" height="120" rx="10" fill="#fff4ec" stroke="#ff6a13" stroke-width="1.6"/>
+<text x="1407" y="162" class="t">Tendons</text>
+<text x="1407" y="182" class="s">18 Bowden cables</text>
+<text x="1407" y="199" class="s">through the wrist</text>
+<text x="1407" y="216" class="s">thumb + index knuckle</text>
+<text x="1407" y="233" class="s">swashplates</text>
+<path d="M1330 275 L1395 200" fill="none" stroke="#ff6a13" stroke-width="2.6"  stroke-linejoin="round"/>
+<rect x="1395" y="290" width="170" height="120" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="1407" y="312" class="t">Touch sensors</text>
+<text x="1407" y="332" class="s">BMP390 ×6 zones</text>
+<text x="1407" y="349" class="s">cast in silicone</text>
+<text x="1407" y="366" class="s">under grip pads</text>
+<path d="M1010 360 L1360 360 L1395 350" fill="none" stroke="#3b82f6" stroke-width="2.6"  stroke-linejoin="round"/>
+<text x="1200" y="352" class="w" fill="#3b82f6">10-pin flat flex</text>
+<rect x="1395" y="440" width="170" height="120" rx="10" fill="#eef9ff" stroke="#0ea5e9" stroke-width="1.6"/>
+<text x="1407" y="462" class="t">Nail LEDs</text>
+<text x="1407" y="482" class="s">thumb + index</text>
+<text x="1407" y="499" class="s">under clear nails</text>
+<rect x="1395" y="590" width="170" height="120" rx="10" fill="#eef9ff" stroke="#0ea5e9" stroke-width="1.6"/>
+<text x="1407" y="612" class="t">Flashlight</text>
+<text x="1407" y="632" class="s">index tip</text>
+<text x="1407" y="649" class="s">3 mm hidden lens</text>
+<path d="M1010 900 L1350 900 L1350 500 L1395 500" fill="none" stroke="#0ea5e9" stroke-width="2.6"  stroke-linejoin="round"/>
+<path d="M1350 650 L1395 650" fill="none" stroke="#0ea5e9" stroke-width="2.6"  stroke-linejoin="round"/>
+<rect x="1395" y="740" width="170" height="100" rx="10" fill="#ffffff" stroke="#9aa8b5" stroke-width="1.6"/>
+<text x="1407" y="762" class="t">Thumb base</text>
+<text x="1407" y="782" class="s">relief pocket over</text>
+<text x="1407" y="799" class="s">the bony point</text>
+<text x="30" y="800" class="t">Wire colors</text>
+<line x1="30" y1="820" x2="64" y2="820" stroke="#e5484d" stroke-width="3"/><text x="74" y="824" class="s">7.2 V battery power</text>
+<line x1="30" y1="842" x2="64" y2="842" stroke="#f5a524" stroke-width="3"/><text x="74" y="846" class="s">5 V rail</text>
+<line x1="30" y1="864" x2="64" y2="864" stroke="#3b82f6" stroke-width="3"/><text x="74" y="868" class="s">I2C bus A</text>
+<line x1="30" y1="886" x2="64" y2="886" stroke="#8b5cf6" stroke-width="3"/><text x="74" y="890" class="s">I2C bus B</text>
+<line x1="30" y1="908" x2="64" y2="908" stroke="#16a34a" stroke-width="3"/><text x="74" y="912" class="s">Analog / sensing</text>
+<line x1="30" y1="930" x2="64" y2="930" stroke="#ff6a13" stroke-width="3"/><text x="74" y="934" class="s">PWM / muscle drive</text>
+<line x1="30" y1="952" x2="64" y2="952" stroke="#0ea5e9" stroke-width="3"/><text x="74" y="956" class="s">GPIO control</text>
+<line x1="30" y1="974" x2="64" y2="974" stroke="#14b8a6" stroke-width="3"/><text x="74" y="978" class="s">Cooling</text>
+</svg>
