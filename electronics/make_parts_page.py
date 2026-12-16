@@ -51,7 +51,7 @@ td{{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}}td smal
 # budget bars on the project page
 labels = {"Muscles":"Nitinol fiber + solenoids","EMG":"Muscle sensors (EMG)","Cooling":"Cooling loop","Materials":"Filament, silicone, resin",
           "Drive":"Fiber + solenoid drivers","Power":"Battery + power","Touch":"Touch sensors","Feedback":"Buzzers","Sensing":"Position + temperature",
-          "Wiring":"Wiring","Mechanical":"Hardware","Control":"Controller","Lights":"Nail lights + flashlight"}
+          "Wiring":"Wiring","Mechanical":"Hardware","Control":"Controller","Lights":"Nail lights + flashlight","Glove":"Glove + snaps + Velcro"}
 mx = max(sec_tot.values())
 bars = "".join(f'<li><span>{labels.get(s,s)}</span><div class="eb"><i style="width:{round(100*v/mx)}%"></i></div><b>${v:,.0f}</b></li>'
                for s, v in sorted(sec_tot.items(), key=lambda kv: -kv[1]))

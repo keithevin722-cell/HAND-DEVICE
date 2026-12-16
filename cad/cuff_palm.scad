@@ -16,6 +16,18 @@ gap        = 3;           // foam liner thickness inside the shell
 /* [Palm plate] */
 palm_w = 62; palm_l = 70; palm_r = 46;   // width, length, curvature radius
 
+/* [Glove mounting: small snaps + Velcro] */
+// The plate rides on a fingerless glove. Small sew-on snaps (3/8 in / 10 mm, Dritz size 1)
+// locate it; a Velcro hook patch on the underside stops it sliding; a Velcro strap through
+// the wrist slot snugs it down. Unsnap the plate to wash the glove.
+snap_d      = 10.6;  // pocket for a 10 mm snap half (glued + stitched through the 4 holes)
+snap_depth  = 1.2;   // leaves 1.4 mm of plate behind it
+velcro_w    = 19.5;  // 3/4 in sticky-back hook patch
+velcro_l    = 18;
+velcro_depth = 0.8;
+// [angle around the plate (deg, + = thumb side), distance from wrist end (mm)]
+snaps = [[-25, 14], [-25, 58], [20, 10], [0, 60]];
+
 PRINT = [1.0, 0.45, 0.12];
 BOARD = [0.12, 0.45, 0.25];
 CELL  = [0.25, 0.32, 0.75];
@@ -125,7 +137,27 @@ module palm_plate() {
     for (a=[30:120:270]) translate(index_pos) rotate([0,a,0]) translate([12,0,0]) rotate([-90,0,0]) cylinder(d=2, h=12, center=true, $fn=16);
     translate([-12, 7.5, 32]) cube([18, 5, 18]);                               // mux board pocket
     translate([-8, 0, -1]) cube([16, 3, 34]);                                   // flex cable + Bowden channel to the wrist
-    for (z=[16, 50]) translate([-palm_w/2+2, -4, z]) cube([4, 14, 18]);         // strap slots
+    translate([-palm_w/2+2, -4, 16]) cube([4, 14, 22]);                         // wrist Velcro strap slot (3/4 in)
+    translate([-palm_w/2+2, -4, 50]) cube([4, 14, 18]);                         // optional palm strap slot
+    glove_mounts();
+  }
+}
+// snap pockets + Velcro recess, cut into the underside (the face that sits on the glove)
+ri = palm_r - 2.6;   // underside radius
+module glove_mounts() {
+  for (s = snaps) {
+    th = s[0];
+    translate([0, -palm_r+8, s[1]]) rotate([0,0,-th]) rotate([-90,0,0]) {
+      translate([0,0,ri-1]) cylinder(d=snap_d, h=snap_depth+1, $fn=40);
+      for (a=[45:90:315]) rotate([0,0,a]) translate([3.2,0,ri-1]) cylinder(d=1.1, h=4, $fn=12); // stitch holes
+    }
+  }
+  intersection() {
+    translate([0, -palm_r+8, 0]) difference() {
+      cylinder(r=ri+velcro_depth, h=200, center=true);
+      cylinder(r=ri-1, h=201, center=true);
+    }
+    translate([-22, -50, 28]) cube([velcro_w, 100, velcro_l]);
   }
 }
 

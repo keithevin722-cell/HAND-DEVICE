@@ -195,6 +195,18 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 - Keep coolant around **15–20 °C**. Never below the dew point (condensation).
 - Barbed fittings with clamps, and pressure-test before going near the silicone.
 
+## Wearing it: fingerless glove + small snaps + Velcro
+
+The palm plate sits on the **back** of the hand, so his palm and the pads of his three remaining fingers stay bare for gripping. It mounts on a thin fingerless compression glove instead of bare straps:
+
+- **The glove** hides the edge where silicone meets skin, spreads pressure over the whole back of the hand (gentler on the bony point at the thumb base), and puts the thumb in the same spot every time. He can pull it on one-handed.
+- **4 small snaps** (10 mm sew-on): the studs go in 1.2 mm pockets on the plate underside (epoxy plus thread through the 4 stitch holes), and the sockets are sewn to the glove. They locate the plate exactly.
+- **Velcro patch:** sticky-back hook in a 0.8 mm recess on the plate underside, with a loop patch sewn on the glove. It stops the plate sliding sideways when he grips hard.
+- **Velcro wrist strap** through the wrist slot snugs it all down. The second slot takes an optional palm strap if he wants extra hold for heavy work.
+- **Washing:** unsnap the plate and wash the glove. Keep 3 gloves in rotation.
+- **First test fit:** use the plate with straps only, then move snap positions if needed (they are the `snaps` list in `cad/cuff_palm.scad`).
+- **Still to check on him:** the plate must end about 5 mm short of his middle/ring/little knuckles, and the wrist hinge must allow full wrist bend.
+
 ## Power
 
 - **Thermoelectric harvesting (Seebeck) was considered and rejected** as a power source. It recovers only tens of mW against watts of draw, and it resists heat flow, which fights the cooling. It might be used for trickle power to a temperature sensor or standby electronics.
