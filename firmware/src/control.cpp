@@ -248,14 +248,13 @@ void Controller::step(const Inputs& in, Outputs& out) {
   bool flash = settings.flashlight && !settings.lifelike;
   if (flash && !flash_was_on_) flash_on_ms_ = in.now_ms;
   flash_was_on_ = flash;
-  if (flash && in.peltier_c < limit::FLASH_CUTOFF_C)
+  if (flash && in.led_c < limit::FLASH_CUTOFF_C)
     out.flashlight = (in.now_ms - flash_on_ms_ < limit::FLASH_FULL_MS) ? 1.0f : 0.4f;
 
   // ---------- cooling
   float hottest = 0;
   bool firm_any = false;
   for (int m = 0; m < N_MUSCLES; m++) { hottest = fmaxf(hottest, in.wire_c[m]); if (out.fibers[m] > 0) firm_any = true; }
-  out.pump = settings.cooling == 2 || firm_any || hottest > 45;
-  if (settings.cooling != 0 && (in.coolant_c > 28 || hottest > 70))
-    out.peltier = settings.cooling == 2 ? 1.0f : clampf((in.coolant_c - 26) / 6, 0.3f, 1.0f);
+  // no Peltier: thin fibers cool in ~0.25 s; the micropump just keeps coolant moving past them
+  out.pump = settings.cooling == 2 || hottest > 45 || (settings.cooling == 1 && (firm_any || in.coolant_c > 30));
 }

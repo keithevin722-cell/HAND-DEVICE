@@ -65,8 +65,7 @@ bool hal::begin() {
   pinMode(pin::PANIC_BTN, INPUT_PULLUP);
   pinMode(pin::STATUS_LED, OUTPUT);
   ledcAttach(pin::FLASHLIGHT, 20000, 10);
-  ledcAttach(pin::PELTIER, 20000, 10);
-  ledcWrite(pin::FLASHLIGHT, 0); ledcWrite(pin::PELTIER, 0);
+  ledcWrite(pin::FLASHLIGHT, 0);
   delay(50);
 
   busALock = xSemaphoreCreateMutex();
@@ -161,7 +160,7 @@ void hal::readSlow(Inputs& in) {
     in.wire_c[m] = thermistorC(adsRead01(busB, addr::ADC_TEMP[m / 8], m % 8));
   in.coolant_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 2));   // channel 18
   in.battery_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 3));   // channel 19
-  in.peltier_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 4));   // channel 20 (Peltier hot side / flashlight)
+  in.led_c = thermistorC(adsRead01(busB, addr::ADC_TEMP[2], 4));       // channel 20 (flashlight LED)
   in.battery_v = ina.getBusVoltage();
 }
 
@@ -227,7 +226,6 @@ void hal::write(const Outputs& o) {
   muxSelect(addr::MUX_BUZZ, -1);
 
   ledcWrite(pin::FLASHLIGHT, (uint32_t)(o.flashlight * 1023));
-  ledcWrite(pin::PELTIER, (uint32_t)(o.peltier * 1023));
   digitalWrite(pin::PUMP_EN, o.pump ? HIGH : LOW);
 }
 
@@ -235,7 +233,7 @@ void hal::allOff() {
   digitalWrite(pin::PWM_OE, HIGH);
   ledcWrite(pin::SR_OE, 1023);
   digitalWrite(pin::SR_CLR, LOW); delayMicroseconds(2); digitalWrite(pin::SR_CLR, HIGH);
-  ledcWrite(pin::FLASHLIGHT, 0); ledcWrite(pin::PELTIER, 0);
+  ledcWrite(pin::FLASHLIGHT, 0);
   nails.clear(); nails.show();
 }
 

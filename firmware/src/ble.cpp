@@ -118,7 +118,6 @@ void ble::publish(const Controller& c, const Inputs& in, const Outputs& o, const
   d["peak"] = serialized(String(c.peak_kpa, 1));
   d["fault"] = c.fault_flags;
   d["pump"] = o.pump;
-  d["pelt"] = (int)(o.peltier * 100);
   int fib = 0; for (int m = 0; m < N_MUSCLES; m++) fib += o.fibers[m];
   d["fib"] = fib;                    // fibers working right now (of 414)
   JsonArray z = d["z"].to<JsonArray>();

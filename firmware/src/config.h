@@ -11,7 +11,6 @@ constexpr int SDA_B = 17, SCL_B = 18;             // I2C bus B
 constexpr int PWM_OE      = 10;   // PCA9685 output enable, active LOW. HIGH = all muscles limp
 constexpr int NAIL_LED    = 11;   // SK6805 chain via 74AHCT125
 constexpr int FLASHLIGHT  = 12;   // PT4115 DIM
-constexpr int PELTIER     = 13;   // DRV8871 IN1
 constexpr int PUMP_EN     = 14;   // mp6-OEM enable
 constexpr int V5_EN       = 15;   // 5 V buck enable
 constexpr int STATUS_LED  = 16;
@@ -30,7 +29,7 @@ constexpr uint8_t PCA9685[2]  = {0x40, 0x41};        // bus A: 18 solenoids (PCA
 constexpr uint8_t ADC_HALL[3] = {0x48, 0x49, 0x4A};  // ADS7830, bus A: tendon positions 0-17
 constexpr uint8_t MUX_TOUCH   = 0x72;                // TCA9548A bus A, BMP390 @0x76 on ch 0-7
 constexpr uint8_t MUX_BUZZ    = 0x73;                // TCA9548A bus A, DRV2605L @0x5A on ch 0-5
-constexpr uint8_t ADC_TEMP[3] = {0x48, 0x49, 0x4A};  // ADS7830, bus B: ch 0-17 fiber bundles, 18 coolant, 19 battery, 20 peltier/LED
+constexpr uint8_t ADC_TEMP[3] = {0x48, 0x49, 0x4A};  // ADS7830, bus B: ch 0-17 fiber bundles, 18 coolant, 19 battery (via the armband cable), 20 flashlight LED
 constexpr uint8_t INA228      = 0x40;                // bus B
 }
 
@@ -99,7 +98,7 @@ constexpr float WIRE_CUTOFF_C        = 95.0f;  // nitinol bundle
 constexpr float WIRE_RESUME_C        = 70.0f;
 constexpr float COOLANT_CUTOFF_C     = 35.0f;
 constexpr float BATTERY_CUTOFF_C     = 55.0f;
-constexpr float FLASH_CUTOFF_C       = 60.0f;  // peltier/LED area sensor
+constexpr float FLASH_CUTOFF_C       = 60.0f;  // flashlight LED area sensor
 constexpr float TOTAL_CURRENT_A      = 8.0f;
 // one 0.05 mm Flexinol fiber, 25 cm (~127 ohm) at 7.2 V = ~57 mA; fully recruited muscle = 23 fibers = ~1.3 A
 constexpr float FIBER_CURRENT_A      = 0.057f;

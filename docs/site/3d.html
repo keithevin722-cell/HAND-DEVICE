@@ -23,17 +23,18 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
 </style></head><body>
 <header><a href="index.html">← Project page</a><h1>The hand device in 3D</h1></header>
 <p class="sub">Every part, where it goes. Drag to turn, pinch or scroll to zoom. Tap a label to fly to it. Turn groups off below, or see-through the cuff to look inside.</p>
-<model-viewer id="mv" src="3d/hand-device.glb?v=20261215b" camera-controls touch-action="pan-y" interaction-prompt="none"
-  camera-orbit="25deg 55deg 0.62m" camera-target="-0.01m 0m -0.06m" field-of-view="30deg" min-camera-orbit="auto auto 0.08m"
+<model-viewer id="mv" src="3d/hand-device.glb?v=20261216a" camera-controls touch-action="pan-y" interaction-prompt="none"
+  camera-orbit="240deg 55deg 0.95m" camera-target="0m 0m 0.12m" field-of-view="30deg" min-camera-orbit="auto auto 0.08m"
   tone-mapping="neutral" shadow-intensity="0.6" exposure="1" environment-image="neutral" interpolation-decay="120"
   alt="3D model of the whole hand device: forearm cuff with battery, electronics, solenoids, nitinol bundles and cooling; palm plate; new thumb and index; see-through stand-in for his own hand">
-  <button class="hs" slot="hotspot-1"  data-position="0 0.056 0.151"        data-orbit="20deg 40deg 0.25m">Battery (2S2P 21700)</button>
-  <button class="hs" slot="hotspot-2"  data-position="0 0.048 0.08"         data-orbit="0deg 30deg 0.25m">ESP32 brain + fiber drivers</button>
-  <button class="hs" slot="hotspot-3"  data-position="0.045 0.016 0.067"    data-orbit="80deg 70deg 0.25m">18 solenoids (soft press)</button>
-  <button class="hs" slot="hotspot-4"  data-position="-0.035 0.017 0.14"    data-orbit="-60deg 60deg 0.25m">Nitinol fiber muscles</button>
-  <button class="hs" slot="hotspot-5"  data-position="-0.045 0.02 0.083"    data-orbit="-90deg 70deg 0.25m">Cooling pump + Peltier</button>
-  <button class="hs" slot="hotspot-6"  data-position="0 -0.034 0.15"        data-orbit="180deg 120deg 0.25m">EMG sensors (read his muscles)</button>
-  <button class="hs" slot="hotspot-7"  data-position="0.0096 -0.032 0.11"   data-orbit="160deg 115deg 0.25m">Buzzers (touch feedback)</button>
+  <button class="hs" slot="hotspot-1"  data-position="-0.007 0.07 0.39"       data-orbit="20deg 50deg 0.35m">Battery in a bicep armband</button>
+  <button class="hs" slot="hotspot-2"  data-position="0 0.034 0.045"        data-orbit="0deg 35deg 0.2m">Custom board (matchbox size)</button>
+  <button class="hs" slot="hotspot-3"  data-position="0.043 0.012 0.055"    data-orbit="80deg 70deg 0.2m">18 solenoids (9 per side)</button>
+  <button class="hs" slot="hotspot-4"  data-position="-0.032 0.015 0.07"    data-orbit="-60deg 50deg 0.2m">Folded nitinol fibers</button>
+  <button class="hs" slot="hotspot-5"  data-position="0 0.035 0.088"        data-orbit="10deg 35deg 0.2m">Thin cooling pump</button>
+  <button class="hs" slot="hotspot-6"  data-position="0.007 -0.033 0.175"   data-orbit="170deg 115deg 0.3m">EMG band (reads his muscles)</button>
+  <button class="hs" slot="hotspot-7"  data-position="0.0085 -0.031 0.048"  data-orbit="160deg 115deg 0.2m">Buzzers (touch feedback)</button>
+  <button class="hs" slot="hotspot-15" data-position="0 0.038 0.1"          data-orbit="0deg 45deg 0.2m">Battery plug</button>
   <button class="hs" slot="hotspot-8"  data-position="0 0.012 -0.039"       data-orbit="10deg 45deg 0.2m">Velcro wrist strap</button>
   <button class="hs" slot="hotspot-9"  data-position="-0.014 0.012 -0.03"   data-orbit="20deg 40deg 0.18m">Tendons to the fingers</button>
   <button class="hs" slot="hotspot-10" data-position="0 0.009 -0.075"       data-orbit="30deg 40deg 0.2m">Palm plate (snaps to glove)</button>
@@ -50,7 +51,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
     <button class="mode" id="reset" aria-pressed="false">Reset view</button>
   </div>
   <div class="row"><b>On the hand</b>
-    <button data-g="hand"><i style="background:#f0c3a5"></i>His hand</button>
+    <button data-g="hand"><i style="background:#f0c3a5"></i>His hand + arm</button>
     <button data-g="skin" aria-pressed="false"><i style="background:#f0c3a5;outline:1px solid #c98"></i>Silicone skin</button>
     <button data-g="parts"><i style="background:#eebea0"></i>Thumb + index parts</button>
     <button data-g="lights"><i style="background:#ffffdc;outline:1px solid #cc9"></i>Lights</button>
@@ -68,11 +69,11 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
     <button data-g="cool"><i style="background:#50c8f0"></i>Cooling</button>
     <button data-g="steel"><i style="background:#cdd2da"></i>Steel</button>
   </div>
-  <p class="note">Concept layout: the cuff and plate are placeholder shapes until we scan his arm, and the parts inside the cuff are placed approximately. The palm plate is sized from his measurements (knuckles 104 mm from the wrist).</p>
+  <p class="note">Concept layout: the cuff and plate are placeholder shapes until we scan his arm, and the parts inside the cuff are placed approximately. The palm plate is sized from his measurements (knuckles 104 mm from the wrist). Slim layout (Dec 16): the cuff stops 11 cm up the forearm, the battery rides on his bicep, and the EMG sensors sit in a thin band over his forearm muscles.</p>
 </div>
 <script>
 const mv=document.getElementById('mv');
-const base={hand:.31,skin:.43,cool:.59};
+const base={hand:.27,skin:.43,cool:.59};
 const mats=()=>mv.model?mv.model.materials:[];
 function setGroup(name,on,alpha){
   mats().filter(m=>m.name===name).forEach(m=>{
@@ -94,7 +95,7 @@ document.getElementById('xray').onclick=e=>{const on=!xray();e.currentTarget.set
   setGroup('shell',shellOn,on?0.22:1);};
 document.getElementById('labels').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('nolabels',!on);};
 document.getElementById('spin').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);mv.autoRotate=on;};
-document.getElementById('reset').onclick=()=>{mv.cameraOrbit='25deg 55deg 0.62m';mv.cameraTarget='-0.01m 0m -0.06m';};
+document.getElementById('reset').onclick=()=>{mv.cameraOrbit='240deg 55deg 0.95m';mv.cameraTarget='0m 0m 0.12m';};
 document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{mv.cameraTarget=h.dataset.position.split(' ').map(v=>v+'m').join(' ');mv.cameraOrbit=h.dataset.orbit;});
 </script>
 </body></html>

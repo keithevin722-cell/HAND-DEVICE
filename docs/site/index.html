@@ -110,7 +110,7 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <h2>Forearm muscles drive the new thumb and finger</h2>
   <p class="mute">Concept, not final. Thin nitinol muscle wires in the forearm cuff work in pairs like real muscles. They pull through cables in the wrist to a thumb that can tilt and roll in any direction. A quiet liquid loop keeps the wires cool.</p>
   <div class="cwrap">
-<svg class="concept" viewBox="0 0 960 470" font-family="Archivo, system-ui, sans-serif" role="img" aria-label="Design concept: forearm cuff with nitinol muscle wires in antagonist pairs, liquid cooling loop with piezo pump, Peltier and wax buffer, Bowden cables through the wrist to a swashplate thumb and a flexure index finger">
+<svg class="concept" viewBox="0 0 960 470" font-family="Archivo, system-ui, sans-serif" role="img" aria-label="Design concept: forearm cuff with nitinol muscle wires in antagonist pairs, liquid cooling loop with piezo pump and wax buffer, battery in a bicep armband, Bowden cables through the wrist to a swashplate thumb and a flexure index finger">
  <defs>
   <linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a73"/><stop offset="1" stop-color="#1d3557"/></linearGradient>
   <linearGradient id="pr" x1="0" x2="1"><stop offset="0" stop-color="#ff8a45"/><stop offset="1" stop-color="#e5560a"/></linearGradient>
@@ -171,12 +171,12 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
   <line x1="650" y1="300" x2="720" y2="400"/>
   <line x1="870" y1="230" x2="870" y2="300"/>
  </g>
- <text x="545" y="56">Heat spreader</text><text x="545" y="72" class="s">silent, no fan</text>
- <text x="300" y="60">Peltier</text><text x="300" y="76" class="s">only under heavy use</text>
+ <text x="545" y="56">Fold pins</text><text x="545" y="72" class="s">25 cm fiber fits in 9 cm</text>
+ <text x="300" y="60">Custom board</text><text x="300" y="76" class="s">matchbox size</text>
  <text x="20" y="80">Piezo pump</text><text x="20" y="96" class="s">near silent</text>
  <text x="130" y="44">Nitinol muscle wires</text><text x="130" y="60" class="s">thin, in antagonist pairs</text>
  <text x="130" y="396">Wax buffer</text><text x="130" y="412" class="s">soaks up bursts</text>
- <text x="300" y="396">Battery + controller</text><text x="300" y="412" class="s">EMG in, PWM out</text>
+ <text x="300" y="396">Battery on the bicep</text><text x="300" y="412" class="s">cable up the sleeve</text>
  <text x="20" y="440" class="s">teal loop = coolant around every wire</text>
  <text x="400" y="436">Bowden cables</text><text x="400" y="452" class="s">through the wrist</text>
  <text x="700" y="34">Printed index</text><text x="850" y="62" class="s">nitinol flexures</text>
@@ -312,11 +312,11 @@ svg.concept{width:100%;height:auto;display:block;margin-top:18px}
    <div><b>6</b><span>touch zones + 6 forearm buzzers</span></div>
    <div><b>5–10 h</b><span>normal use per charge (65 Wh)</span></div>
   </div>
-  <a class="ewire" href="img/wiring.webp?v=20261215g" target="_blank" rel="noopener"><img src="img/wiring.webp?v=20261215g" alt="Wiring overview: battery and power on the left, ESP32-S3 in the middle, I2C buses to PWM drivers, ADCs, touch-sensor and buzzer multiplexers, muscles in the cuff, and sensors, nail LEDs and flashlight in the hand"></a>
+  <a class="ewire" href="img/wiring.webp?v=20261216a" target="_blank" rel="noopener"><img src="img/wiring.webp?v=20261216a" alt="Wiring overview: battery and power on the left, ESP32-S3 in the middle, I2C buses to PWM drivers, ADCs, touch-sensor and buzzer multiplexers, muscles in the cuff, and sensors, nail LEDs and flashlight in the hand"></a>
   <div class="etwo">
    <div>
-    <h3 style="margin:0">Parts budget: about $2,409</h3>
-    <ul class="ecost"><li><span>Nitinol fiber + solenoids</span><div class="eb"><i style="width:100%"></i></div><b>$750</b></li><li><span>Muscle sensors (EMG)</span><div class="eb"><i style="width:46%"></i></div><b>$346</b></li><li><span>Cooling loop</span><div class="eb"><i style="width:41%"></i></div><b>$305</b></li><li><span>Filament, silicone, resin</span><div class="eb"><i style="width:25%"></i></div><b>$190</b></li><li><span>Fiber + solenoid drivers</span><div class="eb"><i style="width:25%"></i></div><b>$186</b></li><li><span>Battery + power</span><div class="eb"><i style="width:15%"></i></div><b>$111</b></li><li><span>Touch sensors</span><div class="eb"><i style="width:14%"></i></div><b>$102</b></li><li><span>Glove + snaps + Velcro</span><div class="eb"><i style="width:12%"></i></div><b>$92</b></li><li><span>Buzzers</span><div class="eb"><i style="width:11%"></i></div><b>$84</b></li><li><span>Position + temperature</span><div class="eb"><i style="width:10%"></i></div><b>$78</b></li><li><span>Wiring</span><div class="eb"><i style="width:9%"></i></div><b>$70</b></li><li><span>Hardware</span><div class="eb"><i style="width:8%"></i></div><b>$58</b></li><li><span>Controller</span><div class="eb"><i style="width:4%"></i></div><b>$30</b></li><li><span>Nail lights + flashlight</span><div class="eb"><i style="width:1%"></i></div><b>$6</b></li></ul>
+    <h3 style="margin:0">Parts budget: about $2,476</h3>
+    <ul class="ecost"><li><span>Nitinol fiber + solenoids</span><div class="eb"><i style="width:100%"></i></div><b>$759</b></li><li><span>Muscle sensors (EMG)</span><div class="eb"><i style="width:47%"></i></div><b>$358</b></li><li><span>Cooling (pump + wax)</span><div class="eb"><i style="width:32%"></i></div><b>$243</b></li><li><span>Filament, silicone, resin</span><div class="eb"><i style="width:25%"></i></div><b>$190</b></li><li><span>Fiber + solenoid drivers</span><div class="eb"><i style="width:25%"></i></div><b>$186</b></li><li><span>Battery + power</span><div class="eb"><i style="width:20%"></i></div><b>$154</b></li><li><span>Controller</span><div class="eb"><i style="width:14%"></i></div><b>$110</b></li><li><span>Touch sensors</span><div class="eb"><i style="width:13%"></i></div><b>$102</b></li><li><span>Glove + snaps + Velcro</span><div class="eb"><i style="width:12%"></i></div><b>$92</b></li><li><span>Buzzers</span><div class="eb"><i style="width:11%"></i></div><b>$84</b></li><li><span>Position + temperature</span><div class="eb"><i style="width:10%"></i></div><b>$78</b></li><li><span>Hardware</span><div class="eb"><i style="width:8%"></i></div><b>$58</b></li><li><span>Wiring</span><div class="eb"><i style="width:7%"></i></div><b>$55</b></li><li><span>Nail lights + flashlight</span><div class="eb"><i style="width:1%"></i></div><b>$6</b></li></ul>
     <p class="mute" style="font-size:13px">Prices checked Dec 2026. <a href="parts.html">See every part with prices and buy links</a>.</p>
    </div>
    <div class="elinks">
@@ -425,7 +425,8 @@ const log=[
  ["Dec 15, 2026","Designed all of the electronics (18 muscles, 72 channels, wiring diagram and parts list), wrote the firmware, built the companion app, and modeled the forearm cuff and palm plate with bays for every part."],
  ["Dec 15, 2026","Switched every muscle to 23 hair-thin nitinol fibers that switch on in groups: more grip heats more fibers, and the groups take turns so none overheat. Added a full parts list with prices and buy links."],
  ["Dec 15, 2026","The palm plate now mounts on a fingerless glove with 4 small snaps and a Velcro patch, plus a Velcro wrist strap. His palm stays bare for gripping, and the glove comes off for washing."],
- ["Dec 15, 2026","Sized the palm plate from his measurements (knuckles 104 mm from the wrist) and added a 3D view of the whole device you can spin and zoom."]
+ ["Dec 15, 2026","Sized the palm plate from his measurements (knuckles 104 mm from the wrist) and added a 3D view of the whole device you can spin and zoom."],
+ ["Dec 16, 2026","Slimmed it down: the cuff now stops about 11 cm up his forearm (was 19 cm) and is about half as tall. The nitinol fibers fold 3 times so they fit, the battery moved to a bicep armband, one small custom board replaces the stack of boards, the Peltier is gone, and the muscle sensors sit in a thin band higher up the forearm."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');

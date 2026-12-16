@@ -12,10 +12,10 @@ Everything that powers, senses and drives the hand. Full parts list: [bom.csv](b
                          ├── 3× ADS7830 ──► 18 Hall sensors (tendon positions)
                          ├── TCA9548A 0x72 ──► 8× BMP390 touch sensors (in the fingers)
                          └── TCA9548A 0x73 ──► 6× DRV2605L ──► 6 LRA buzzers (forearm)
-          I2C bus B ─────┼── 3× ADS7830 ──► 21 thermistors (18 fiber bundles, coolant, battery, Peltier)
+          I2C bus B ─────┼── 3× ADS7830 ──► 21 thermistors (18 fiber bundles, coolant, battery, flashlight)
                          └── INA228 ──► battery current / voltage / power
-          GPIO ──────────┼── nail LEDs (SK6805 ×2), flashlight (PWM), Peltier (PWM), pump enable
-          Power ─────────┴── 2S2P 21700 pack (7.2 V 9 Ah) ─ BMS ─ fuse ─ switch ─ 5 V buck
+          GPIO ──────────┼── nail LEDs (SK6805 ×2), flashlight (PWM), pump enable
+          Power ─────────┴── XT30(2+2) socket ◄── 1.5 m cable ◄── 2S2P pack in a bicep armband (7.2 V 9 Ah, BMS, fuse)
 ```
 
 ## Muscles and channels
@@ -49,6 +49,16 @@ Each **muscle** = 1 solenoid (soft stage) + **23 hair-thin nitinol fibers** (0.0
 
 **Drive channels:** 18 solenoids on 2× PCA9685 (0x40 ch 0–15 = muscles 1–16, 0x41 ch 0–1 = muscles 17–18) → AO3400A MOSFETs. **126 fiber groups** (18 × 7) on a daisy chain of **16× TPIC6A595** power shift registers (8 × 350 mA open-drain each, 128 bits). Group *g* of muscle *m* is bit `m×7 + g`; bits 126–127 are spare. The biggest group (4 fibers ≈ 230 mA) stays under the 350 mA channel limit. Two extra TPICs are in the parts list as spares.
 
+## Slim layout (Dec 16)
+
+- **Cuff is 110 mm long** (was 190) and about half as tall. It ends about 11 cm up the forearm.
+- **Battery moved off the arm:** the 2S2P pack (BMS + fuse inside) rides in a bicep armband or a shirt pocket. A 1.5 m thin 4-core cable runs inside the sleeve to an XT30(2+2) socket at the top of the cuff: 2 power pins, plus 2 signal pins for the pack thermistor. If the plug pulls out, everything goes limp safely.
+- **Fibers fold 3 times** over 1 mm steel pins (PTFE-sleeved) at both ends of a 94 mm cassette, so each 25 cm fiber fits.
+- **One custom 50 × 40 mm board** (JLCPCB assembled) replaces the stack of breakout boards. The breakouts stay for bench testing.
+- **Solenoids** split 9 per side in two slim rails.
+- **EMG sensors** moved to a thin elastic sleeve band higher up the forearm, over the muscle bellies, where the signal is strongest.
+- **No Peltier.** The 0.05 mm fibers cool in about a quarter second. The micropump keeps coolant moving and a thin wax strip soaks up bursts.
+
 ## Parts list
 
 Every part with prices and buy links: [bom.csv](bom.csv) or the [parts page](https://keithevin722-cell.github.io/HAND-DEVICE/parts.html). Full build ≈ $2,317. Rebuild the page after editing the CSV with `python3 electronics/make_parts_page.py`.
@@ -63,7 +73,7 @@ Every part with prices and buy links: [bom.csv](bom.csv) or the [parts page](htt
 | 10 | PCA9685 output enable (active low): hard kill for all solenoids |
 | 11 | Nail LED data → 74AHCT125 → SK6805 chain |
 | 12 | Flashlight PWM → PT4115 DIM |
-| 13 | Peltier PWM → DRV8871 IN1 |
+| 13 | (free: the Peltier was removed) |
 | 14 | Pump enable → mp6-OEM |
 | 15 | 5 V rail enable (buck EN) |
 | 16 | Status LED |
@@ -83,7 +93,7 @@ Every part with prices and buy links: [bom.csv](bom.csv) or the [parts page](htt
 | A | 0x72 | TCA9548A → BMP390 touch sensors on channels 0–7 (each 0x76) |
 | A | 0x73 | TCA9548A → DRV2605L buzzers on channels 0–5 (each 0x5A) |
 | B | 0x40 | INA228 power monitor |
-| B | 0x48–0x4A | ADS7830 ×3: channels 0–17 fiber-bundle thermistors, 18 coolant, 19 battery, 20 Peltier/LED |
+| B | 0x48–0x4A | ADS7830 ×3: channels 0–17 fiber-bundle thermistors, 18 coolant, 19 battery (thermistor in the armband pack, via the cable signal pin), 20 flashlight LED |
 
 ## Touch zones and buzzers
 
@@ -109,10 +119,10 @@ Pack: 2S2P Molicel P45B, 7.2 V nominal, 9 Ah, **≈65 Wh**, ≈280 g.
 | Nitinol fibers (57 mA each, up to 1.3 A per muscle at 7.2 V) | 3–8 W | **limited to 8 A total by firmware** |
 | Buzzers + nail LEDs | 0.3 W | 1.5 W |
 | Flashlight | 0 | 1.2 W |
-| Pump + Peltier | 0.3 W (pump only) | 8 W |
-| **Total** | **≈6–14 W** | **capped ≈60 W** |
+| Micropump | 0.3 W | 0.5 W |
+| **Total** | **≈6–14 W** | **capped ≈58 W** |
 
-**Runtime:** about **5–10 hours** of normal use (light grips, mostly solenoid stage), about **1.5–2 hours** of constant heavy gripping. The firmware's power governor caps the total current at 8 A and sheds load in this order: Peltier → flashlight → extra nitinol fibers (scaled down evenly), never the safety release.
+**Runtime:** about **5–10 hours** of normal use (light grips, mostly solenoid stage), about **1.5–2 hours** of constant heavy gripping. The firmware's power governor caps the total current at 8 A and sheds load in this order: flashlight → extra nitinol fibers (scaled down evenly), never the safety release.
 
 ## Safety (built into the firmware, can't be overridden by the app)
 

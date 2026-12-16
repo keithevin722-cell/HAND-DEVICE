@@ -24,7 +24,7 @@
 <path d="M135 390 L135 413" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
 <path d="M135 489 L135 512" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
 <path d="M240 450 L270 450 L270 980 L600 980" fill="none" stroke="#e5484d" stroke-width="2.6"  stroke-linejoin="round"/>
-<text x="290" y="972" class="w" fill="#e5484d">7.2 V rail → nitinol + solenoids + Peltier</text>
+<text x="290" y="972" class="w" fill="#e5484d">7.2 V rail → nitinol + solenoids</text>
 <path d="M240 550 L300 550 L300 640" fill="none" stroke="#f5a524" stroke-width="2.6"  stroke-linejoin="round"/>
 <text x="308" y="600" class="w" fill="#f5a524">5 V rail</text>
 <rect x="30" y="640" width="210" height="120" rx="10" fill="#effaf2" stroke="#16a34a" stroke-width="1.6"/>
@@ -75,7 +75,7 @@
 <text x="772" y="602" class="s">18 fiber-bundle thermistors</text>
 <rect x="760" y="650" width="250" height="76" rx="10" fill="#f5f0ff" stroke="#8b5cf6" stroke-width="1.6"/>
 <text x="772" y="672" class="t">Thermistors + INA228 (0x40)</text>
-<text x="772" y="692" class="s">coolant · battery · Peltier on ADC ch 18–20</text>
+<text x="772" y="692" class="s">coolant · battery (armband) · flashlight on ADC ch 18–20</text>
 <path d="M650 600 L720 600 L720 688 L760 688" fill="none" stroke="#8b5cf6" stroke-width="2.6"  stroke-linejoin="round"/>
 <text x="662" y="594" class="w" fill="#8b5cf6">I2C bus B</text>
 <path d="M720 598 L760 598" fill="none" stroke="#8b5cf6" stroke-width="2.6"  stroke-linejoin="round"/>
@@ -112,9 +112,9 @@
 <rect x="420" y="820" width="230" height="120" rx="10" fill="#ecfbf8" stroke="#14b8a6" stroke-width="1.6"/>
 <text x="432" y="842" class="t">Cooling</text>
 <text x="432" y="862" class="s">Bartels mp6 pump ← GPIO 14</text>
-<text x="432" y="879" class="s">Peltier ← DRV8871 ← GPIO 13</text>
-<text x="432" y="896" class="s">cold plate + wax buffer</text>
-<text x="432" y="913" class="s">heat spreader on cuff</text>
+<text x="432" y="879" class="s">coolant past each bundle</text>
+<text x="432" y="896" class="s">wax strip soaks up bursts</text>
+<text x="432" y="913" class="s">no Peltier (fibers cool fast)</text>
 <path d="M535 770 L535 820" fill="none" stroke="#0ea5e9" stroke-width="2.6"  stroke-linejoin="round"/>
 <rect x="760" y="820" width="250" height="120" rx="10" fill="#eef9ff" stroke="#0ea5e9" stroke-width="1.6"/>
 <text x="772" y="842" class="t">Lights</text>

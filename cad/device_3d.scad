@@ -23,7 +23,8 @@ function on(g) = grp == g || grp == "all";
 $fn = 28;
 
 // ---- shared sizes (keep in step with cuff_palm.scad / hand_device.scad) ----
-cuff_len=190; wrist_wh=[60,44]; elbow_wh=[84,62]; gap=3; shell=2.4;
+cuff_len=110; wrist_wh=[60,44]; elbow_wh=[72,54]; gap=3; shell=2.4;
+elbow_z=260; bicep_z=390;   // stand-in arm: wrist crease -> elbow -> mid upper arm (straight arm)
 palm_r=46; palm_l=85; knuckle_dist=104; ri=palm_r-2.6;
 snaps=[[-25,14],[-25,58],[20,10],[0,60]];
 flat=0.8;
@@ -138,48 +139,71 @@ module hand_extras() {
 
 // ================= forearm cuff contents (cuff coordinates) =================
 module cuff_extras() {
-  if (on("cells")) color(CELLC) for (x=[-11,11]) translate([x, hh(140)+gap+13, 116]) cylinder(d=21, h=70, $fn=40);
-  if (on("steel")) color(STEEL) for (x=[-11,11]) translate([x, hh(140)+gap+13, 186]) cylinder(d=8, h=0.8);   // cell terminals
-  // electronics deck: ESP32-S3, 2x PCA9685, 2 boards of TPIC6A595 (8 chips each)
-  y0 = hh(70)+gap+4;
-  if (on("pcb")) color(PCB) for (k=[0:3]) translate([-30, y0+k*4.2, 56]) cube([60, 1.6, 48]);
+  top = function(z) hh(z)+gap+shell;
+  // custom 50 x 40 mm controller board + micropump in the low deck
+  if (on("pcb")) color(PCB) translate([-25, top(60)+0.5, 32]) cube([50, 1.6, 40]);
   if (on("chips")) color(CHIP) {
-    translate([-9, y0+1.6, 62]) cube([18, 3, 25]);                                           // ESP32-S3 module
-    for (k=[1:2]) translate([-6, y0+k*4.2+1.6, 72]) cube([12, 1.2, 8]);                      // PCA9685
-    for (k=[3]) for (i=[0:3]) for (j=[0:1]) translate([-26+i*13, y0+k*4.2+1.6, 62+j*20]) cube([10, 1.4, 8]);  // TPIC chips (shown 8 of 16)
+    translate([-8, top(60)+2.1, 36]) cube([16, 2.4, 20]);                                   // ESP32-S3 module
+    for (i=[0:7]) translate([-23+(i%4)*12, top(60)+2.1, 60+floor(i/4)*6]) cube([9, 1.2, 4.5]);  // TPIC chain (8 of 16 shown)
+    for (i=[0:3]) translate([12+(i%2)*6, top(60)+2.1, 38+floor(i/2)*7]) cube([4, 0.9, 4]);     // ADCs, power monitor
   }
-  if (on("steel")) color(STEEL) translate([-9, y0+4.6, 64]) cube([16, 0.4, 17]);           // ESP32 RF can
-  // sensor boards: 6x ADS7830 + INA228 on the pinky side of the deck
-  if (on("pcb")) color(PCB) for (i=[0:6]) translate([-hw(60)-gap-10, 6+ (i%2)*12, 34+floor(i/2)*16]) cube([1.6, 11, 14]);
-  // 18 solenoids, 2 rows of 9, thumb side
-  if (on("copper")) color(COPPER) for (r=[0:1]) for (i=[0:8]) translate([hw(40)+gap+3.5, 9.5+r*13, 25+i*10.5]) rotate([0,0,0]) cylinder(d=10, h=9, $fn=24);
-  if (on("steel")) color(STEEL) for (r=[0:1]) for (i=[0:8]) translate([hw(40)+gap+3.5, 9.5+r*13, 22+i*10.5]) cylinder(d=3, h=14, $fn=10);  // plungers
-  // 18 nitinol fiber bundles in the top-shell channels, gathering to the wrist exit
-  if (on("nitinol")) color(NITI) for (i=[0:17]) let(a=20+i*140/17, p=[cos(a)*(hw(100)+gap+0.6), sin(a)*(hh(100)+gap+0.6)])
-    path([[p[0],p[1],170],[p[0]*0.97,p[1]*0.97,12],[ (i-8.5)*0.5, hh(0)+gap+1, -2]], 1.3);
-  // cooling: Peltier + heat spreader + Bartels pump on the pinky side, loop along the bundles
-  if (on("steel")) color(STEEL) translate([-(hw(60)+gap+12)-1, 0, 30]) cube([1, 28, 70]);
-  if (on("chips")) color(CHIP) translate([-(hw(60)+gap+10), 8, 44]) cube([4, 15, 15]);    // Peltier
+  if (on("steel")) color(STEEL) translate([-7.5, top(60)+4.5, 38]) cube([15, 0.3, 17]);   // RF can
   if (on("cool")) color(COOL) {
-    translate([-(hw(60)+gap+8), 15, 70]) cube([10, 8, 26]);                               // micropump
-    for (s=[-1,1]) path([[-(hw(60)+gap+4),18+s*4,80],[s*12-8, hh(80)+gap+3, 80],[s*14, hh(160)+gap+2, 165],[s*12, hh(20)+gap+2, 14],[s*6, hh(0)+gap+1.5, 4]], 2.2);
+    translate([-15, top(60)+0.5, 76]) cube([30, 3.8, 24]);                                // Bartels micropump (thin)
+    for (s=[-1,1]) path([[s*10, top(60)+1, 88],[s*14, hh(100)+gap+1.2, 100],[s*16, hh(10)+gap+1.2, 10],[s*6, hh(0)+gap+1.2, 3]], 1.8);
   }
-  // 6 EMG sensors + 6 LRA buzzers in the palm-side shell, 6 haptic driver boards
-  if (on("chips")) color(CHIP) {
-    for (e=[[-0.35,140],[0.0,150],[0.45,45],[0.25,40],[0.55,70],[-0.1,50]]) let(z=e[1], a=-90+e[0]*90)
-      translate([cos(a)*(hw(z)+gap+1), sin(a)*(hh(z)+gap+1), z]) rotate([90,0,a+90]) cube([20, 12, 3], center=true);
-    for (b=[[-0.25,95],[-0.25,110],[0.15,95],[0.15,110],[0.15,125],[0.45,110]]) let(z=b[1], a=-90+b[0]*90)
-      translate([cos(a)*(hw(z)+gap+1), sin(a)*(hh(z)+gap+1), z]) rotate([90,0,a+90]) cylinder(d=10, h=3.6, center=true);
+  // power-in socket (XT30 2+2) at the top end
+  if (on("chips")) color(CHIP) translate([-5, top(cuff_len)+0.5, cuff_len-13]) cube([10, 5, 12]);
+  // 18 solenoids, 9 per side rail
+  if (on("copper")) color(COPPER) for (sx=[-1,1]) for (i=[0:8]) translate([sx*(hw(55)+gap+shell+4), 6.5, 10+i*10.4]) cylinder(d=10, h=9);
+  if (on("steel")) color(STEEL) for (sx=[-1,1]) for (i=[0:8]) translate([sx*(hw(55)+gap+shell+4), 6.5, 8+i*10.4]) cylinder(d=3, h=13, $fn=10);
+  // fiber cassette: 18 bundles, each folded 3x between pin rows at z=8 and z=102
+  fz=[8, cuff_len-8];
+  if (on("steel")) color(STEEL) for (z=fz) translate([0, hh(z)+gap+0.6, z]) rotate([0,90,0]) cylinder(d=1, h=2*hw(z)+4, center=true, $fn=10);
+  if (on("nitinol")) color(NITI) for (i=[0:17]) let(a=25+i*130/17) for (k=[-0.5,0,0.5])
+    let(r=function(z) [cos(a+k*1.6)*(hw(z)+gap+0.6), sin(a+k*1.6)*(hh(z)+gap+0.6)])
+      rod([r(fz[0])[0], r(fz[0])[1], fz[0]], [r(fz[1])[0], r(fz[1])[1], fz[1]], 0.6);
+  if (on("nitinol")) color(NITI) for (i=[0:17]) let(a=25+i*130/17, p=[cos(a)*(hw(8)+gap+0.6), sin(a)*(hh(8)+gap+0.6)])
+    rod([p[0], p[1], fz[0]], [(i-8.5)*0.5, hh(0)+gap+1, -2], 0.9);
+  // 6 buzzers + their driver chips in the palm half
+  if (on("chips")) color(CHIP) for (b=[[-0.25,30],[-0.25,48],[0.15,30],[0.15,48],[0.15,66],[0.45,48]]) let(z=b[1], a=-90+b[0]*90)
+    translate([cos(a)*(hw(z)+gap+1), sin(a)*(hh(z)+gap+1), z]) rotate([90,0,a+90]) cylinder(d=10, h=3.6, center=true);
+}
+
+// ================= upper forearm + arm: EMG band, battery armband, cable =================
+function fw(z) = z < elbow_z ? 30 + 12*z/elbow_z : 40;      // stand-in arm half-width
+function fh(z) = z < elbow_z ? 22 + 10*z/elbow_z : 38;
+module arm_extras() {
+  // stand-in forearm + upper arm (see-through, part of "hand")
+  if (on("hand")) color(SKIN, 0.4) {
+    hull() { scale([fw(0)-1, fh(0)-1, 1]) cylinder(r=1, h=1, $fn=48); translate([0,0,elbow_z]) scale([fw(elbow_z), fh(elbow_z), 1]) cylinder(r=1, h=1, $fn=48); }
+    hull() { translate([0,0,elbow_z]) scale([42, 38, 1]) cylinder(r=1, h=1, $fn=48); translate([0,0,bicep_z+90]) scale([40, 40, 1]) cylinder(r=1, h=1, $fn=48); }
   }
-  if (on("steel")) color(STEEL) for (e=[[-0.35,140],[0.0,150],[0.45,45],[0.25,40],[0.55,70],[-0.1,50]]) let(z=e[1], a=-90+e[0]*90)
-    for (k=[-1,0,1]) translate([cos(a)*(hw(z)+gap-0.6), sin(a)*(hh(z)+gap-0.6), z+k*5.5]) rotate([90,0,a+90]) cube([12, 2, 1], center=true);
-  if (on("pcb")) color(PCB) for (b=[[-0.25,95],[-0.25,110],[0.15,95],[0.15,110],[0.15,125],[0.45,110]]) let(z=b[1], a=-90+b[0]*90)
-    translate([cos(a)*(hw(z)+gap+shell+1.2), sin(a)*(hh(z)+gap+shell+1.2), z]) rotate([90,0,a+90]) cube([12, 10, 1.2], center=true);
+  // EMG sleeve band over the muscle bellies (z 150-200) with 6 sensor pods
+  ez=175;
+  if (on("strap")) color(STRAP) translate([0,0,ez-25]) difference() {
+    scale([fw(ez)+1.6, fh(ez)+1.6, 1]) cylinder(r=1, h=50, $fn=72); translate([0,0,-1]) scale([fw(ez)+0.2, fh(ez)+0.2, 1]) cylinder(r=1, h=52, $fn=72); }
+  if (on("chips")) color(CHIP) for (a=[-150,-115,-80,-45,-10,25]) translate([cos(a)*(fw(ez)+3.5), sin(a)*(fh(ez)+3.5), ez]) rotate([90,0,a+90]) cube([22, 30, 5], center=true);
+  if (on("steel")) color(STEEL) for (a=[-150,-115,-80,-45,-10,25]) for (k=[-1,0,1]) translate([cos(a)*(fw(ez)+0.6), sin(a)*(fh(ez)+0.6), ez+k*8]) rotate([90,0,a+90]) cube([14, 2, 1], center=true);
+  // ribbon from the EMG band down to the cuff
+  if (on("chips")) color(CHIP) path([[-30, fh(150)*0.2, 150], [-hw(100)-gap-shell-1, 6, 100]], 2);
+  // battery armband on the bicep: 4 x 21700 cells in a curved pack, neoprene band, cable down the arm
+  if (on("strap")) color(STRAP) translate([0,0,bicep_z-42]) difference() {
+    scale([44, 44, 1]) cylinder(r=1, h=84, $fn=80); translate([0,0,-1]) scale([41.5, 41.5, 1]) cylinder(r=1, h=86, $fn=80); }
+  if (on("cells")) color(CELLC) for (k=[0:3]) let(p0=[cos(60)*55, sin(60)*55], p1=[cos(135)*55, sin(135)*55], q=p0+(p1-p0)*k/3) translate([q[0], q[1], bicep_z-35]) cylinder(d=21, h=70, $fn=32);
+  if (on("strap")) color(STRAP) difference() {                                         // armband pocket over the pack
+    hull() for (a=[60,135]) translate([cos(a)*55, sin(a)*55, bicep_z-38]) cylinder(d=26, h=76, $fn=32);
+    hull() for (a=[60,135]) translate([cos(a)*55, sin(a)*55, bicep_z-39]) cylinder(d=23, h=78, $fn=32);
+    translate([0,0,bicep_z-50]) cylinder(r=44, h=100, $fn=80);
+  }
+  if (on("pcb")) color(PCB) translate([-30, 40, bicep_z+36]) rotate([0,0,0]) cube([30, 14, 1.4]);       // BMS
+  if (on("chips")) color(CHIP) path([[-20, 50, bicep_z-40], [-30, 44, bicep_z-120], [-38, 34, elbow_z], [-28, 30, 200], [-12, hh(cuff_len)+gap+shell+3, cuff_len-6]], 3.2);
 }
 
 // ================= scene =================
 if (on("shell")) color(PRINT) { cuff_back(); cuff_palm(); hand_side() palm_plate(); }
 cuff_extras();
+arm_extras();
 hand_side() {
   thumb_on_plate() thumb_unit();
   index_on_plate() index_unit();

@@ -12,7 +12,7 @@ static int passed = 0;
 static Inputs idle() {
   Inputs in{};
   for (int m = 0; m < N_MUSCLES; m++) in.wire_c[m] = 30;
-  in.coolant_c = 25; in.battery_c = 25; in.peltier_c = 25; in.battery_v = 7.8f;
+  in.coolant_c = 25; in.battery_c = 25; in.led_c = 25; in.battery_v = 7.8f;
   return in;
 }
 

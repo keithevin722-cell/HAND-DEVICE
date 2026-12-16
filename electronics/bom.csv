@@ -1,40 +1,43 @@
 Section,Qty,Part,Part number / spec,What it's for,Unit USD,Total USD,Vendor,Link,Notes
 Control,2,ESP32-S3 dev board,ESP32-S3-DevKitC-1 (N8R8 or N16R8),"Main controller + spare: Bluetooth app link, Wi-Fi updates",15.00,30.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=ESP32-S3-DEVKITC-1-N16R8,Search link; also at Mouser/Adafruit
+Control,1,"Custom slim controller board, 5 made + 2 assembled","2-layer 50 x 40 mm, JLCPCB Economic PCBA","Puts the ESP32-S3, TPIC6A595 chain, PCA9685, ADS7830s, INA228, muxes and haptic drivers on one low board",80.00,80.00,JLCPCB,https://jlcpcb.com/solutions/pcb-prototype-assembly,Estimate: ~$8 setup + boards + parts; exact price shows when the design is uploaded. Breakout boards stay for bench testing
 Muscles,22,"Nitinol fiber, 5 m pack",Dynalloy Flexinol 0.002 in (0.05 mm) LT,"414 fibers: 18 muscles x 23 fibers x 25 cm, plus spare",30.00,660.00,RobotShop,https://ca.robotshop.com/products/dynalloy-flexinol-002-lt-actuator-wire,CAD $41.54 per pack (about US$30). Ask Dynalloy for a bulk spool quote: much cheaper at this length
 Muscles,18,Mini push-pull solenoid 5 V,"Adafruit #2776 (3 mm throw, 80 g)",Soft-press stage on every muscle,4.46,80.28,Adafruit,https://www.adafruit.com/products/2776,10+ price
 Muscles,10,Superelastic nitinol wire (per foot),"0.5 mm superelastic NiTi, ASTM F2063",Finger flexure joints,0.99,9.90,eBay seller,https://www.ebay.com/itm/286359278651,Or McMaster super-elastic nitinol wire
+Muscles,1,Stainless dowel pins 1 mm (100),"1 x 8 mm, 304 stainless",Turnaround pins: each fiber folds 3 times so 25 cm fits in ~9 cm,9.00,9.00,Any supplier,,Generic: no single link; sleeve each pin with PTFE tube
 Drive,18,Power shift register,"TI TPIC6A595 (8 x 350 mA, SOIC-24)",Switches the 126 fiber groups (16 used + 2 spare),2.79,50.22,Texas Instruments,https://www.ti.com/product/TPIC6A595,TI direct price; Digi-Key carries TPIC6A595DWR too
 Drive,18,SOIC-24 to DIP adapter,Chip Quik PA0009,Lets you hand-solder the shift registers onto perfboard,5.29,95.22,Digi-Key,https://www.digikey.de/en/products/detail/chip-quik-inc/PA0009/5014725,
 Drive,2,16-ch PWM driver,Adafruit PCA9685 #815,Solenoid PWM (18 channels),14.95,29.90,Adafruit,https://www.adafruit.com/product/815,
 Drive,20,Logic-level N-MOSFET,AO3400A (SOT-23),Switches each solenoid (18 + 2 spare),0.40,8.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=AO3400A,Search link: any AO3400A listing works
 Drive,20,Schottky diode,SS14 / 1N5819,Solenoid flyback protection,0.15,3.00,Digi-Key,https://www.digikey.com/en/products/result?keywords=SS14,Search link
-Sensing,6,8-ch ADC breakout,Adafruit ADS7830 #5836,"3 for tendon positions, 3 for fiber/coolant/battery temperatures",5.95,35.70,Adafruit,https://www.adafruit.com/product/5836,
+Sensing,6,8-ch ADC breakout,Adafruit ADS7830 #5836,"3 for tendon positions, 3 for fiber/coolant/battery temperatures",5.95,35.70,Adafruit,https://www.adafruit.com/product/5836,Bench prototype; the same chip goes on the slim custom board
 Sensing,18,Linear Hall sensor,TI DRV5055A1QDBZR,Tendon position feedback,0.84,15.12,Digi-Key,https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A1EDBZRQ1/10448320,
 Sensing,1,"Magnets, 100 pack",2 x 1 mm N52 disc,One on each tendon yoke for the Hall sensors,14.00,14.00,JC Magnetics,https://jc-magnetics.com/2mmx1mm-magnet-disc-N52,
-Sensing,24,10k NTC thermistor,"Eaton NRBG104F3950B1F (glass bead, 3950)",18 fiber bundles + coolant + battery + Peltier + spares,0.54,12.96,Digi-Key,https://www.digikey.com.mx/en/products/detail/eaton-electronics-division/NRBG104F3950B1F/15928010,10+ price
+Sensing,24,10k NTC thermistor,"Eaton NRBG104F3950B1F (glass bead, 3950)",18 fiber bundles + coolant + battery (in the armband) + flashlight + spares,0.54,12.96,Digi-Key,https://www.digikey.com.mx/en/products/detail/eaton-electronics-division/NRBG104F3950B1F/15928010,10+ price
 Touch,8,Barometric pressure sensor,Adafruit BMP390 #4816,"6 touch zones + 2 spare, cast in silicone",10.95,87.60,Adafruit,https://www.adafruit.com/product/4816,
 Touch,2,I2C multiplexer,Adafruit TCA9548A #2717 (set to 0x72 / 0x73),"One for touch sensors, one for buzzers",6.95,13.90,Adafruit,https://www.adafruit.com/product/2717,Approximate price
 Feedback,6,LRA buzzer,"Vybronics VG1040003D (10 mm, 2 G)","Forearm buzzers, one per touch zone",6.03,36.18,Digi-Key,https://www.digikey.com.mx/en/products/detail/vybronics-inc/VG1040003D/10285886,
 Feedback,6,Haptic driver,Adafruit DRV2605L #2305,Drives each LRA with strength + patterns,7.95,47.70,Adafruit,https://www.adafruit.com/products/2305,
-EMG,7,Dry-electrode EMG sensor,DFRobot / OYMotion SEN0240,6 on his forearm + 1 spare,49.50,346.50,DFRobot,https://www.dfrobot.com/search-emg.html,
+EMG,7,Dry-electrode EMG sensor,DFRobot / OYMotion SEN0240,6 in a thin elastic band over his upper-forearm muscles + 1 spare,49.50,346.50,DFRobot,https://www.dfrobot.com/search-emg.html,
+EMG,1,Forearm compression sleeve,"Thin elastic sleeve, sized to his forearm",Holds the 6 EMG sensors on the muscle bellies above the cuff,12.00,12.00,Any supplier,,Generic: no single link
 Lights,4,Addressable RGB LED 2020,OPSCO SK6805-EC20 (2 x 2 mm),Nail lights (2 used + 2 spare),0.20,0.80,LCSC,https://www.lcsc.com/product-detail/C2890036.html,Approximate price; sold in small reels
 Lights,1,Level shifter,Adafruit 74AHCT125 #1787,3.3 V to 5 V data for the nail LEDs,1.50,1.50,Adafruit,https://www.adafruit.com/product/1787,Approximate price
 Lights,2,High-power white LED,Cree XLamp XP-G3 XPGDWT-01-0000-00ME3,Hidden flashlight (+1 spare),1.44,2.88,Digi-Key,https://www.digikey.com/en/products/detail/creeled-inc/XPGDWT-01-0000-00ME3/5994317,
 Lights,2,LED driver IC,"PT4115 (1.2 A buck, PWM dim)","Flashlight driver (+ 68 uH inductor, SS14, 0.33 ohm sense resistor)",0.50,1.00,Digi-Key,https://www.digikey.com/en/products/detail/evvo/PT4115/22482069,Approximate price
 Cooling,1,Piezo micropump,Bartels BP7 (or mp6),Near-silent coolant pump,86.00,86.00,Darwin Microfluidics,https://darwin-microfluidics.com/products/bartels-mp6-micropump,79 EUR (about US$86)
 Cooling,1,Micropump driver,Bartels mp-Lowdriver,Drives the pump from the 5 V rail,88.50,88.50,Darwin Microfluidics,https://darwin-microfluidics.com/products/mp-lowdriver-controller,
-Cooling,2,Peltier module 15 x 15 mm,"Same Sky (CUI) CP20147H (2 A, 3.8 V)",Chills coolant under heavy use (+1 spare),15.83,31.66,Digi-Key,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CP20147H/6217100,Approximate price
-Cooling,1,Peltier driver,Adafruit DRV8871 #3190,Peltier on/off/strength,7.50,7.50,Adafruit,https://www.adafruit.com/products/3190,
 Cooling,1,"Silicone tubing, 10 ft",1/16 in ID x 1/8 in OD,Coolant loop,6.40,6.40,US Plastic,https://www.usplastic.com/catalog/item.aspx?itemid=134741,
 Cooling,1,"PTFE tubing, 25 ft",Parker 1 mm ID x 3 mm OD,Liners for fiber bundles + Bowden housings through the wrist,50.19,50.19,Zoro,https://www.zoro.com/parker-tubing-1mm-id-ptfe-natural-25-ft-201-0300100-nt-25/i/G2241434,
-Cooling,1,"Phase-change wax, ~100 g",Paraffin melting 30-32 C (e.g. Rubitherm RT31),Silent heat buffer,20.00,20.00,Any supplier,,Generic: no single link
-Cooling,1,Aluminium sheet + thermal pads,"1 mm 6061, ~80 x 60 mm",Heat spreader on the cuff,15.00,15.00,Any supplier,,Generic: no single link
-Power,4,21700 Li-ion cell,Molicel P45B 4500 mAh,"2S2P pack: 7.2 V, 9 Ah",6.99,27.96,18650battery.com,https://18650battery.com/products/molicel-p45b-21700-4500mah-45a-battery,
+Cooling,1,"Phase-change wax, ~50 g",Paraffin melting 30-32 C (e.g. Rubitherm RT31),Thin heat buffer along the fiber cassette,12.00,12.00,Any supplier,,Generic: no single link
+Power,4,21700 Li-ion cell,Molicel P45B 4500 mAh,"2S2P pack in the bicep armband (or a shirt pocket): 7.2 V, 9 Ah",6.99,27.96,18650battery.com,https://18650battery.com/products/molicel-p45b-21700-4500mah-45a-battery,
 Power,1,2S BMS with balancing,2S 20 A protection board,Pack protection,12.00,12.00,Newegg,https://www.newegg.com/p/2S7-090G-01D93,Generic listing; any 2S 20 A balanced BMS
 Power,1,USB-C 2S charger board,5 V USB to 8.4 V boost charger (IP2326 type),Charging from any USB-C charger,11.33,11.33,Newegg,https://www.newegg.com/p/2S7-07JP-1JVV2,
 Power,1,Power monitor,Adafruit INA228 #5832,"Battery %, current, power stats",14.95,14.95,Adafruit,https://www.adafruit.com/product/5832,
 Power,1,5 V regulator,Pololu D36V50F5 (5.5 A),"LEDs, buzzers, EMG, solenoids, pump",34.95,34.95,Pololu,https://www.pololu.com/product/4091,
 Power,1,Fuse holder + 10 A fuse + latching switch,"Mini blade fuse, 10 A switch",Short protection + main power,10.00,10.00,Any supplier,,Generic: no single link
+Power,1,Bicep armband with pocket,"Neoprene running armband, fits 9-15 in biceps (e.g. Nathan Super 5K)",Carries the battery pack on his upper arm,25.00,25.00,REI,https://www.rei.com/product/243409/nathan-super-5k-smartphone-armband,Approximate price; or put the pack in a shirt pocket
+Power,2,Power + signal connector pair,Amass XT30U(2+2): 2 power + 2 signal pins,Battery cable plugs into the cuff; signal pins carry the battery temperature,4.00,8.00,Jameco,https://www.jameco.com/z/XT30U-2-2-F-G-B-Amass-XT30U-2-2-Female-Power-Signal-Connector-Gold-Plated-Black_2896583.html,Approximate price; buy male + female
+Power,1,"Battery cable, 1.5 m",Thin 4-core silicone cable (2x 18 AWG + 2x 24 AWG),Runs inside the sleeve from the armband to the cuff,10.00,10.00,Any supplier,,Generic: no single link
 Mechanical,1,"Chrome steel balls, 1/4 in (100)","Grade 52100, McMaster 9528K15",Thumb ball joint (+spares),12.00,12.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price (McMaster hides prices until checkout)
 Mechanical,1,"Chrome steel balls, 3/16 in (100)","Grade 52100, McMaster 9528K13",Index knuckle ball joint (+spares),10.00,10.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price
 Mechanical,1,Heat-set inserts M2 (100),CNC Kitchen M2 short,Printed parts,12.00,12.00,Prusa,https://www.prusa3d.com/product/heat-set-inserts-m2-short-100-pcs/,Approximate price
@@ -46,11 +49,10 @@ Materials,1,Platinum silicone,Smooth-On Dragon Skin 10 (trial unit),Lifelike ski
 Materials,1,Soft silicone,Smooth-On Ecoflex 00-30 (trial unit),Cushion ring + touch-sensor potting,32.99,32.99,Smooth-On,https://shop.smooth-on.com/platinum-cure-silicone-rubber/ecoflex-trade-series,
 Materials,1,Silicone pigments,Smooth-On Silc Pig 9-pack sampler,Skin color match,39.91,39.91,Smooth-On,https://shop.smooth-on.com/silc-pig-silicone-pigments,
 Materials,1,Clear resin parts,Clear/frosted resin print (service or resin printer),Nail caps + flashlight window,20.00,20.00,Any supplier,,Generic: no single link
-Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40.00,40.00,Any supplier,,Generic: no single link
-Wiring,1,Perfboard + headers,Double-sided proto boards,Shift-register + sensor boards,15.00,15.00,Any supplier,,Generic: no single link
-Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15.00,15.00,Any supplier,,Generic: no single link
 Glove,3,Fingerless compression glove,"IMAK Compression Arthritis Glove (cotton/Lycra, fits either hand)",Daily-wear base the plate snaps onto; 3 so one is always clean,20.99,62.97,Walmart,https://www.walmart.com/ip/15249954,Thumb + index holes get cut and hemmed; reinforce with a fabric patch
 Glove,1,Sew-on snaps 3/8 in (72 ct),"Dritz size 1, 10 mm, nickel-plated brass","4 per glove: studs epoxied + stitched into the plate pockets, sockets sewn to the glove",7.99,7.99,Target,https://www.target.com/p/dritz-72ct-sew-on-snaps-nickel/-/A-82813002,
 Glove,1,"Sticky-back hook tape 3/4 in, 10 ft","VELCRO Brand Sticky Back, hook only",Patch in the plate underside recess (stops sliding),8.33,8.33,Walmart,https://www.walmart.com/ip/39130105,
 Glove,1,"Sew-on hook + loop 3/4 in, 3 ft",VELCRO Brand Sleek & Thin sew-on,Loop patch on each glove + wrist strap,6.76,6.76,Walmart,https://www.walmart.com/c/brand/velcro-usa-inc-notions,
 Glove,1,Flexible adhesive,E6000 or 2-part epoxy,Holds snap studs in the plate pockets,6.00,6.00,Any supplier,,Generic: no single link
+Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40.00,40.00,Any supplier,,Generic: no single link
+Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15.00,15.00,Any supplier,,Generic: no single link

@@ -20,7 +20,7 @@ struct Inputs {             // one control tick of sensor data
   float emg[N_EMG];         // normalized envelopes 0..1 (after calibration)
   float touch_kpa[N_ZONES]; // pressure above baseline
   float wire_c[N_MUSCLES];  // nitinol bundle temps
-  float coolant_c = 25, battery_c = 25, peltier_c = 25;
+  float coolant_c = 25, battery_c = 25, led_c = 25;   // battery_c comes up the armband cable
   float battery_v = 7.6f, battery_a = 0;
   bool panic = false;
   uint32_t now_ms = 0;
@@ -36,7 +36,6 @@ struct Outputs {
   float buzz[N_ZONES];                // 0..1 intensity
   uint8_t buzz_pattern = 0;           // 0 none, 1 slip, 2 locked, 3 warning
   float flashlight = 0;               // duty
-  float peltier = 0;                  // duty
   bool pump = false;
 };
 

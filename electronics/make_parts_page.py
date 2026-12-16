@@ -49,7 +49,7 @@ td{{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}}td smal
 (ROOT / "docs/site/parts.html").write_text(page)
 
 # budget bars on the project page
-labels = {"Muscles":"Nitinol fiber + solenoids","EMG":"Muscle sensors (EMG)","Cooling":"Cooling loop","Materials":"Filament, silicone, resin",
+labels = {"Muscles":"Nitinol fiber + solenoids","EMG":"Muscle sensors (EMG)","Cooling":"Cooling (pump + wax)","Materials":"Filament, silicone, resin",
           "Drive":"Fiber + solenoid drivers","Power":"Battery + power","Touch":"Touch sensors","Feedback":"Buzzers","Sensing":"Position + temperature",
           "Wiring":"Wiring","Mechanical":"Hardware","Control":"Controller","Lights":"Nail lights + flashlight","Glove":"Glove + snaps + Velcro"}
 mx = max(sec_tot.values())

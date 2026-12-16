@@ -185,12 +185,24 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 
 **Safety rule:** the app can only change settings within the firmware's hard limits. Max force and temperature cutoffs can't be overridden from the phone.
 
+## Slim cuff: shorter and lower
+
+The first layout used big off-the-shelf parts and ran 19 cm up the forearm. The slim layout:
+
+- **Folded fibers:** each 25 cm fiber runs back and forth 3 times over 1 mm steel pins sleeved in PTFE, in a 94 mm cassette inside the top of the cuff. This is what lets the cuff stop at 110 mm. The pins add a little friction, so the firmware's force numbers get recalibrated on the bench.
+- **Battery off the arm:** in a bicep armband or shirt pocket, with a cable down the sleeve.
+- **One custom board** (50 × 40 mm) instead of a stack of breakouts.
+- **Solenoids:** 9 per side in slim rails instead of one big block.
+- **EMG band:** the 6 sensors sit in a thin elastic sleeve band higher up the forearm, over the muscle bellies. Near the wrist the muscles are mostly tendon and the signal is weak, so this keeps the signal good while the hard cuff stays short.
+- **No Peltier or heat spreader.**
+
+The result is about half the length and half the height of the first layout.
+
 ## Cooling: silent liquid loop
 
 - Each wire runs in a thin tube of coolant (water + glycol, or a dielectric fluid).
 - A **piezo micro pump** (near silent) circulates it.
-- A **Peltier** cold plate chills the coolant, **only under heavy use** (it draws 1–3 A and is inefficient).
-- The Peltier hot side goes into a **flat aluminum heat spreader** on the outside of the cuff. No fan.
+- **No Peltier** (removed Dec 16 to slim the cuff): the 0.05 mm fibers cool in about 0.25 s on their own, and the five big fiber groups take turns, so moving coolant is enough.
 - A **phase-change wax buffer** (paraffin, melting around 28–35 °C) soaks up short bursts silently.
 - Keep coolant around **15–20 °C**. Never below the dew point (condensation).
 - Barbed fittings with clamps, and pressure-test before going near the silicone.
@@ -210,7 +222,8 @@ The palm plate sits on the **back** of the hand, so his palm and the pads of his
 ## Power
 
 - **Thermoelectric harvesting (Seebeck) was considered and rejected** as a power source. It recovers only tens of mW against watts of draw, and it resists heat flow, which fights the cooling. It might be used for trickle power to a temperature sensor or standby electronics.
-- Battery savings come from the wax buffer, antagonist pairs, and running the Peltier on demand.
+- Battery savings come from the wax buffer, antagonist pairs, hold duty on the fibers, and dropping the Peltier.
+- **The battery rides on his bicep** (armband) or in a shirt pocket, with a thin cable down the sleeve to an XT30(2+2) plug at the top of the cuff. Pulling the plug makes every muscle go limp, which is the safe state.
 
 ## Safety
 
@@ -226,7 +239,7 @@ Everything is designed now: mechanics, electronics, firmware and app. This is th
 1. Fit: palm plate, forearm cuff, fixed thumb
 2. Motion: swashplate thumb and flexure index, pulled by hand or by a test servo
 3. Nitinol wires + antagonist pairs
-4. Cooling loop (pump, then wax, then Peltier)
+4. Cooling loop (pump, then wax)
 5. Silicone skin
 6. EMG control
 7. Solenoid stage, touch sensors and forearm buzzers (sensors and buzzers can be tested early on the bench)

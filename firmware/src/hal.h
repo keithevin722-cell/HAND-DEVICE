@@ -5,7 +5,7 @@
 namespace hal {
 bool begin();                         // init buses + all devices, returns false if something critical is missing
 void readFast(Inputs& in);            // every control tick: touch sensors, panic button, battery current
-void readSlow(Inputs& in);            // ~20 Hz: thermistors (fibers, coolant, battery, Peltier), battery voltage
+void readSlow(Inputs& in);            // ~20 Hz: thermistors (fibers, coolant, battery, flashlight LED), battery voltage
 void readTendons(float pos01[N_MUSCLES]);  // Hall positions (stats / calibration)
 void write(const Outputs& out);       // PWM, OE kill, LEDs, buzzers, flashlight, cooling
 void allOff();                        // immediate: OE high, every output zero

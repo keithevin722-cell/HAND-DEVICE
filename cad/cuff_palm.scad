@@ -7,9 +7,9 @@ lay = false;   // render helper: lay the cuff horizontal
 standins = false; // show battery cells / boards / solenoids (set false when exporting STL)
 
 /* [Forearm (placeholder sizes, replace from measurements)] */
-cuff_len   = 190;
+cuff_len   = 110;      // slim cuff: stops ~11 cm up the forearm (was 190)
 wrist_wh   = [60, 44];    // width, height of the forearm just above the wrist
-elbow_wh   = [84, 62];    // width, height at the elbow end of the cuff
+elbow_wh   = [72, 54];    // width, height at the top end of the cuff (110 mm up)
 shell      = 2.4;
 gap        = 3;           // foam liner thickness inside the shell
 
@@ -50,42 +50,41 @@ module tube() difference() { arm(gap+shell); translate([0,0,-1]) scale([1,1,1.02
 function hw(z) = wrist_wh[0]/2 + (elbow_wh[0]-wrist_wh[0])/2 * z/cuff_len;   // half width at z
 function hh(z) = wrist_wh[1]/2 + (elbow_wh[1]-wrist_wh[1])/2 * z/cuff_len;   // half height at z
 
-// ---------- back half (+Y): electronics, muscles, cooling ----------
+// ---------- back half (+Y): slim layout ----------
+// Battery lives in an armband on his bicep (or a shirt pocket) and plugs in at the top end.
+// Nitinol fibers fold 3 times over pins, so 25 cm of fiber fits in ~9 cm of cuff.
+// One custom 50 x 40 mm board replaces the stack of breakout boards. No Peltier.
+fiber_z = [8, cuff_len-8];          // fiber cassette: turnaround pin rows at both ends
 module cuff_back() {
   color(PRINT) difference() {
     union() {
       intersection() { tube(); translate([-200,0,-1]) cube([400,200,cuff_len+2]); }
-      // battery box (2S2P 21700) near the elbow, on top
-      translate([-25, hh(140)+gap, 112]) cube([50, 26, 76]);
-      // electronics deck (ESP32 + 5x PCA9685 stacked) mid-forearm
-      translate([-34, hh(70)+gap, 52]) cube([68, 18, 56]);
-      // solenoid rack: 18 solenoids, 2 rows of 9, thumb side
-      translate([hw(40)+gap-6, -2, 20]) cube([18, 30, 100]);
-      // heat spreader seat + pump/Peltier bay on the pinky side
-      translate([-(hw(60)+gap+12), 0, 30]) cube([18, 28, 70]);
+      // low electronics deck on top: custom board + micropump
+      translate([-28, hh(60)+gap+shell-1, 28]) cube([56, 9, 76]);
+      // solenoid rails: 9 per side
+      for (sx=[-1,1]) translate([sx>0 ? hw(55)+gap+shell-3 : -(hw(55)+gap+shell-3)-14, -1, 6]) cube([14, 15, 98]);
+      // power-in connector boss (XT30 2+2) at the top end
+      translate([-9, hh(cuff_len)+gap+shell-1, cuff_len-16]) cube([18, 9, 16]);
       // wrist hinge lugs
       for (sx=[-1,1]) translate([sx*(hw(0)+gap+shell)-(sx>0?0:6), -3, -10]) cube([6, 10, 14]);
     }
-    // hollow the boxes
-    translate([-23, hh(140)+gap+2, 114]) cube([46, 30, 72]);
-    translate([-32, hh(70)+gap+2, 54]) cube([64, 20, 52]);
-    translate([hw(40)+gap-4, 0, 22]) cube([14, 26, 96]);
-    translate([-(hw(60)+gap+10), 2, 32]) cube([14, 24, 66]);
+    translate([-26, hh(60)+gap+shell, 30]) cube([52, 7, 72]);                         // deck pocket
+    for (sx=[-1,1]) translate([sx>0 ? hw(55)+gap+shell-1 : -(hw(55)+gap+shell-1)-10, 1, 8]) cube([10, 11, 94]);  // rail pockets
+    translate([-6, hh(cuff_len)+gap+shell, cuff_len-14]) cube([12, 6, 20]);               // XT30 socket
     translate([0,0,-1]) arm(gap);                          // keep the arm space clear
-    // nitinol bundle channels: 18 lengthwise grooves inside the top shell
-    for (i=[0:17]) let(a=20+i*140/17) translate([cos(a)*(hw(100)+gap+0.6), sin(a)*(hh(100)+gap+0.6), 8]) cylinder(d=2.2, h=cuff_len-16, $fn=12);
+    // fiber cassette: 18 lengthwise grooves inside the top shell, between the pin rows
+    for (i=[0:17]) let(a=25+i*130/17) translate([cos(a)*(hw(60)+gap+0.6), sin(a)*(hh(60)+gap+0.6), fiber_z[0]]) cylinder(d=2.2, h=fiber_z[1]-fiber_z[0], $fn=12);
+    // turnaround pin holes (1 mm steel pins) across the cassette at both ends
+    for (z=fiber_z) translate([0, hh(z)+gap+0.6, z]) rotate([0,90,0]) cylinder(d=1.1, h=2*hw(z)+12, center=true, $fn=10);
     // strap slots
-    for (z=[30, 160]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, 2, z-12]) cube([4, 6, 24]);
+    for (z=[24, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, 2, z-12]) cube([4, 6, 24]);
     // Bowden exit at the wrist
     translate([0, hh(0)+gap+shell/2, -1]) scale([2.2,1,1]) cylinder(d=6, h=10);
   }
-  // stand-in parts so the layout reads clearly
   if (standins) {
-  color(CELL) for (x=[-11,11]) for (y=[0,1]) translate([x, hh(140)+gap+13 + (y-0.5)*0.1, 117+y*0]) translate([0,0,0]) rotate([0,0,0]) translate([0,0,0]) cylinder(d=21, h=0.1);
-  color(CELL) for (x=[-11,11]) translate([x, hh(140)+gap+13, 116]) cylinder(d=21, h=70, $fn=40);
-  color(BOARD) for (k=[0:2]) translate([-30, hh(70)+gap+4+k*5, 56]) cube([60, 1.6, 48]);
-  color(COIL) for (r=[0:1]) for (i=[0:8]) translate([hw(40)+gap-2, 4+r*13, 25+i*10.5]) cube([11, 11, 9]);
-  color(STEEL) translate([-(hw(60)+gap+12)-1, 0, 30]) cube([1, 28, 70]);
+    color(BOARD) translate([-25, hh(60)+gap+shell+0.5, 32]) cube([50, 1.6, 40]);
+    color(COIL) for (sx=[-1,1]) for (i=[0:8]) translate([sx*(hw(55)+gap+shell+4), 6.5, 10+i*10.4]) cylinder(d=10, h=9, $fn=24);
+    color(STEEL) translate([-15, hh(60)+gap+shell+0.5, 76]) cube([30, 3.8, 24]);    // Bartels micropump
   }
 }
 
@@ -93,13 +92,11 @@ module cuff_back() {
 module cuff_palm() {
   color(PRINT) difference() {
     intersection() { tube(); translate([-200,-200,-1]) cube([400,200,cuff_len+2]); }
-    // 6 EMG electrode windows (positions follow firmware/README.md placement)
-    for (e=[[-0.35,140],[0.0,150],[0.45,45],[0.25,40],[0.55,70],[-0.1,50]])
-      let(z=e[1], a=-90+e[0]*90) translate([cos(a)*(hw(z)+gap), sin(a)*(hh(z)+gap), z]) rotate([90,0,a+90]) cube([22, 14, 12], center=true);
+    // (the 6 EMG sensors moved to a thin elastic band higher up, over the muscle bellies)
     // 6 LRA buzzer pockets, laid out in finger order
-    for (b=[[-0.25,95],[-0.25,110],[0.15,95],[0.15,110],[0.15,125],[0.45,110]])
+    for (b=[[-0.25,30],[-0.25,48],[0.15,30],[0.15,48],[0.15,66],[0.45,48]])
       let(z=b[1], a=-90+b[0]*90) translate([cos(a)*(hw(z)+gap+0.8), sin(a)*(hh(z)+gap+0.8), z]) rotate([90,0,a+90]) cylinder(d=11, h=2.6, center=true);
-    for (z=[30, 160]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, -8, z-12]) cube([4, 6, 24]);
+    for (z=[24, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, -8, z-12]) cube([4, 6, 24]);
   }
 }
 

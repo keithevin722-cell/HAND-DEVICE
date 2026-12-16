@@ -30,7 +30,7 @@ box(30, 413, 210, 76, "INA228 power monitor", ["battery %, current (bus B)"], "#
 box(30, 512, 210, 76, "5 V buck (5 A)", ["Pololu D36V50F5 · EN GPIO 15"], "#fff7e6", COL["v5"])
 wire([(135, 192), (135, 215)], "pwr"); wire([(135, 291), (135, 314)], "pwr"); wire([(135, 390), (135, 413)], "pwr"); wire([(135, 489), (135, 512)], "pwr")
 # 7.2 V rail to MOSFETs
-wire([(240, 450), (270, 450), (270, 980), (600, 980)], "pwr", "7.2 V rail → nitinol + solenoids + Peltier", 290, 972)
+wire([(240, 450), (270, 450), (270, 980), (600, 980)], "pwr", "7.2 V rail → nitinol + solenoids", 290, 972)
 # 5 V rail
 wire([(240, 550), (300, 550), (300, 640)], "v5", "5 V rail", 308, 600)
 
@@ -51,7 +51,7 @@ for y in (253, 360, 475):
     wire([(700, y), (760, y)], "i2ca")
 # bus B
 box(760, 560, 250, 76, "3× ADS7830 (bus B, 0x48–0x4A)", ["18 fiber-bundle thermistors"], "#f5f0ff", COL["i2cb"])
-box(760, 650, 250, 76, "Thermistors + INA228 (0x40)", ["coolant · battery · Peltier on ADC ch 18–20"], "#f5f0ff", COL["i2cb"])
+box(760, 650, 250, 76, "Thermistors + INA228 (0x40)", ["coolant · battery (armband) · flashlight on ADC ch 18–20"], "#f5f0ff", COL["i2cb"])
 wire([(650, 600), (720, 600), (720, 688), (760, 688)], "i2cb", "I2C bus B", 662, 594)
 wire([(720, 598), (760, 598)], "i2cb")
 wire([(240, 440), (255, 440), (255, 460), (690, 460), (690, 640), (720, 640)], "i2cb", dash=True)
@@ -73,7 +73,7 @@ box(1080, 440, 250, 66, "6× LRA buzzers", ["inside the cuff, finger-ordered"], 
 wire([(1010, 472), (1080, 472)], "i2ca")
 
 # --- GPIO peripherals
-box(420, 820, 230, 120, "Cooling", ["Bartels mp6 pump ← GPIO 14", "Peltier ← DRV8871 ← GPIO 13", "cold plate + wax buffer", "heat spreader on cuff"], "#ecfbf8", COL["flu"])
+box(420, 820, 230, 120, "Cooling", ["Bartels mp6 pump ← GPIO 14", "coolant past each bundle", "wax strip soaks up bursts", "no Peltier (fibers cool fast)"], "#ecfbf8", COL["flu"])
 wire([(535, 770), (535, 820)], "gpio")
 box(760, 820, 250, 120, "Lights", ["Nail LEDs SK6805 ×2", "  ← 74AHCT125 ← GPIO 11", "Flashlight XP-G3", "  ← PT4115 350 mA ← GPIO 12"], "#eef9ff", COL["gpio"])
 wire([(650, 740), (690, 740), (690, 880), (760, 880)], "gpio", "GPIO", 698, 860)

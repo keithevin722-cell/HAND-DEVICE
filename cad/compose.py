@@ -69,7 +69,7 @@ sheet("thumb_base", "Thumb base", [("top", "Top: ball stud, gussets"), ("bottom"
 sheet("index_knuckle", "Index knuckle · mini swashplate", [("top", "Top: EXT / LUM / DI1 / PI1 points"), ("bottom", "Underside: ball socket, snap slits"), ("cut", "Cutaway: socket + center pass-through")], "20 mm · 4 tendons bend the knuckle and swing the finger side to side · 3/16\" steel ball")
 sheet("index_base", "Index base", [("top", "Top: ball stud + 30° side stops"), ("bottom", "Underside: countersunk screws"), ("cut", "Cutaway: stud insert, liner holes")], "Mounts in the palm plate · 4 liner holes + 2 for FDP/FDS")
 
-sheet("cuff", "Forearm cuff + palm plate (placeholder shapes)", [("back", "Back half: battery, boards, 18 solenoids"), ("palmside", "Palm half: 6 EMG windows, 6 buzzer pockets"), ("plate", "Palm plate: thumb + index mounts")], "Real shapes come from his scans · every bay is sized for the real parts so the layout can be test-fitted now")
+sheet("cuff", "Forearm cuff + palm plate (placeholder shapes)", [("back", "Back half (slim): custom board, folded fibers, 9 solenoids per side"), ("palmside", "Palm half: 6 buzzer pockets (EMG moved to a band higher up)"), ("plate", "Palm plate: thumb + index mounts")], "Real shapes come from his scans · every bay is sized for the real parts so the layout can be test-fitted now")
 
 a = crop(Image.open(f"{RAW}/assembly.png"))
 a.thumbnail((1800, 1100))
