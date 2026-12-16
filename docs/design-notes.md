@@ -185,6 +185,16 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 
 **Safety rule:** the app can only change settings within the firmware's hard limits. Max force and temperature cutoffs can't be overridden from the phone.
 
+## Rubber spine fingers (test, Dec 16)
+
+- One continuous **TPU strip** runs through the middle of the index bones, printed in his **relaxed curve** (knuckle 40°, middle joint 38°, tip 12° to start). With the power off the finger rests in a natural curl.
+- Bones stay rigid PETG and **clamp around the strip** in back/palm halves with M2 screws.
+- **Side cheeks** at each joint stop sideways wobble when he pinches.
+- Strip in the middle = equal leverage for the curl tendon (palm side) and the straighten tendon (back side). Push-pull pairs stay.
+- Joints are thin (1.0 / 1.25 / 1.5 mm test strips) so the muscles don't fight a stiff spring.
+- The thumb uses the strip only at its tip and middle joints; the base keeps the swashplate.
+- Details and test steps: `docs/spine-test.md`.
+
 ## Slim cuff: shorter and lower
 
 The first layout used big off-the-shelf parts and ran 19 cm up the forearm. The slim layout:

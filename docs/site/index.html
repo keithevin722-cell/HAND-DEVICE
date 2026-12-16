@@ -426,7 +426,8 @@ const log=[
  ["Dec 15, 2026","Switched every muscle to 23 hair-thin nitinol fibers that switch on in groups: more grip heats more fibers, and the groups take turns so none overheat. Added a full parts list with prices and buy links."],
  ["Dec 15, 2026","The palm plate now mounts on a fingerless glove with 4 small snaps and a Velcro patch, plus a Velcro wrist strap. His palm stays bare for gripping, and the glove comes off for washing."],
  ["Dec 15, 2026","Sized the palm plate from his measurements (knuckles 104 mm from the wrist) and added a 3D view of the whole device you can spin and zoom."],
- ["Dec 16, 2026","Slimmed it down: the cuff now stops about 11 cm up his forearm (was 19 cm) and is about half as tall. The nitinol fibers fold 3 times so they fit, the battery moved to a bicep armband, one small custom board replaces the stack of boards, the Peltier is gone, and the muscle sensors sit in a thin band higher up the forearm."]
+ ["Dec 16, 2026","Slimmed it down: the cuff now stops about 11 cm up his forearm (was 19 cm) and is about half as tall. The nitinol fibers fold 3 times so they fit, the battery moved to a bicep armband, one small custom board replaces the stack of boards, the Peltier is gone, and the muscle sensors sit in a thin band higher up the forearm."],
+ ["Dec 16, 2026","New test index finger on a rubber spine: one TPU strip printed in his relaxed curve, with the bones clamped around it, so the finger rests in a natural curl when the power is off. Three strips with different joint thicknesses to find the right spring."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');
