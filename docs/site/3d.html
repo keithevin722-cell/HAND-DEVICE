@@ -23,7 +23,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
 </style></head><body>
 <header><a href="index.html">← Project page</a><h1>The hand device in 3D</h1></header>
 <p class="sub">Every part, where it goes. Drag to turn, pinch or scroll to zoom. Tap a label to fly to it. Turn groups off below, or see-through the cuff to look inside.</p>
-<model-viewer id="mv" src="3d/hand-device.glb?v=20261216a" camera-controls touch-action="pan-y" interaction-prompt="none"
+<model-viewer id="mv" src="3d/hand-device.glb?v=20261216b" camera-controls touch-action="pan-y" interaction-prompt="none"
   camera-orbit="240deg 55deg 0.95m" camera-target="0m 0m 0.12m" field-of-view="30deg" min-camera-orbit="auto auto 0.08m"
   tone-mapping="neutral" shadow-intensity="0.6" exposure="1" environment-image="neutral" interpolation-decay="120"
   alt="3D model of the whole hand device: forearm cuff with battery, electronics, solenoids, nitinol bundles and cooling; palm plate; new thumb and index; see-through stand-in for his own hand">
@@ -34,6 +34,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
   <button class="hs" slot="hotspot-5"  data-position="0 0.035 0.088"        data-orbit="10deg 35deg 0.2m">Thin cooling pump</button>
   <button class="hs" slot="hotspot-6"  data-position="0.007 -0.033 0.175"   data-orbit="170deg 115deg 0.3m">EMG band (reads his muscles)</button>
   <button class="hs" slot="hotspot-7"  data-position="0.0085 -0.031 0.048"  data-orbit="160deg 115deg 0.2m">Buzzers (touch feedback)</button>
+  <button class="hs" slot="hotspot-16" data-position="-0.027 -0.035 -0.128" data-orbit="-90deg 80deg 0.16m">Rubber spine (rests in a natural curl)</button>
   <button class="hs" slot="hotspot-15" data-position="0 0.038 0.1"          data-orbit="0deg 45deg 0.2m">Battery plug</button>
   <button class="hs" slot="hotspot-8"  data-position="0 0.012 -0.039"       data-orbit="10deg 45deg 0.2m">Velcro wrist strap</button>
   <button class="hs" slot="hotspot-9"  data-position="-0.014 0.012 -0.03"   data-orbit="20deg 40deg 0.18m">Tendons to the fingers</button>
@@ -41,7 +42,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
   <button class="hs" slot="hotspot-11" data-position="-0.046 -0.012 -0.052" data-orbit="-40deg 60deg 0.16m">Thumb swashplate</button>
   <button class="hs" slot="hotspot-12" data-position="-0.027 -0.013 -0.114" data-orbit="-20deg 60deg 0.16m">Index knuckle (30° side swing)</button>
   <button class="hs" slot="hotspot-13" data-position="-0.095 -0.036 -0.06"  data-orbit="-80deg 100deg 0.14m">Touch sensors in the pads</button>
-  <button class="hs" slot="hotspot-14" data-position="-0.027 -0.012 -0.214" data-orbit="-10deg 70deg 0.14m">Nail light + flashlight</button>
+  <button class="hs" slot="hotspot-14" data-position="-0.027 -0.08 -0.163"  data-orbit="-30deg 95deg 0.16m">Nail light + flashlight</button>
 </model-viewer>
 <div class="panel">
   <div class="row"><b>View</b>
@@ -54,6 +55,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
     <button data-g="hand"><i style="background:#f0c3a5"></i>His hand + arm</button>
     <button data-g="skin" aria-pressed="false"><i style="background:#f0c3a5;outline:1px solid #c98"></i>Silicone skin</button>
     <button data-g="parts"><i style="background:#eebea0"></i>Thumb + index parts</button>
+    <button data-g="tpu"><i style="background:#3c4252"></i>Rubber spine</button>
     <button data-g="lights"><i style="background:#ffffdc;outline:1px solid #cc9"></i>Lights</button>
     <button data-g="flex"><i style="background:#d73232"></i>Pull tendons</button>
     <button data-g="ext"><i style="background:#3264e6"></i>Push-back tendons</button>
@@ -69,7 +71,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
     <button data-g="cool"><i style="background:#50c8f0"></i>Cooling</button>
     <button data-g="steel"><i style="background:#cdd2da"></i>Steel</button>
   </div>
-  <p class="note">Concept layout: the cuff and plate are placeholder shapes until we scan his arm, and the parts inside the cuff are placed approximately. The palm plate is sized from his measurements (knuckles 104 mm from the wrist). Slim layout (Dec 16): the cuff stops 11 cm up the forearm, the battery rides on his bicep, and the EMG sensors sit in a thin band over his forearm muscles.</p>
+  <p class="note">Concept layout: the cuff and plate are placeholder shapes until we scan his arm, and the parts inside the cuff are placed approximately. The palm plate is sized from his measurements (knuckles 104 mm from the wrist). Slim layout (Dec 16): the cuff stops 11 cm up the forearm, the battery rides on his bicep, and the EMG sensors sit in a thin band over his forearm muscles. The index finger is now PETG bones on a rubber (TPU) spine printed in his relaxed curve, and his own fingers are shown relaxed too.</p>
 </div>
 <script>
 const mv=document.getElementById('mv');

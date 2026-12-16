@@ -10,15 +10,17 @@
 //   flex    flexor tendons (pull to bend)     ext     extensor tendons (pull to straighten)
 //   cool    coolant tubes + pump              lights  nail LEDs + flashlight
 //   skin    silicone skin over the new fingers  hand  stand-in for his own hand
-//   strap   Velcro strap + patch               all    everything (preview)
+//   strap   Velcro strap + patch               tpu    rubber spine in the index finger
+//   all     everything (preview)
 use <cuff_palm.scad>
+use <index_spine_test.scad>   // index finger: PETG bones on a TPU spine in his relaxed curve
 grp  = "all";
 only = "";    // export one printed finger part at a time (avoids a CGAL union bug)
 standins = false;
 
 PRINT=[1,.45,.12]; FINGER=[.93,.74,.62]; STEEL=[.78,.8,.84]; CELLC=[.2,.35,.8]; PCB=[.1,.45,.25];
 CHIP=[.12,.12,.14]; COPPER=[.8,.45,.2]; NITI=[.85,.85,.9]; FLEXC=[.85,.2,.2]; EXTC=[.2,.4,.9];
-COOL=[.3,.8,.95]; LIGHT=[1,1,.85]; SKIN=[.94,.76,.64]; STRAP=[.15,.15,.16];
+COOL=[.3,.8,.95]; LIGHT=[1,1,.85]; TPU=[.22,.24,.3]; SKIN=[.94,.76,.64]; STRAP=[.15,.15,.16];
 function on(g) = grp == g || grp == "all";
 $fn = 28;
 
@@ -41,10 +43,10 @@ module stl(n) if (only == "" || only == n) import(str("../stl/", n, "_v1.stl"));
 // z = wrist -> knuckles, +y = back of hand, +x = thumb side. hand_side() maps it onto the cuff.
 module hand_side() translate([0,0,-12]) rotate([0,180,0]) children();
 module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) children();
-module index_on_plate() translate([27,-13,92]) rotate([-3,0,0]) children();
+module index_on_plate() translate([27,-13,78]) rotate([-3,0,0]) children();   // sits on the plate's index pad; knuckle pivot lands in line with his middle knuckle
 
 // one finger segment's extras, in that segment's own frame (z along the segment)
-module seg_extras(s, tip=false, light=false) {
+module seg_extras(s, tip=false, light=false, tendons=true) {
   len=s[0]; w0=s[1]; w1=s[2];
   if (on("skin")) color(SKIN) hull() {                               // silicone skin, ~1.5 mm over the part
     translate([0,0,0.4]) scale([1,flat,1]) cylinder(d=w0+3, h=0.1);
@@ -52,8 +54,8 @@ module seg_extras(s, tip=false, light=false) {
     else translate([0,0,len-0.2]) scale([1,flat,1]) cylinder(d=w1+3, h=0.1);
   }
   if (on("pcb")) color(PCB) translate([-3.5, -w0*flat*0.5+1.2, len*0.45]) cube([7, 0.8, 7]);  // BMP390 touch sensor in the pad
-  if (on("flex")) color(FLEXC) for (x=[-2.6,2.6]) rod([x,-w0*flat*0.32,0],[x,-w1*flat*0.32,len-1],0.9);
-  if (on("ext"))  color(EXTC)  for (x=[-2.6,2.6]) rod([x, w0*flat*0.32,0],[x, w1*flat*0.32,len-1],0.9);
+  if (tendons && on("flex")) color(FLEXC) for (x=[-2.6,2.6]) rod([x,-w0*flat*0.32,0],[x,-w1*flat*0.32,len-1],0.9);
+  if (tendons && on("ext"))  color(EXTC)  for (x=[-2.6,2.6]) rod([x, w0*flat*0.32,0],[x, w1*flat*0.32,len-1],0.9);
   if (tip && on("lights")) color(LIGHT) translate([-1.5, w1*flat*0.5-1.9, len-w1*0.75-1.5]) cube([3,1.4,3]);   // nail LED
   if (light && on("lights")) color(LIGHT) translate([0,0,len-3.2]) cylinder(d=4.5, h=2.4);              // flashlight LED + lens
   if (tip && on("chips")) color(CHIP) rod([0,0,1],[0,0,len-5],1.2);                                      // fine wiring up the finger
@@ -85,34 +87,39 @@ module index_unit() {
     for (a=[30:120:270]) rotate([0,0,a]) translate([12,0,-1]) cylinder(d=4, h=1.6, $fn=16); }
   translate([0,0,kz+0.6]) {
     if (on("parts")) color(FINGER) stl("index_knuckle");
-    translate([0,0,6.6]) {
-      if (on("parts")) color(FINGER) stl("index_proximal");
-      seg_extras(index_prox);
-      translate([0,-17.5*flat*0.42,45.4]) rotate([10,0,0]) translate([0,17.5*flat*0.42,0]) {
-        if (on("parts")) color(FINGER) stl("index_middle");
-        seg_extras(index_mid);
-        translate([0,-16.5*flat*0.42,26.4]) rotate([12,0,0]) translate([0,16.5*flat*0.42,0]) {
-          if (on("parts")) color(FINGER) stl("index_distal");
-          seg_extras(index_dist, true, true);
-        }
-      }
-    }
+    translate([0,0,6.6]) spine_finger();
   }
   for (k=[[0,"ext"],[90,"ext"],[180,"flex"],[270,"flex"]]) if (on(k[1])) color(k[1]=="flex"?FLEXC:EXTC)
     rod([12*cos(k[0]), 12*sin(k[0]), 0.5], [6*cos(k[0]), 6*sin(k[0]), -16], 0.8);
 }
 
+// index finger: rigid PETG bones clamped on one TPU strip printed in his relaxed curve
+// (strip 2 mm toward the back: the curl tendon gets ~2x the leverage of the straighten tendon)
+sp_L = [10, 41, 22, 18];                 // bone lengths (pitch - gap), as in index_spine_test.scad
+sp_w = [19, 19, 17.5, 16.5, 14];
+module spine_finger() {
+  for (i=[0:3]) if (on("parts") && (only == "" || only == str("spine_b", i))) color(FINGER) frame(i) bone_solid(i);
+  if (on("tpu")) color(TPU) spine_drilled();
+  for (i=[1:3]) frame(i) seg_extras([sp_L[i], sp_w[i], sp_w[i+1]], i==3, i==3, false);
+  for (i=[0:3]) frame(i) {
+    if (on("flex")) color(FLEXC) rod([0, flex_y(i), 0], [0, flex_y(i), sp_L[i]-(i==3?4:0)], 0.9);
+    if (on("ext"))  color(EXTC)  rod([0, ext_y(i), 0],  [0, ext_y(i),  sp_L[i]-(i==3?4:0)], 0.9);
+  }
+}
+
 // stand-in for his own hand (palm + middle, ring, little fingers)
-module finger(len, d, bend) {
+module finger(len, d, a) {          // a = relaxed [knuckle, middle, tip] angles, curling toward the palm
   l1=len*0.47; l2=len*0.30; l3=len*0.23;
-  hull() { sphere(d=d); translate([0,0,l1]) sphere(d=d*0.95); }
-  translate([0,0,l1]) rotate([-bend,0,0]) { hull() { sphere(d=d*0.95); translate([0,0,l2]) sphere(d=d*0.9); }
-    translate([0,0,l2]) rotate([-bend,0,0]) hull() { sphere(d=d*0.9); translate([0,0,l3-d*0.4]) sphere(d=d*0.82); } }
+  rotate([a[0],0,0]) {
+    hull() { sphere(d=d); translate([0,0,l1]) sphere(d=d*0.95); }
+    translate([0,0,l1]) rotate([a[1],0,0]) { hull() { sphere(d=d*0.95); translate([0,0,l2]) sphere(d=d*0.9); }
+      translate([0,0,l2]) rotate([a[2],0,0]) hull() { sphere(d=d*0.9); translate([0,0,l3-d*0.4]) sphere(d=d*0.82); } }
+  }
 }
 module own_hand() {
   hull() { for (x=[-26,14]) for (z=[6,knuckle_dist-6]) translate([x,-18,z]) scale([1,1.25,1]) sphere(d=26);
            translate([22,-24,26]) sphere(d=30); }
-  for (f=[[9,94,19],[-9,88,18],[-26,70,16]]) translate([f[0],-14,knuckle_dist]) finger(f[1],f[2],12);
+  for (f=[[9,94,19,[38,38,12]],[-9,88,18,[42,42,14]],[-26,70,16,[46,45,15]]]) translate([f[0],-14,knuckle_dist]) finger(f[1],f[2],f[3]);
 }
 
 module hand_extras() {
