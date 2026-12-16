@@ -15,9 +15,9 @@ gap        = 3;           // foam liner thickness inside the shell
 
 /* [Palm plate] */
 palm_w = 62; palm_r = 46;                // width, curvature radius
-knuckle_dist = 97;   // wrist crease -> middle-finger knuckle, back of hand (photo est. 95-105 mm; confirm)
+knuckle_dist = 104;  // wrist crease -> middle-finger knuckle, back of hand (measured with tape, Dec 15: ~4.1 in)
 knuckle_gap  = 5;    // plate stops this far short of the knuckles so a fist doesn't hit it
-palm_l = knuckle_dist - knuckle_gap - 14;   // = 78; the rounded corners add 14 mm past palm_l
+palm_l = knuckle_dist - knuckle_gap - 14;   // = 85; the rounded corners add 14 mm past palm_l
 thumb_bump_z = 30;   // bony mound centre, mm from the wrist crease (photo est.)
 
 /* [Glove mounting: small snaps + Velcro] */

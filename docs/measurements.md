@@ -22,7 +22,8 @@ Take these from the **good hand** (they get mirrored). Measure in mm, from joint
 | Measurement | Value | Notes |
 |---|---|---|
 | Palm width across the back of the hand (behind the knuckles) | ≈ 81 mm (3.2 in) | From photo, Dec 15. Includes the thumb-side edge where the missing bones were |
-| Wrist crease to the middle-finger knuckle (back of hand) | ≈ 95–105 mm (3.75–4.1 in) | From photos; plate is set to end at 92 mm. **Confirm with a direct tape measurement** |
+| Wrist crease to the middle-finger knuckle (back of hand) | ≈ 104 mm (4.1 in) | Tape along the back of the hand, Dec 15. Plate ends at 99 mm (5 mm short) |
+| Wrist crease to middle fingertip | ≈ 198 mm (7.8 in) | Same photo |
 | Wrist crease to the finger creases (palm side) | ≈ 74 mm (2.9 in) | From photo |
 | Hand thickness, palm to back (highest point) | ≈ 48 mm (1.9 in) | From side photos, 3 positions: 1.9–2.1 in |
 | Wrist circumference | | |
