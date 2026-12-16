@@ -5,31 +5,96 @@
 <script type="module" src="3d/model-viewer.min.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#10161d);--ink:light-dark(#141a21,#e9eef3);--mute:light-dark(#5a6672,#9aa8b5);--blue:light-dark(#1d3557,#9cc0ec);--or:#f28c28;--card:light-dark(#fff,#18212b);--line:light-dark(#dde4ea,#2a3542)}
-*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column}
-header{padding:14px max(4vw,16px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,32px);margin:0;font-weight:800}a{color:var(--blue);font-weight:600}
-model-viewer{flex:1;width:100%;min-height:60vh;--poster-color:transparent}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(4vw,16px)}
-button{font:600 14px Archivo,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:14px;padding:0 max(4vw,16px) 16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+header{padding:14px max(4vw,16px) 4px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,32px);margin:0;font-weight:800}a{color:var(--blue);font-weight:600}
+.sub{color:var(--mute);margin:0 max(4vw,16px) 6px;max-width:70ch}
+model-viewer{width:100%;height:min(72vh,760px);--poster-color:transparent;background:radial-gradient(ellipse at 50% 40%,light-dark(#fff,#1c2733),transparent 70%)}
+.hs{background:var(--card);color:var(--ink);border:2px solid var(--or);border-radius:999px;font:600 12px Archivo,sans-serif;padding:3px 9px;white-space:nowrap;box-shadow:0 2px 8px #0003;cursor:pointer;transform:translateY(-50%)}
+.hs::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--or)}
+.hs[data-visible=false]{opacity:.25}
+body.nolabels .hs{display:none}
+.panel{padding:8px max(4vw,16px) 24px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row b{font-size:13px;color:var(--mute);min-width:84px}
+button{font:600 13px Archivo,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+button i{width:11px;height:11px;border-radius:3px;display:inline-block}
+button[aria-pressed=false]{opacity:.45}button[aria-pressed=false] i{filter:grayscale(1)}
+button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff;opacity:1}
+.note{color:var(--mute);font-size:13px;max-width:75ch}
 </style></head><body>
 <header><a href="index.html">← Project page</a><h1>The hand device in 3D</h1></header>
-<model-viewer id="mv" src="3d/hand-device.glb?v=20261215" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
-  camera-orbit="25deg 55deg 0.45m" camera-target="-0.02m -0.01m -0.12m" field-of-view="30deg" tone-mapping="neutral" shadow-intensity="0.7" exposure="0.95" environment-image="neutral" alt="3D model of the hand device on a forearm cuff, with a see-through stand-in for his own hand"></model-viewer>
-<div class="bar">
-  <button data-g="hand" aria-pressed="true">His hand (see-through)</button>
-  <button data-g="shell" aria-pressed="true">Cuff + palm plate</button>
-  <button data-g="parts" aria-pressed="true">Thumb + index parts</button>
-  <button id="spin" aria-pressed="true">Spin</button>
+<p class="sub">Every part, where it goes. Drag to turn, pinch or scroll to zoom. Tap a label to fly to it. Turn groups off below, or see-through the cuff to look inside.</p>
+<model-viewer id="mv" src="3d/hand-device.glb?v=20261215b" camera-controls touch-action="pan-y" interaction-prompt="none"
+  camera-orbit="25deg 55deg 0.62m" camera-target="-0.01m 0m -0.06m" field-of-view="30deg" min-camera-orbit="auto auto 0.08m"
+  tone-mapping="neutral" shadow-intensity="0.6" exposure="1" environment-image="neutral" interpolation-decay="120"
+  alt="3D model of the whole hand device: forearm cuff with battery, electronics, solenoids, nitinol bundles and cooling; palm plate; new thumb and index; see-through stand-in for his own hand">
+  <button class="hs" slot="hotspot-1"  data-position="0 0.056 0.151"        data-orbit="20deg 40deg 0.25m">Battery (2S2P 21700)</button>
+  <button class="hs" slot="hotspot-2"  data-position="0 0.048 0.08"         data-orbit="0deg 30deg 0.25m">ESP32 brain + fiber drivers</button>
+  <button class="hs" slot="hotspot-3"  data-position="0.045 0.016 0.067"    data-orbit="80deg 70deg 0.25m">18 solenoids (soft press)</button>
+  <button class="hs" slot="hotspot-4"  data-position="-0.035 0.017 0.14"    data-orbit="-60deg 60deg 0.25m">Nitinol fiber muscles</button>
+  <button class="hs" slot="hotspot-5"  data-position="-0.045 0.02 0.083"    data-orbit="-90deg 70deg 0.25m">Cooling pump + Peltier</button>
+  <button class="hs" slot="hotspot-6"  data-position="0 -0.034 0.15"        data-orbit="180deg 120deg 0.25m">EMG sensors (read his muscles)</button>
+  <button class="hs" slot="hotspot-7"  data-position="0.0096 -0.032 0.11"   data-orbit="160deg 115deg 0.25m">Buzzers (touch feedback)</button>
+  <button class="hs" slot="hotspot-8"  data-position="0 0.012 -0.039"       data-orbit="10deg 45deg 0.2m">Velcro wrist strap</button>
+  <button class="hs" slot="hotspot-9"  data-position="-0.014 0.012 -0.03"   data-orbit="20deg 40deg 0.18m">Tendons to the fingers</button>
+  <button class="hs" slot="hotspot-10" data-position="0 0.009 -0.075"       data-orbit="30deg 40deg 0.2m">Palm plate (snaps to glove)</button>
+  <button class="hs" slot="hotspot-11" data-position="-0.046 -0.012 -0.052" data-orbit="-40deg 60deg 0.16m">Thumb swashplate</button>
+  <button class="hs" slot="hotspot-12" data-position="-0.027 -0.013 -0.114" data-orbit="-20deg 60deg 0.16m">Index knuckle (30° side swing)</button>
+  <button class="hs" slot="hotspot-13" data-position="-0.095 -0.036 -0.06"  data-orbit="-80deg 100deg 0.14m">Touch sensors in the pads</button>
+  <button class="hs" slot="hotspot-14" data-position="-0.027 -0.012 -0.214" data-orbit="-10deg 70deg 0.14m">Nail light + flashlight</button>
+</model-viewer>
+<div class="panel">
+  <div class="row"><b>View</b>
+    <button class="mode" id="xray" aria-pressed="false">See-through cuff</button>
+    <button class="mode" id="labels" aria-pressed="true">Labels</button>
+    <button class="mode" id="spin" aria-pressed="false">Spin</button>
+    <button class="mode" id="reset" aria-pressed="false">Reset view</button>
+  </div>
+  <div class="row"><b>On the hand</b>
+    <button data-g="hand"><i style="background:#f0c3a5"></i>His hand</button>
+    <button data-g="skin" aria-pressed="false"><i style="background:#f0c3a5;outline:1px solid #c98"></i>Silicone skin</button>
+    <button data-g="parts"><i style="background:#eebea0"></i>Thumb + index parts</button>
+    <button data-g="lights"><i style="background:#ffffdc;outline:1px solid #cc9"></i>Lights</button>
+    <button data-g="flex"><i style="background:#d73232"></i>Pull tendons</button>
+    <button data-g="ext"><i style="background:#3264e6"></i>Push-back tendons</button>
+    <button data-g="strap"><i style="background:#28282c"></i>Strap + Velcro</button>
+  </div>
+  <div class="row"><b>On the arm</b>
+    <button data-g="shell"><i style="background:#eb6e1e"></i>Cuff + plate</button>
+    <button data-g="cells"><i style="background:#2d5acd"></i>Battery</button>
+    <button data-g="pcb"><i style="background:#197841"></i>Circuit boards</button>
+    <button data-g="chips"><i style="background:#1e1e22"></i>Chips, sensors, buzzers</button>
+    <button data-g="copper"><i style="background:#cd7332"></i>Solenoids</button>
+    <button data-g="nitinol"><i style="background:#d7d7e4;outline:1px solid #aab"></i>Nitinol</button>
+    <button data-g="cool"><i style="background:#50c8f0"></i>Cooling</button>
+    <button data-g="steel"><i style="background:#cdd2da"></i>Steel</button>
+  </div>
+  <p class="note">Concept layout: the cuff and plate are placeholder shapes until we scan his arm, and the parts inside the cuff are placed approximately. The palm plate is sized from his measurements (knuckles 104 mm from the wrist).</p>
 </div>
-<div class="key"><span><i style="background:#eb6e1e"></i>Printed cuff and palm plate</span><span><i style="background:#eebea0"></i>New thumb and index (skin goes over these)</span><span><i style="background:#c8cdd4"></i>Steel ball joints</span><span>Drag to turn · pinch to zoom</span></div>
 <script>
 const mv=document.getElementById('mv');
-document.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{
-  const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
-  const names=b.dataset.g==='parts'?['parts','steel']:[b.dataset.g];
-  mv.model?.materials.forEach(m=>{ if(names.includes(m.name)){ const c=m.pbrMetallicRoughness.baseColorFactor; m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2], on ? (m.name==='hand'?0.31:1) : 0]); m.setAlphaMode(on && m.name!=='hand' ? 'OPAQUE':'BLEND'); }});
+const base={hand:.31,skin:.43,cool:.59};
+const mats=()=>mv.model?mv.model.materials:[];
+function setGroup(name,on,alpha){
+  mats().filter(m=>m.name===name).forEach(m=>{
+    const c=m.pbrMetallicRoughness.baseColorFactor;
+    const a=on?(alpha??base[name]??1):0;
+    m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],a]);
+    m.setAlphaMode(a<1?'BLEND':'OPAQUE');
+  });
+}
+mv.addEventListener('load',()=>{ setGroup('skin',false); });
+document.querySelectorAll('button[data-g]').forEach(b=>{
+  if(!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed','true');
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+    const g=b.dataset.g; setGroup(g,on, g==='shell'&&xray()?0.22:undefined);};
 });
-document.getElementById('spin').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);mv.autoRotate=on;};
+const xray=()=>document.getElementById('xray').getAttribute('aria-pressed')==='true';
+document.getElementById('xray').onclick=e=>{const on=!xray();e.currentTarget.setAttribute('aria-pressed',on);
+  const shellOn=document.querySelector('[data-g=shell]').getAttribute('aria-pressed')==='true';
+  setGroup('shell',shellOn,on?0.22:1);};
+document.getElementById('labels').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('nolabels',!on);};
+document.getElementById('spin').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);mv.autoRotate=on;};
+document.getElementById('reset').onclick=()=>{mv.cameraOrbit='25deg 55deg 0.62m';mv.cameraTarget='-0.01m 0m -0.06m';};
+document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{mv.cameraTarget=h.dataset.position.split(' ').map(v=>v+'m').join(' ');mv.cameraOrbit=h.dataset.orbit;});
 </script>
 </body></html>

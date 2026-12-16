@@ -4,7 +4,7 @@
 // Units: mm.  Parts: cuff_back, cuff_palm, palm_plate, cuff_assembly
 part = "cuff_assembly";
 lay = false;   // render helper: lay the cuff horizontal
-standins = true; // show battery cells / boards / solenoids (set false when exporting STL)
+standins = false; // show battery cells / boards / solenoids (set false when exporting STL)
 
 /* [Forearm (placeholder sizes, replace from measurements)] */
 cuff_len   = 190;
