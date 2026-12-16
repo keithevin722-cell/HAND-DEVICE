@@ -14,7 +14,11 @@ shell      = 2.4;
 gap        = 3;           // foam liner thickness inside the shell
 
 /* [Palm plate] */
-palm_w = 62; palm_l = 70; palm_r = 46;   // width, length, curvature radius
+palm_w = 62; palm_r = 46;                // width, curvature radius
+knuckle_dist = 97;   // wrist crease -> middle-finger knuckle, back of hand (photo est. 95-105 mm; confirm)
+knuckle_gap  = 5;    // plate stops this far short of the knuckles so a fist doesn't hit it
+palm_l = knuckle_dist - knuckle_gap - 14;   // = 78; the rounded corners add 14 mm past palm_l
+thumb_bump_z = 30;   // bony mound centre, mm from the wrist crease (photo est.)
 
 /* [Glove mounting: small snaps + Velcro] */
 // The plate rides on a fingerless glove. Small sew-on snaps (3/8 in / 10 mm, Dritz size 1)
@@ -103,7 +107,7 @@ module cuff_palm() {
 // Back-of-hand plate over the remaining 3rd-5th metacarpals, wrapping to the thumb
 // side where the 1st/2nd rays were. Carries the thumb base (40 mm flange, 4 screws)
 // and the index base (28 mm flange, 3 screws).
-thumb_pos = [palm_w*0.48, -4, palm_l*0.28];
+thumb_pos = [palm_w*0.48, -4, thumb_bump_z];
 index_pos = [palm_w*0.30, 2, palm_l*0.92];
 module plate_shape(off=0) {
   intersection() {
