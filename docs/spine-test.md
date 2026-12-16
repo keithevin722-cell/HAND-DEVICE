@@ -1,6 +1,6 @@
 # Test index finger on a rubber spine
 
-One continuous TPU strip runs through the middle of the bones, printed in his relaxed curve. With the power off, the finger springs back to a natural curl instead of going limp. The PETG bones clamp around the strip in two halves with M2 screws, and side cheeks at each joint stop it wobbling sideways.
+One continuous TPU strip runs through the bones, printed in his relaxed curve. It sits 2 mm toward the back of the finger, like a real hand: the curl tendon (palm side) gets about twice the leverage of the straighten tendon, and the rubber spring helps the weaker side bring the finger back to rest. With the power off, the finger springs back to a natural curl instead of going limp. The PETG bones clamp around the strip in two halves with M2 screws, and side cheeks at each joint stop it wobbling sideways.
 
 CAD: `cad/index_spine_test.scad` · STLs: `stl/spine_test/`
 
@@ -44,6 +44,7 @@ Pick the strip that returns briskly without making the pulls feel heavy. The thi
 ## Tune
 
 - Relaxed angles are `rest = [40, 38, 12]` (knuckle, middle joint, tip joint). Change them to match his photo, then reprint just the strip.
+- `ys = 2.0` sets how far toward the back the strip sits. More = stronger curl, weaker straighten (6.4 mm vs 3.1 mm leverage on the proximal bone right now).
 - Joint thickness is `t_joint`. Strip width `W = 7` sets the sideways stiffness.
 - The strip is meant to be a cheap, swappable part: TPU slowly takes a set if it's held bent for long periods.
 - The nitinol stays in the forearm cuff, so heat doesn't reach the TPU.
