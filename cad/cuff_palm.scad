@@ -167,7 +167,7 @@ module glove_mounts() {
 
 module cuff_assembly() {
   cuff_back(); cuff_palm();
-  translate([0, 0, -86]) palm_plate();
+  translate([0, 0, -12]) rotate([0, 180, 0]) palm_plate();   // wrist end (hinge lugs) meets the cuff; hand runs toward -z
 }
 
 rotate(lay ? [0,90,0] : [0,0,0]) {

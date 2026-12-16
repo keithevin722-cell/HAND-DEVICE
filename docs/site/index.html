@@ -36,7 +36,7 @@ svg.dev{width:100%;height:auto;display:block}
    <h1>Building a new thumb and index finger</h1>
    <p>A 3D-printed partial-hand device shaped from a mirror image of the other hand. It's held on by a palm plate and forearm cuff, and covered in color-matched silicone skin. It's being built so it can be powered by forearm muscle signals later on.</p>
    <div class="now"><b>Up next: measurements and scans</b><span class="mute">Segment lengths from the good hand, plus fit sizes from the other hand.</span></div>
-   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a> · <a href="#electronics" style="color:var(--blue);font-weight:600">Electronics</a> · <a href="parts.html" style="color:var(--blue);font-weight:600">Parts list</a> · <a href="app.html" style="color:var(--blue);font-weight:600">Open the companion app</a></p>
+   <p><a href="#parts" style="color:var(--blue);font-weight:600">See the draft parts and blueprint</a> · <a href="#electronics" style="color:var(--blue);font-weight:600">Electronics</a> · <a href="3d.html" style="color:var(--blue);font-weight:600">See it in 3D</a> · <a href="parts.html" style="color:var(--blue);font-weight:600">Parts list</a> · <a href="app.html" style="color:var(--blue);font-weight:600">Open the companion app</a></p>
   </div>
   <svg class="dev" viewBox="0 0 520 440" role="img" aria-label="Drawing of the device: forearm cuff, wrist hinge, palm plate, printed thumb and index finger beside three natural fingers">
    <defs>
@@ -424,7 +424,8 @@ const log=[
  ["Dec 15, 2026","Gave the index knuckle its own mini swashplate so the finger swings side to side, capped at 30° each way by a physical stop and the firmware. Switched the fast muscle units to thin nitinol fiber."],
  ["Dec 15, 2026","Designed all of the electronics (18 muscles, 72 channels, wiring diagram and parts list), wrote the firmware, built the companion app, and modeled the forearm cuff and palm plate with bays for every part."],
  ["Dec 15, 2026","Switched every muscle to 23 hair-thin nitinol fibers that switch on in groups: more grip heats more fibers, and the groups take turns so none overheat. Added a full parts list with prices and buy links."],
- ["Dec 15, 2026","The palm plate now mounts on a fingerless glove with 4 small snaps and a Velcro patch, plus a Velcro wrist strap. His palm stays bare for gripping, and the glove comes off for washing."]
+ ["Dec 15, 2026","The palm plate now mounts on a fingerless glove with 4 small snaps and a Velcro patch, plus a Velcro wrist strap. His palm stays bare for gripping, and the glove comes off for washing."],
+ ["Dec 15, 2026","Sized the palm plate from his measurements (knuckles 104 mm from the wrist) and added a 3D view of the whole device you can spin and zoom."]
 ];
 document.getElementById('st').innerHTML=stages.map((s,i)=>`<li class="${s[2]?'on':''}"><span class="n">${i+1}</span><b>${s[0]}</b><span class="s">${s[1]}${s[2]?' · in progress':''}</span></li>`).join('');
 document.getElementById('log').innerHTML=log.slice().reverse().map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join('');

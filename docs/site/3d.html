@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand device in 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="module" src="3d/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#10161d);--ink:light-dark(#141a21,#e9eef3);--mute:light-dark(#5a6672,#9aa8b5);--blue:light-dark(#1d3557,#9cc0ec);--or:#f28c28;--card:light-dark(#fff,#18212b);--line:light-dark(#dde4ea,#2a3542)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:14px max(4vw,16px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,32px);margin:0;font-weight:800}a{color:var(--blue);font-weight:600}
+model-viewer{flex:1;width:100%;min-height:60vh;--poster-color:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(4vw,16px)}
+button{font:600 14px Archivo,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:14px;padding:0 max(4vw,16px) 16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body>
+<header><a href="index.html">← Project page</a><h1>The hand device in 3D</h1></header>
+<model-viewer id="mv" src="3d/hand-device.glb?v=20261215" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+  camera-orbit="25deg 55deg 0.45m" camera-target="-0.02m -0.01m -0.12m" field-of-view="30deg" tone-mapping="neutral" shadow-intensity="0.7" exposure="0.95" environment-image="neutral" alt="3D model of the hand device on a forearm cuff, with a see-through stand-in for his own hand"></model-viewer>
+<div class="bar">
+  <button data-g="hand" aria-pressed="true">His hand (see-through)</button>
+  <button data-g="shell" aria-pressed="true">Cuff + palm plate</button>
+  <button data-g="parts" aria-pressed="true">Thumb + index parts</button>
+  <button id="spin" aria-pressed="true">Spin</button>
+</div>
+<div class="key"><span><i style="background:#eb6e1e"></i>Printed cuff and palm plate</span><span><i style="background:#eebea0"></i>New thumb and index (skin goes over these)</span><span><i style="background:#c8cdd4"></i>Steel ball joints</span><span>Drag to turn · pinch to zoom</span></div>
+<script>
+const mv=document.getElementById('mv');
+document.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
+  const names=b.dataset.g==='parts'?['parts','steel']:[b.dataset.g];
+  mv.model?.materials.forEach(m=>{ if(names.includes(m.name)){ const c=m.pbrMetallicRoughness.baseColorFactor; m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2], on ? (m.name==='hand'?0.31:1) : 0]); m.setAlphaMode(on && m.name!=='hand' ? 'OPAQUE':'BLEND'); }});
+});
+document.getElementById('spin').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);mv.autoRotate=on;};
+</script>
+</body></html>
