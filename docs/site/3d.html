@@ -23,7 +23,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
 </style></head><body>
 <header><a href="index.html">← Project page</a><h1>The hand device in 3D</h1></header>
 <p class="sub">Every part, where it goes. Drag to turn, pinch or scroll to zoom. Tap a label to fly to it. Turn groups off below, or see-through the cuff to look inside.</p>
-<model-viewer id="mv" src="3d/hand-device.glb?v=20261216b" camera-controls touch-action="pan-y" interaction-prompt="none"
+<model-viewer id="mv" src="3d/hand-device.glb?v=20261223a" camera-controls touch-action="pan-y" interaction-prompt="none"
   camera-orbit="240deg 55deg 0.95m" camera-target="0m 0m 0.12m" field-of-view="30deg" min-camera-orbit="auto auto 0.08m"
   tone-mapping="neutral" shadow-intensity="0.6" exposure="1" environment-image="neutral" interpolation-decay="120"
   alt="3D model of the whole hand device: forearm cuff with battery, electronics, solenoids, nitinol bundles and cooling; palm plate; new thumb and index; see-through stand-in for his own hand">
@@ -36,7 +36,6 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
   <button class="hs" slot="hotspot-7"  data-position="0.0085 -0.031 0.048"  data-orbit="160deg 115deg 0.2m">Buzzers (touch feedback)</button>
   <button class="hs" slot="hotspot-16" data-position="-0.027 -0.035 -0.128" data-orbit="-90deg 80deg 0.16m">Rubber spine (rests in a natural curl)</button>
   <button class="hs" slot="hotspot-15" data-position="0 0.038 0.1"          data-orbit="0deg 45deg 0.2m">Battery plug</button>
-  <button class="hs" slot="hotspot-8"  data-position="0 0.012 -0.039"       data-orbit="10deg 45deg 0.2m">Velcro wrist strap</button>
   <button class="hs" slot="hotspot-9"  data-position="-0.014 0.012 -0.03"   data-orbit="20deg 40deg 0.18m">Tendons to the fingers</button>
   <button class="hs" slot="hotspot-10" data-position="0 0.009 -0.075"       data-orbit="30deg 40deg 0.2m">Palm plate (snaps to glove)</button>
   <button class="hs" slot="hotspot-11" data-position="-0.046 -0.012 -0.052" data-orbit="-40deg 60deg 0.16m">Thumb swashplate</button>
@@ -59,7 +58,7 @@ button.mode[aria-pressed=true]{background:var(--or);border-color:var(--or);color
     <button data-g="lights"><i style="background:#ffffdc;outline:1px solid #cc9"></i>Lights</button>
     <button data-g="flex"><i style="background:#d73232"></i>Pull tendons</button>
     <button data-g="ext"><i style="background:#3264e6"></i>Push-back tendons</button>
-    <button data-g="strap"><i style="background:#28282c"></i>Strap + Velcro</button>
+    <button data-g="strap"><i style="background:#28282c"></i>Velcro + bands</button>
   </div>
   <div class="row"><b>On the arm</b>
     <button data-g="shell"><i style="background:#eb6e1e"></i>Cuff + plate</button>

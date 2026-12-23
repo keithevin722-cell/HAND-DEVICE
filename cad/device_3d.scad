@@ -128,7 +128,6 @@ module hand_extras() {
   if (on("strap")) color(STRAP) {
     intersection() { translate([0,-palm_r+8,0]) difference() { cylinder(r=ri+0.2, h=400, center=true, $fn=96); cylinder(r=ri-1.4, h=401, center=true, $fn=96); }
       translate([-22,-50,28]) cube([19.5,100,18]); }
-    translate([0,-17,18]) difference() { scale([46,29,1]) cylinder(r=1, h=19, $fn=72); translate([0,0,-1]) scale([44.5,27.5,1]) cylinder(r=1, h=21, $fn=72); }
   }
   // touch-mux board in the plate pocket + flat cable to the wrist
   if (on("pcb")) color(PCB) translate([-11,8.2,33]) cube([16,1.4,16]);

@@ -224,7 +224,7 @@ The palm plate sits on the **back** of the hand, so his palm and the pads of his
 - **The glove** hides the edge where silicone meets skin, spreads pressure over the whole back of the hand (gentler on the bony point at the thumb base), and puts the thumb in the same spot every time. He can pull it on one-handed.
 - **4 small snaps** (10 mm sew-on): the studs go in 1.2 mm pockets on the plate underside (epoxy plus thread through the 4 stitch holes), and the sockets are sewn to the glove. They locate the plate exactly.
 - **Velcro patch:** sticky-back hook in a 0.8 mm recess on the plate underside, with a loop patch sewn on the glove. It stops the plate sliding sideways when he grips hard.
-- **Velcro wrist strap** through the wrist slot snugs it all down. The second slot takes an optional palm strap if he wants extra hold for heavy work.
+- **No strap on the plate** (removed Dec 23: it crossed the thumb ring). The glove snaps + Velcro patch hold it, the hinge ties it to the cuff, and the cuff's own strap sits right at the wrist.
 - **Washing:** unsnap the plate and wash the glove. Keep 3 gloves in rotation.
 - **First test fit:** use the plate with straps only, then move snap positions if needed (they are the `snaps` list in `cad/cuff_palm.scad`).
 - **Still to check on him:** the plate must end about 5 mm short of his middle/ring/little knuckles, and the wrist hinge must allow full wrist bend.

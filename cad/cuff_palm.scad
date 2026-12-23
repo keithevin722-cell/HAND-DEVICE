@@ -77,7 +77,7 @@ module cuff_back() {
     // turnaround pin holes (1 mm steel pins) across the cassette at both ends
     for (z=fiber_z) translate([0, hh(z)+gap+0.6, z]) rotate([0,90,0]) cylinder(d=1.1, h=2*hw(z)+12, center=true, $fn=10);
     // strap slots
-    for (z=[24, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, 2, z-12]) cube([4, 6, 24]);
+    for (z=[16, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, 2, z-12]) cube([4, 6, 24]);
     // Bowden exit at the wrist
     translate([0, hh(0)+gap+shell/2, -1]) scale([2.2,1,1]) cylinder(d=6, h=10);
   }
@@ -96,7 +96,7 @@ module cuff_palm() {
     // 6 LRA buzzer pockets, laid out in finger order
     for (b=[[-0.25,30],[-0.25,48],[0.15,30],[0.15,48],[0.15,66],[0.45,48]])
       let(z=b[1], a=-90+b[0]*90) translate([cos(a)*(hw(z)+gap+0.8), sin(a)*(hh(z)+gap+0.8), z]) rotate([90,0,a+90]) cylinder(d=11, h=2.6, center=true);
-    for (z=[24, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, -8, z-12]) cube([4, 6, 24]);
+    for (z=[16, 86]) for (sx=[-1,1]) translate([sx*(hw(z)+gap+shell/2)-2, -8, z-12]) cube([4, 6, 24]);
   }
 }
 
@@ -132,14 +132,14 @@ module palm_plate() {
       // wrist hinge lugs
       for (sx=[-1,1]) translate([sx*(palm_w/2-4)-3, -2, -10]) cube([6, 10, 12]);
     }
-    translate(thumb_pos+[-1,0,0]) rotate([0,90,0]) cylinder(d=30, h=8);         // relief/through for tendons
+    translate(thumb_pos+[-16,0,0]) rotate([0,90,0]) cylinder(d=30, h=40);       // ring opening, clear all the way through (room for the swashplate tendons)
     for (a=[45:90:315]) translate(thumb_pos) rotate([a,0,0]) translate([0,0,17.4]) rotate([0,90,0]) cylinder(d=2.2, h=12, center=true, $fn=16);
-    translate(index_pos+[0,-1,0]) rotate([-90,0,0]) cylinder(d=18, h=8);
+    translate(index_pos+[0,-16,0]) rotate([-90,0,0]) cylinder(d=18, h=26);       // ring opening, cut clear through the curved plate
     for (a=[30:120:270]) translate(index_pos) rotate([0,a,0]) translate([12,0,0]) rotate([-90,0,0]) cylinder(d=2, h=12, center=true, $fn=16);
     translate([-12, 7.5, 32]) cube([18, 5, 18]);                               // mux board pocket
     translate([-8, 0, -1]) cube([16, 3, 34]);                                   // flex cable + Bowden channel to the wrist
-    translate([-palm_w/2+2, -4, 16]) cube([4, 14, 22]);                         // wrist Velcro strap slot (3/4 in)
-    translate([-palm_w/2+2, -4, 50]) cube([4, 14, 18]);                         // optional palm strap slot
+    // no strap slots: a strap here crossed the thumb ring. The plate is held by the glove
+    // (4 snaps + Velcro patch) and the hinge to the cuff; the cuff's own strap sits at the wrist.
     glove_mounts();
   }
 }
