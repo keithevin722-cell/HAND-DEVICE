@@ -185,6 +185,13 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 
 **Safety rule:** the app can only change settings within the firmware's hard limits. Max force and temperature cutoffs can't be overridden from the phone.
 
+## Thumb mount (Dec 23)
+
+- The old thumb ring faced straight out sideways, ~28° off the thumb's resting direction, so the base only touched it at one edge.
+- Now the **ring is angled to the thumb's rest direction** (out, forward and slightly palmward; `thumb_frame()` in `cad/cuff_palm.scad`) and the **thumb base sits flush** on it with its 4 screws.
+- It's **braced to the plate along its back-of-hand half only**, so nothing reaches into his palm.
+- The 30 mm opening still sits over the bony point at the base of his thumb, under the base's relief pocket.
+
 ## Index mount (Dec 23)
 
 - The old index pad on the plate faced up out of the back of the hand, so the finger's base had nothing to sit on.

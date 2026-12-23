@@ -104,7 +104,12 @@ module cuff_palm() {
 // Back-of-hand plate over the remaining 3rd-5th metacarpals, wrapping to the thumb
 // side where the 1st/2nd rays were. Carries the thumb base (40 mm flange, 4 screws)
 // and the index base (28 mm flange, 3 screws).
-thumb_pos = [palm_w*0.48, -4, thumb_bump_z];
+// thumb mount: an angled ring the thumb base screws onto. Its face points the way his thumb
+// rests (outward, forward and a little toward the palm), and its opening sits over the bony
+// point at the base of his thumb so the base's relief pocket fits over it.
+thumb_pos  = [34, -8, thumb_bump_z + 2];   // centre of the mount face (= underside of the thumb base)
+thumb_tilt = [14, 62];                     // rotate([14,0,0]) rotate([0,62,0]): thumb axis ~ (0.88, -0.11, 0.46)
+module thumb_frame() translate(thumb_pos) rotate([thumb_tilt[0],0,0]) rotate([0,thumb_tilt[1],0]) children();
 // index mount face: points straight down the finger (+z), centred on the finger's axis, placed so the
 // index knuckle pivot (base + mini swashplate + spine base = ~29 mm) lands in line with his middle knuckle
 index_pos = [31, -13, knuckle_dist - 29];
@@ -128,7 +133,13 @@ module palm_plate() {
     union() {
       plate_shape();
       // thumb base mount pad (flat, 40 mm) and index base pad (28 mm)
-      translate(thumb_pos) rotate([0,90,0]) cylinder(d=42, h=4);
+      // thumb mount ring (4 mm, under the thumb base flange) ...
+      thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4);
+      // ... braced to the plate along its back-of-hand half only, so nothing reaches into the palm
+      hull() {
+        intersection() { plate_shape(); translate([16.07, -60, thumb_pos[2]-20.03]) cube([40, 120, 40]); }
+        intersection() { thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4); translate([-100, thumb_pos[1]+2.13, -100]) cube([200, 200, 300]); }
+      }
       // index bracket: grows down from the plate's thumb-side corner to the finger's axis,
       // in the space where his index bones used to be, with a mount face pointing down the finger
       hull() {
@@ -140,8 +151,10 @@ module palm_plate() {
       // wrist hinge lugs
       for (sx=[-1,1]) translate([sx*(palm_w/2-4)-3, -2, -10]) cube([6, 10, 12]);
     }
-    translate(thumb_pos+[-16,0,0]) rotate([0,90,0]) cylinder(d=30, h=40);       // ring opening, clear all the way through (room for the swashplate tendons)
-    for (a=[45:90:315]) translate(thumb_pos) rotate([a,0,0]) translate([0,0,17.4]) rotate([0,90,0]) cylinder(d=2.2, h=12, center=true, $fn=16);
+    // ring opening: clear straight through along the thumb axis (bony point below, tendons above)
+    thumb_frame() translate([0,0,-14]) cylinder(d=30, h=16);
+    // 4 M2.5 screws for the thumb base flange (radius 17.4, at 45 deg steps)
+    thumb_frame() for (a=[45:90:315]) rotate([0,0,a]) translate([17.4,0,-10]) cylinder(d=2.2, h=11, $fn=16);
     // trim the plate's thumb-side corner back to the mount face, so the index base continues the line
     translate([index_pos[0]-14, -60, index_pos[2]]) cube([60, 120, 60]);
     // tendon tunnel through the bracket (tendons come over the plate from the wrist and enter at the back)
