@@ -185,6 +185,14 @@ The controller is an **ESP32-S3** (Bluetooth LE + Wi-Fi) in the forearm cuff. Th
 
 **Safety rule:** the app can only change settings within the firmware's hard limits. Max force and temperature cutoffs can't be overridden from the phone.
 
+## Index mount (Dec 23)
+
+- The old index pad on the plate faced up out of the back of the hand, so the finger's base had nothing to sit on.
+- Now a **solid bracket** grows down from the plate's thumb-side corner into the space where his index bones were, ending in a 32 mm **mount face pointing straight down the finger** (`index_pos` in `cad/cuff_palm.scad`).
+- The **index base screws onto it** (3 × M2, same pattern as before). A 14 mm tunnel through the bracket carries the tendons coming over the plate from the wrist.
+- The plate's thumb-side corner is trimmed back to the mount face so the base continues the line.
+- Placement: the knuckle pivot lands about 104 mm from the wrist crease, in line with his middle knuckle. Check on the try-on that the bracket clears the side of his hand where the index bones were removed.
+
 ## Rubber spine fingers (test, Dec 16)
 
 - One continuous **TPU strip** runs through the middle of the index bones, printed in his **relaxed curve** (knuckle 40°, middle joint 38°, tip 12° to start). With the power off the finger rests in a natural curl.

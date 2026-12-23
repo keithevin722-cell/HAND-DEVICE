@@ -105,7 +105,10 @@ module cuff_palm() {
 // side where the 1st/2nd rays were. Carries the thumb base (40 mm flange, 4 screws)
 // and the index base (28 mm flange, 3 screws).
 thumb_pos = [palm_w*0.48, -4, thumb_bump_z];
-index_pos = [palm_w*0.30, 2, palm_l*0.92];
+// index mount face: points straight down the finger (+z), centred on the finger's axis, placed so the
+// index knuckle pivot (base + mini swashplate + spine base = ~29 mm) lands in line with his middle knuckle
+index_pos = [31, -13, knuckle_dist - 29];
+idx_flange = 32;     // mount face diameter (index_base flange)
 module plate_shape(off=0) {
   intersection() {
     difference() {
@@ -126,7 +129,12 @@ module palm_plate() {
       plate_shape();
       // thumb base mount pad (flat, 40 mm) and index base pad (28 mm)
       translate(thumb_pos) rotate([0,90,0]) cylinder(d=42, h=4);
-      translate(index_pos) rotate([-90,0,0]) cylinder(d=30, h=4);
+      // index bracket: grows down from the plate's thumb-side corner to the finger's axis,
+      // in the space where his index bones used to be, with a mount face pointing down the finger
+      hull() {
+        intersection() { plate_shape(); translate([22, -60, index_pos[2]-22]) cube([40, 120, 22]); }
+        translate(index_pos + [0,0,-7]) cylinder(d=idx_flange, h=7);
+      }
       // TCA9548A touch-mux pocket boss + flex-cable exit
       translate([-14, 6, 30]) cube([22, 5, 22]);
       // wrist hinge lugs
@@ -134,8 +142,12 @@ module palm_plate() {
     }
     translate(thumb_pos+[-16,0,0]) rotate([0,90,0]) cylinder(d=30, h=40);       // ring opening, clear all the way through (room for the swashplate tendons)
     for (a=[45:90:315]) translate(thumb_pos) rotate([a,0,0]) translate([0,0,17.4]) rotate([0,90,0]) cylinder(d=2.2, h=12, center=true, $fn=16);
-    translate(index_pos+[0,-16,0]) rotate([-90,0,0]) cylinder(d=18, h=26);       // ring opening, cut clear through the curved plate
-    for (a=[30:120:270]) translate(index_pos) rotate([0,a,0]) translate([12,0,0]) rotate([-90,0,0]) cylinder(d=2, h=12, center=true, $fn=16);
+    // trim the plate's thumb-side corner back to the mount face, so the index base continues the line
+    translate([index_pos[0]-14, -60, index_pos[2]]) cube([60, 120, 60]);
+    // tendon tunnel through the bracket (tendons come over the plate from the wrist and enter at the back)
+    translate(index_pos + [0,0,-40]) cylinder(d=14, h=41);
+    // 3 M2 screws for the index base, same pattern as before
+    for (a=[30:120:270]) translate(index_pos + [11.8*cos(a), 11.8*sin(a), -10]) cylinder(d=1.8, h=11, $fn=16);   // matches index_base
     translate([-12, 7.5, 32]) cube([18, 5, 18]);                               // mux board pocket
     translate([-8, 0, -1]) cube([16, 3, 34]);                                   // flex cable + Bowden channel to the wrist
     // no strap slots: a strap here crossed the thumb ring. The plate is held by the glove

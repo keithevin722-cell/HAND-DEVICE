@@ -43,7 +43,7 @@ module stl(n) if (only == "" || only == n) import(str("../stl/", n, "_v1.stl"));
 // z = wrist -> knuckles, +y = back of hand, +x = thumb side. hand_side() maps it onto the cuff.
 module hand_side() translate([0,0,-12]) rotate([0,180,0]) children();
 module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) children();
-module index_on_plate() translate([27,-13,78]) rotate([-3,0,0]) children();   // sits on the plate's index pad; knuckle pivot lands in line with his middle knuckle
+module index_on_plate() translate([31,-13,knuckle_dist-29]) children();   // on the plate's index bracket face; knuckle pivot in line with his middle knuckle
 
 // one finger segment's extras, in that segment's own frame (z along the segment)
 module seg_extras(s, tip=false, light=false, tendons=true) {
@@ -117,7 +117,7 @@ module finger(len, d, a) {          // a = relaxed [knuckle, middle, tip] angles
   }
 }
 module own_hand() {
-  hull() { for (x=[-26,14]) for (z=[6,knuckle_dist-6]) translate([x,-18,z]) scale([1,1.25,1]) sphere(d=26);
+  hull() { for (p=[[-26,6],[14,6],[-26,knuckle_dist-6],[5,knuckle_dist-6]]) translate([p[0],-18,p[1]]) scale([1,1.25,1]) sphere(d=26);   // narrower at the knuckles: no index bones
            translate([22,-24,26]) sphere(d=30); }
   for (f=[[9,94,19,[38,38,12]],[-9,88,18,[42,42,14]],[-26,70,16,[46,45,15]]]) translate([f[0],-14,knuckle_dist]) finger(f[1],f[2],f[3]);
 }
@@ -135,11 +135,11 @@ module hand_extras() {
   // Bowden tendon bundle: wrist exit -> over the plate -> thumb base + index base
   if (on("flex")) color(FLEXC) for (k=[-1,1]) {
     path([[k*1.5,26,-16],[k*1.5,14,0],[14+k,10,18],[30+k,0,28]], 1.4);
-    path([[k*1.5+4,26,-16],[k*1.5+4,14,0],[16+k,10,50],[26+k,-2,86]], 1.4);
+    path([[k*1.5+4,26,-16],[k*1.5+4,14,0],[18+k,9,40],[31+k,-4,48]], 1.4);
   }
   if (on("ext")) color(EXTC) for (k=[-1,1]) {
     path([[k*1.5-3,26,-16],[k*1.5-3,14,0],[12+k,11,20],[29+k,2,30]], 1.4);
-    path([[k*1.5+7,26,-16],[k*1.5+7,14,0],[19+k,10,52],[28+k,0,86]], 1.4);
+    path([[k*1.5+7,26,-16],[k*1.5+7,14,0],[21+k,9,42],[33+k,-4,48]], 1.4);
   }
 }
 
