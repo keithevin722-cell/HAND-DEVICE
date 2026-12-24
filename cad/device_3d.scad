@@ -28,7 +28,7 @@ $fn = 28;
 cuff_len=110; wrist_wh=[60,44]; elbow_wh=[72,54]; gap=3; shell=2.4;
 elbow_z=260; bicep_z=390;   // stand-in arm: wrist crease -> elbow -> mid upper arm (straight arm)
 palm_r=46; palm_l=85; knuckle_dist=104; ri=palm_r-2.6;
-snaps=[[-25,14],[-25,58],[20,10],[0,60]];
+snaps=[[-25,14],[-25,58],[5,12],[0,60]];
 flat=0.8;
 index_prox=[45,19,17.5]; index_mid=[26,17.5,16.5]; index_dist=[22,16.5,14];
 thumb_prox=[32,21,20];   thumb_dist=[28,20,17];
