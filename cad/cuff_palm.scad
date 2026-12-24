@@ -110,6 +110,12 @@ module cuff_palm() {
 thumb_pos  = [34, -8, thumb_bump_z + 2];   // centre of the mount face (= underside of the thumb base)
 thumb_tilt = [14, 62];                     // rotate([14,0,0]) rotate([0,62,0]): thumb axis ~ (0.88, -0.11, 0.46)
 module thumb_frame() translate(thumb_pos) rotate([thumb_tilt[0],0,0]) rotate([0,thumb_tilt[1],0]) children();
+t_ring_t = 6;     // ring thickness (screws bite into 6 mm)
+t_ring_d = 46;    // ring outside diameter
+t_bore_d = 36;    // opening: clears the thumb base's tendon holes (r 13.2 and 16.2) and the bony point
+module thumb_ring_disc() thumb_frame() translate([0,0,-t_ring_t]) cylinder(d=t_ring_d, h=t_ring_t);
+// 4 screw lugs reaching into the opening, between the tendon holes
+module thumb_lugs() for (a=[45:90:315]) rotate([0,0,a]) hull() { translate([17.4,0,0]) cylinder(r=2.8, h=60, center=true, $fn=24); translate([21,0,0]) cylinder(r=3.6, h=60, center=true, $fn=24); }
 // index mount face: points straight down the finger (+z), centred on the finger's axis, placed so the
 // index knuckle pivot (base + mini swashplate + spine base = ~29 mm) lands in line with his middle knuckle
 index_pos = [31, -13, knuckle_dist - 29];
@@ -134,16 +140,16 @@ module palm_plate() {
       plate_shape();
       // thumb base mount pad (flat, 40 mm) and index base pad (28 mm)
       // thumb mount ring (4 mm, under the thumb base flange) ...
-      thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4);
+      thumb_ring_disc();
       // ... braced to the plate along its back-of-hand half only, so nothing reaches into the palm
       hull() {
         intersection() { plate_shape(); translate([16.07, -60, thumb_pos[2]-20.03]) cube([40, 120, 40]); }
-        intersection() { thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4); translate([-100, thumb_pos[1]+2.13, -100]) cube([200, 200, 300]); }
+        intersection() { thumb_ring_disc(); translate([-100, thumb_pos[1]+2.13, -100]) cube([200, 200, 300]); }
       }
       // solid brace between the top of the thumb ring and the bottom of the index bracket
       // (they only touched at a sliver, which tore on the first print)
       hull() {
-        intersection() { thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4); translate([-100, -100, thumb_pos[2]+9]) cube([200, 200, 200]); }
+        intersection() { thumb_ring_disc(); translate([-100, -100, thumb_pos[2]+9]) cube([200, 200, 200]); }
         translate([34, -8, index_pos[2]-24]) cylinder(d=16, h=4);
       }
       // index bracket: grows down from the plate's thumb-side corner to the finger's axis,
@@ -158,13 +164,16 @@ module palm_plate() {
       for (sx=[-1,1]) translate([sx*(palm_w/2-4)-3, -2, -10]) cube([6, 10, 12]);
     }
     // ring opening: clear straight through along the thumb axis (bony point below, tendons above)
-    thumb_frame() translate([0,0,-14]) cylinder(d=30, h=16);
-    // 4 M2.5 screws for the thumb base flange (radius 17.4, at 45 deg steps)
-    thumb_frame() for (a=[45:90:315]) rotate([0,0,a]) translate([17.4,0,-10]) cylinder(d=2.2, h=11, $fn=16);
+    thumb_frame() difference() { translate([0,0,-16]) cylinder(d=t_bore_d, h=18); thumb_lugs(); }
+    // 4 M2.5 screws for the thumb base flange (radius 17.4, at 45 deg steps), 6 mm of thread
+    thumb_frame() for (a=[45:90:315]) rotate([0,0,a]) translate([17.4,0,-t_ring_t-1]) cylinder(d=2.2, h=t_ring_t+2, $fn=16);
     // trim the plate's thumb-side corner back to the mount face, so the index base continues the line
     translate([index_pos[0]-14, -60, index_pos[2]]) cube([60, 120, 60]);
     // tendon tunnel through the bracket (tendons come over the plate from the wrist and enter at the back)
     translate(index_pos + [0,0,-40]) cylinder(d=14, h=41);
+    // + the index base's 4 outer tendon holes (r 9.2 at 0/90/180/270), angled back through the bracket
+    // angled inward like the tendons run (r 9.2 at the face -> r 5.5 at 22 mm back), into the d14 tunnel
+    for (a=[0:90:270]) hull() { translate(index_pos + [9.2*cos(a), 9.2*sin(a), 0.5]) cylinder(d=2.6, h=0.1, $fn=16); translate(index_pos + [5.5*cos(a), 5.5*sin(a), -22]) cylinder(d=2.6, h=0.1, $fn=16); }
     // 3 M2 screws for the index base, same pattern as before
     for (a=[30:120:270]) translate(index_pos + [11.8*cos(a), 11.8*sin(a), -10]) cylinder(d=1.8, h=11, $fn=16);   // matches index_base
     translate([-12, 7.5, 32]) cube([18, 5, 18]);                               // mux board pocket

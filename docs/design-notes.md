@@ -269,3 +269,7 @@ Everything is designed now: mechanics, electronics, firmware and app. This is th
 6. EMG control
 7. Solenoid stage, touch sensors and forearm buzzers (sensors and buzzers can be tested early on the bench)
 8. Nail lights, flashlight and the companion app
+
+
+## Thumb ring strength (Dec 24)
+Ring is 6 mm thick, 46 mm OD, 36 mm opening (clears the base's tendon holes at r13.2/r16.2), with four solid lugs at the screw positions so each M2.5 screw gets 6 mm of thread. Index bracket gets the base's four outer tendon holes, angled inward into the d14 tunnel. Supports: 1 interface layer at 0.6 spacing, 0.8 mm XY gap, 0.6 mm organic tips.
