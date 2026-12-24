@@ -282,3 +282,23 @@ Ring is 6 mm thick, 46 mm OD, 36 mm opening (clears the base's tendon holes at r
 - Thumb mound / extra skin: ring raised 3 mm (thumb_lift) and 36 mm open bore; thumb base pocket now 16 mm wide x 6 mm deep with a 2.3 mm flare (max size before the tendon holes).
 - Thumb-side wrist snap moved from 20 deg to 5 deg, off the scar line.
 - All spot positions are estimates from photos: adjust callus_pos / scar_path after the try-on.
+
+
+## Grip lock: holding a hammer (Dec 24)
+Nitinol can't make hammer-grip force (fingertip ~150-250 g; a real grip is 30-50x that). So heavy holds are done by a **lock**, not more muscle. All of it sits on the back of the cuff at the wrist, under the sleeve: the hand looks and moves the same.
+
+- **4 channels:** thumb flexor (FPL), thumb adductor, index FDP, index FDS.
+- **Each channel:** the yoke line and the finger line are wound on one drum (opposite ways, 6 mm radius, 1:1). An HF0612 one-way roller clutch is pressed in the drum; its inner race is a 6 mm D-shaft with a steel 12-tooth gear on the end.
+- **Unlocked:** gear free, drum turns both ways: normal hand.
+- **Locked:** a lock-bar tooth drops into each gear. Fingers can still **close** (clutch free-wheels) but can't be pulled **open**. Load path: line -> drum -> steel clutch -> shaft -> gear -> bar -> housing. No power, no heat, silent.
+- **Push-push latch** (pen-click): one tap of a small solenoid locks, the next releases. The bar top is also a button he can press through his sleeve (manual release, always works with no power).
+- **Rating:** 150 N per line = 0.9 N*m, half the clutch's 1.76 N*m. About 1 kg+ held at each fingertip, on top of his own three fingers doing the main squeeze.
+- **Control (firmware to add):** lock = squeeze and hold firm for ~1 s (buzzer double-tap confirms); release = open gesture / extensor burst, the button, or automatically if the extensors fire hard for 0.5 s. Safety: a powered release must always be possible and the manual button always works.
+- **Lines:** 0.8 mm Dyneema from yoke to drum to finger; the nitinol never sees the hammer load.
+- **Still to check:** finger bones, M2 screws and the TPU spine under 150 N line pull and hammer shock; clutch seat stiffness in PETG.
+
+### Bench test first (print/GRIPLCK1.gcode)
+One channel: housing with a fixed catch tooth + drum. Press the HF0612 into the drum (vise, flat faces, arrow on the clutch pointing the right way), slide in a 24 mm shaft, set-screw the gear under the catch tooth. Screw the plate to a bench, tie a line on a groove and wind it 3/4 turn.
+1. Pull the line one way: it should spin free (closing direction).
+2. Hang weight on it the other way: add up to 15 kg (a bucket of water). It should hold with no creep for 5 minutes.
+3. If it slips or the drum cracks: note the weight; next version gets a steel sleeve for the clutch.

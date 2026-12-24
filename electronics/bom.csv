@@ -56,3 +56,9 @@ Glove,1,"Sew-on hook + loop 3/4 in, 3 ft",VELCRO Brand Sleek & Thin sew-on,Loop 
 Glove,1,Flexible adhesive,E6000 or 2-part epoxy,Holds snap studs in the plate pockets,6.00,6.00,Any supplier,,Generic: no single link
 Wiring,1,Wire + connectors kit,"34 AWG enamelled, 30 AWG silicone, JST-SH, Dupont",Signals through the fingers + cuff,40.00,40.00,Any supplier,,Generic: no single link
 Wiring,1,Shielding,Copper tape + braided sleeve,Keeps solenoid noise out of EMG,15.00,15.00,Any supplier,,Generic: no single link
+Grip lock,5,One-way roller clutch,"HF0612 drawn cup, 6 mm bore x 10 mm OD x 12 mm, 1.76 N*m",Inside each lock drum: 4 channels + 1 for the bench test,3.0,15.0,Amazon,https://www.amazon.com/s?k=HF0612+one+way+needle+bearing,Search link: generic 10-packs ~$12-18; INA/NTN branded ~$11-14 each
+Grip lock,1,"6 mm hardened D-shaft, 100 mm","6 mm D-cut, hardened (clutch runs right on it)",Cut into 4 shafts x 24 mm,8.0,8.0,Amazon,https://www.amazon.com/s?k=6mm+D+shaft+hardened+100mm,Search link
+Grip lock,5,"Steel spur gear, module 1, 12 teeth","6 mm bore with set screw, ~14 mm OD",Lock bar tooth catches it: 4 + 1 test,2.5,12.5,Amazon,https://www.amazon.com/s?k=module+1+12+teeth+gear+6mm+bore+steel,Search link
+Grip lock,1,Mini push-pull solenoid 5 V,Adafruit #2776,"Taps the push-push latch: one tap locks, next tap releases",4.46,4.46,Adafruit,https://www.adafruit.com/products/2776,Same part as the muscle solenoids
+Grip lock,1,"UHMWPE (Dyneema) braided line, 0.8 mm","100 lb test, 100 m spool",Tendon lines: yoke -> lock drum -> finger (carry the hammer load),15.0,15.0,Amazon,https://www.amazon.com/s?k=0.8mm+uhmwpe+dyneema+braided+line+100lb,Search link
+Grip lock,1,"Steel dowel pins, 2 mm x 20 mm",Pack,Lock bar guide posts + latch follower pin,7.0,7.0,Amazon,https://www.amazon.com/s?k=2mm+x+20mm+dowel+pin+steel,Search link

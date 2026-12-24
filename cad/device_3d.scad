@@ -13,7 +13,8 @@
 //   strap   Velcro strap + patch               tpu    rubber spine in the index finger
 //   all     everything (preview)
 use <cuff_palm.scad>
-use <index_spine_test.scad>   // index finger: PETG bones on a TPU spine in his relaxed curve
+use <index_spine_test.scad>
+use <grip_lock.scad>          // grip lock on the back of the cuff at the wrist   // index finger: PETG bones on a TPU spine in his relaxed curve
 grp  = "all";
 only = "";    // export one printed finger part at a time (avoids a CGAL union bug)
 standins = false;
@@ -214,5 +215,11 @@ hand_side() {
   thumb_on_plate() thumb_unit();
   index_on_plate() index_unit();
   hand_extras();
+  // grip lock (holds the thumb + index closed on a hammer handle with no power)
+  if (on("shell")) color(PRINT) housing();
+  if (on("chips")) color(CHIP) bar();
+  if (on("parts") && (only=="" || only=="grip_drums")) color(FINGER) lock_drums();
+  if (on("steel")) color(STEEL) lock_steel();
+  if (on("copper")) color(COPPER) solenoid_standin();
   if (on("hand")) color(SKIN, 0.4) own_hand();
 }
