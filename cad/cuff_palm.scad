@@ -140,6 +140,12 @@ module palm_plate() {
         intersection() { plate_shape(); translate([16.07, -60, thumb_pos[2]-20.03]) cube([40, 120, 40]); }
         intersection() { thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4); translate([-100, thumb_pos[1]+2.13, -100]) cube([200, 200, 300]); }
       }
+      // solid brace between the top of the thumb ring and the bottom of the index bracket
+      // (they only touched at a sliver, which tore on the first print)
+      hull() {
+        intersection() { thumb_frame() translate([0,0,-4]) cylinder(d=42, h=4); translate([-100, -100, thumb_pos[2]+9]) cube([200, 200, 200]); }
+        translate([34, -8, index_pos[2]-24]) cylinder(d=16, h=4);
+      }
       // index bracket: grows down from the plate's thumb-side corner to the finger's axis,
       // in the space where his index bones used to be, with a mount face pointing down the finger
       hull() {
