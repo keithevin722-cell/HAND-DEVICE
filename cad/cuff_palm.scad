@@ -20,6 +20,15 @@ knuckle_gap  = 5;    // plate stops this far short of the knuckles so a fist doe
 palm_l = knuckle_dist - knuckle_gap - 14;   // = 85; the rounded corners add 14 mm past palm_l
 thumb_bump_z = 30;   // bony mound centre, mm from the wrist crease (photo est.)
 
+/* [Comfort: pressure-relief pockets on the underside (from the Dec 24 photos)] */
+// The plate's wall bulges outward over each spot so it stays 2.4 mm thick while the
+// skin side gets a soft-edged pocket. Spots are [x across the back, z from the wrist].
+callus_pos  = [15, 90];  callus_d = 30;   // round scar pad at his old index knuckle
+scar_path   = [[15, 86], [16, 30], [24, 6]];  scar_w = 11;   // scar line along the back to the wrist
+relief_deep = 2.0;       // clearance at the centre of a pocket
+edge_lift   = 1.0;       // every plate edge is stepped up off the skin (two steps, 1.5 + 3 mm in)
+thumb_lift  = 3;         // thumb ring stands 3 mm further off the mound / extra skin at his thumb
+
 /* [Glove mounting: small snaps + Velcro] */
 // The plate rides on a fingerless glove. Small sew-on snaps (3/8 in / 10 mm, Dritz size 1)
 // locate it; a Velcro hook patch on the underside stops it sliding; a Velcro strap through
@@ -30,7 +39,7 @@ velcro_w    = 19.5;  // 3/4 in sticky-back hook patch
 velcro_l    = 18;
 velcro_depth = 0.8;
 // [angle around the plate (deg, + = thumb side), distance from wrist end (mm)]
-snaps = [[-25, 14], [-25, 58], [20, 10], [0, 60]];
+snaps = [[-25, 14], [-25, 58], [5, 12], [0, 60]];   // thumb-side wrist snap moved in off his scar line (Dec 24)
 
 PRINT = [1.0, 0.45, 0.12];
 BOARD = [0.12, 0.45, 0.25];
@@ -109,7 +118,7 @@ module cuff_palm() {
 // point at the base of his thumb so the base's relief pocket fits over it.
 thumb_pos  = [34, -8, thumb_bump_z + 2];   // centre of the mount face (= underside of the thumb base)
 thumb_tilt = [14, 62];                     // rotate([14,0,0]) rotate([0,62,0]): thumb axis ~ (0.88, -0.11, 0.46)
-module thumb_frame() translate(thumb_pos) rotate([thumb_tilt[0],0,0]) rotate([0,thumb_tilt[1],0]) children();
+module thumb_frame() translate(thumb_pos) rotate([thumb_tilt[0],0,0]) rotate([0,thumb_tilt[1],0]) translate([0,0,thumb_lift]) children();
 t_ring_t = 6;     // ring thickness (screws bite into 6 mm)
 t_ring_d = 46;    // ring outside diameter
 t_bore_d = 36;    // opening: clears the thumb base's tendon holes (r 13.2 and 16.2) and the bony point
@@ -126,18 +135,51 @@ module plate_shape(off=0) {
       translate([0, -palm_r+8, 0]) cylinder(r=palm_r+off, h=palm_l+20);
       translate([0, -palm_r+8, -1]) cylinder(r=palm_r-2.6+off, h=palm_l+22);
     }
-    hull() {
-      translate([-palm_w/2+8, 0, 4]) rotate([-90,0,0]) cylinder(r=8, h=30);
-      translate([palm_w/2+4, -20, 4]) rotate([-90,0,0]) cylinder(r=8, h=50);
-      translate([-palm_w/2+8, 0, palm_l]) rotate([-90,0,0]) cylinder(r=8, h=30);
-      translate([palm_w/2-6, -10, palm_l+6]) rotate([-90,0,0]) cylinder(r=8, h=40);
-    }
+    plate_footprint(0);
   }
+}
+module plate_footprint(inset=0) hull() {
+  translate([-palm_w/2+8, 0, 4]) rotate([-90,0,0]) cylinder(r=8-inset, h=30);
+  translate([palm_w/2+4, -20, 4]) rotate([-90,0,0]) cylinder(r=8-inset, h=50);
+  translate([-palm_w/2+8, 0, palm_l]) rotate([-90,0,0]) cylinder(r=8-inset, h=30);
+  translate([palm_w/2-6, -10, palm_l+6]) rotate([-90,0,0]) cylinder(r=8-inset, h=40);
+}
+// a spot on the plate, as a radial post through the shell (so it follows the curve)
+module radial_spot(p, d) {
+  th = asin(max(-0.95, min(0.95, p[0]/(palm_r-2.6))));
+  translate([0, -palm_r+8, p[1]]) rotate([0,0,-th]) rotate([-90,0,0]) cylinder(d=d, h=80, $fn=40);
+}
+module relief_region(grow=0) {
+  radial_spot(callus_pos, callus_d + 2*grow);
+  for (i=[0:len(scar_path)-2]) hull() { radial_spot(scar_path[i], scar_w + 2*grow); radial_spot(scar_path[i+1], scar_w + 2*grow); }
+}
+// annulus between two radii of the plate's cylinder
+module plate_layer(r0, r1) translate([0, -palm_r+8, -20]) difference() { cylinder(r=r1, h=200, $fn=160); cylinder(r=r0, h=201, $fn=160); }
+// the outward bulge that keeps the wall thick over the pockets
+module relief_blister() intersection() { plate_layer(palm_r-0.5, palm_r+relief_deep); relief_region(2); plate_footprint(1); }
+// the pockets: shallow outer step, full depth in the middle -> soft edge
+module relief_pockets() {
+  ri0 = palm_r-2.6;
+  intersection() { plate_layer(ri0-1, ri0+relief_deep*0.5); relief_region(2); }
+  intersection() { plate_layer(ri0-1, ri0+relief_deep);     relief_region(0); }
+}
+// edge lift: the last 3 mm of every edge steps up off the skin (0.5 mm, then 1 mm at the rim)
+module edge_relief() {
+  ri0 = palm_r-2.6;
+  // (thumb side x > 18 is left alone: there the plate runs into the thumb web and index bracket)
+  intersection() { translate([-100,-100,-50]) cube([118,200,300]); union() {
+  intersection() { plate_layer(ri0-1, ri0+edge_lift*0.5); difference() { translate([-100,-100,-50]) cube([200,200,300]); plate_footprint(3); } }
+  intersection() { plate_layer(ri0-1, ri0+edge_lift);     difference() { translate([-100,-100,-50]) cube([200,200,300]); plate_footprint(1.5); } }
+  // wrist edge too
+  intersection() { plate_layer(ri0-1, ri0+edge_lift*0.5); translate([-100,-100,-50]) cube([200,200,53]); }
+  intersection() { plate_layer(ri0-1, ri0+edge_lift);     translate([-100,-100,-50]) cube([200,200,51.5]); }
+  }}
 }
 module palm_plate() {
   color(PRINT) difference() {
     union() {
       plate_shape();
+      relief_blister();
       // thumb base mount pad (flat, 40 mm) and index base pad (28 mm)
       // thumb mount ring (4 mm, under the thumb base flange) ...
       thumb_ring_disc();
@@ -181,6 +223,8 @@ module palm_plate() {
     // no strap slots: a strap here crossed the thumb ring. The plate is held by the glove
     // (4 snaps + Velcro patch) and the hinge to the cuff; the cuff's own strap sits at the wrist.
     glove_mounts();
+    relief_pockets();
+    edge_relief();
   }
 }
 // snap pockets + Velcro recess, cut into the underside (the face that sits on the glove)

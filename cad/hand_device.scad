@@ -34,11 +34,11 @@ core_d      = 3.0;   // center wiring / coolant pass-through
 pad_depth   = 0.7;   // pocket for TPU grip pad
 
 /* [Thumb base underside relief: clears the bony point on his hand] */
-relief_d      = 14;    // pocket diameter at its deepest (placeholder, measure the bump + 3 mm)
-relief_depth  = 4.5;   // how far the point sticks out + ~1.5 mm clearance (placeholder)
-relief_flare  = 3;     // countersink flare at the opening, so there's no hard edge
+relief_d      = 16;    // pocket diameter at its deepest (placeholder, measure the bump + 3 mm)
+relief_depth  = 6.0;   // how far the point sticks out + ~1.5 mm clearance (placeholder)
+relief_flare  = 2.3;    // countersink flare at the opening, so there's no hard edge
 relief_offset = [0,0]; // move the pocket to sit over the point (x, y)
-cushion_w     = 1.4;   // groove for a soft silicone/foam ring around the opening
+cushion_w     = 1.0;   // groove for a soft silicone/foam ring around the opening
 
 base_ring  = [16.2, 13.2];  // thumb base tendon-hole rings (outside the relief pocket)
 base_flange = 40;

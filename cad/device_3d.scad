@@ -42,7 +42,7 @@ module stl(n) if (only == "" || only == n) import(str("../stl/", n, "_v1.stl"));
 // ================= hand side: plate-local coordinates =================
 // z = wrist -> knuckles, +y = back of hand, +x = thumb side. hand_side() maps it onto the cuff.
 module hand_side() translate([0,0,-12]) rotate([0,180,0]) children();
-module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) children();
+module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) translate([0,0,3]) children();   // +3 mm thumb_lift
 module index_on_plate() translate([31,-13,knuckle_dist-29]) children();   // on the plate's index bracket face; knuckle pivot in line with his middle knuckle
 
 // one finger segment's extras, in that segment's own frame (z along the segment)

@@ -273,3 +273,12 @@ Everything is designed now: mechanics, electronics, firmware and app. This is th
 
 ## Thumb ring strength (Dec 24)
 Ring is 6 mm thick, 46 mm OD, 36 mm opening (clears the base's tendon holes at r13.2/r16.2), with four solid lugs at the screw positions so each M2.5 screw gets 6 mm of thread. Index bracket gets the base's four outer tendon holes, angled inward into the d14 tunnel. Supports: 1 interface layer at 0.6 spacing, 0.8 mm XY gap, 0.6 mm organic tips.
+
+
+## Comfort / pressure relief (Dec 24, from photos)
+- Scar pad at the old index knuckle (back of hand, ~90 mm from wrist, ~15 mm thumb-side of centre): 30 mm pocket, 2 mm deep, soft two-step edge. Plate wall bulges outward there so it stays 2.4 mm thick.
+- Scar line from that pad back to the wrist, curving to the thumb side: 11 mm channel, same depth.
+- All plate edges (except where the plate runs into the thumb web/bracket) step up 0.5 mm at 3 mm in and 1 mm at 1.5 mm in, so no hard edge presses skin.
+- Thumb mound / extra skin: ring raised 3 mm (thumb_lift) and 36 mm open bore; thumb base pocket now 16 mm wide x 6 mm deep with a 2.3 mm flare (max size before the tendon holes).
+- Thumb-side wrist snap moved from 20 deg to 5 deg, off the scar line.
+- All spot positions are estimates from photos: adjust callus_pos / scar_path after the try-on.
