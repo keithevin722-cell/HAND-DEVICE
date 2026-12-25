@@ -23,4 +23,4 @@ module worm() intersection(){ union(){
 if(part=="half") half(); if(part=="base") base(); if(part=="worm") worm();
 if(part=="scene") difference(){ union(){ color([.95,.95,.92]) body(); color([1,.45,.12]) translate([0,0,-0.8]) base();
    for(k=[0:n-1]) color([[.85,.3,.2],[.9,.6,.1],[.25,.6,.3],[.2,.45,.85],[.5,.35,.7]][k]) translate([0,0,foot+k*(w+fl)]) difference(){cylinder(d=7.9,h=w);translate([0,0,-1])cylinder(d=core,h=9);} } }
-if(part=="scene") color([.55,.8,.3]) translate([-1.25,0,34+4]) rotate([0,-90,180]) translate([0,0,-2.5]) worm();
+if(part=="scene") color([.55,.8,.3]) translate([-1.25,0,42.1]) rotate([0,0,180]) rotate([0,-90,0]) worm();
