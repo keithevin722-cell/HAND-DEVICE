@@ -4,7 +4,7 @@ Auto-level from the touchscreen before each print. All files are in `print/`.
 
 | Order | File | What | Time | Notes |
 |---|---|---|---|---|
-| 1 | PALMPLT9.gcode | Palm plate (fit test) | ~7 h 50 m | Current plate |
+| 1 | PALMPLT10.gcode | Palm plate (fit test) | ~7 h 50 m | Current plate (clean tendon slots in the thumb ring) |
 | 2 | HANDPRT1.gcode | Thumb base, swashplate, thumb proximal + distal, index base, index knuckle | ~56 m | Thumb segments printed lying down (stronger) |
 | 3 | SPINEBN1.gcode | 8 bone halves for the index spine test finger | ~37 m | No supports |
 | 4 | SPINETPU.gcode | 3 rubber spine strips (soft / medium / stiff) | ~22 m | **TPU 95A**, not PETG. Prints slow; feed gently |

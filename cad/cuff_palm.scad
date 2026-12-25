@@ -121,7 +121,7 @@ thumb_tilt = [14, 62];                     // rotate([14,0,0]) rotate([0,62,0]):
 module thumb_frame() translate(thumb_pos) rotate([thumb_tilt[0],0,0]) rotate([0,thumb_tilt[1],0]) translate([0,0,thumb_lift]) children();
 t_ring_t = 6;     // ring thickness (screws bite into 6 mm)
 t_ring_d = 46;    // ring outside diameter
-t_bore_d = 30;    // opening: clears the thumb base's tendon holes (r 13.2 and 16.2) and the bony point
+t_bore_d = 29.2;   // clears the base's inner tendon ring (r 13.2 + 1.2)    // opening: clears the thumb base's tendon holes (r 13.2 and 16.2) and the bony point
 module thumb_ring_disc() thumb_frame() translate([0,0,-t_ring_t]) cylinder(d=t_ring_d, h=t_ring_t);
 // 4 screw lugs reaching into the opening, between the tendon holes
 module thumb_lugs() for (a=[45:90:315]) rotate([0,0,a]) hull() { translate([17.4,0,0]) cylinder(r=2.8, h=60, center=true, $fn=24); translate([21,0,0]) cylinder(r=3.6, h=60, center=true, $fn=24); }
@@ -210,8 +210,9 @@ module palm_plate() {
     // swept from the real part (tools: /tmp sweep -> cad/thumb_swash_clearance.stl)
     thumb_frame() import("thumb_swash_clearance.stl", convexity=6);
     thumb_frame() translate([0,0,-16]) cylinder(d=t_bore_d, h=18);   // plain round bore: lugs inside it tore off with the supports (Dec 24 print)
-    // the base's outer ring of tendon holes (r 16.2, every 60 deg) goes straight through the ring
-    thumb_frame() for (a=[0:60:300]) rotate([0,0,a]) translate([16.2,0,-t_ring_t-2]) cylinder(d=2.6, h=t_ring_t+4, $fn=16);
+        // outer tendon ring (r 16.2, every 60 deg): clean round-ended slots open to the bore,
+    // instead of holes that half-broke into the bore edge (Dec 25 print)
+    thumb_frame() for (a=[0:60:300]) rotate([0,0,a]) hull() { translate([13,0,-t_ring_t-2]) cylinder(d=2.6, h=t_ring_t+4, $fn=16); translate([16.4,0,-t_ring_t-2]) cylinder(d=2.6, h=t_ring_t+4, $fn=16); }
     // 4 M2.5 screws for the thumb base flange (radius 17.4, at 45 deg steps), 6 mm of thread
     thumb_frame() for (a=[45:90:315]) rotate([0,0,a]) translate([17.4,0,-t_ring_t-1]) cylinder(d=2.2, h=t_ring_t+2, $fn=16);
     // trim the plate's thumb-side corner back to the mount face, so the index base continues the line
