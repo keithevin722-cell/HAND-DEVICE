@@ -2,7 +2,7 @@
 Solves for psi = r*A_phi with finite volumes; iron saturates (iterated mu)."""
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, sys
 mu0=4e-7*np.pi
-def solve(sleeve=0.5, Lm=8., Li=3., nmag=7, Rm=4., Br=1.30, Rs=7.2, h=0.125, flip=True, Lsl=66., Zpad=25., Rmax=26.):
+def solve(sleeve=0.5, Lm=8., Li=3., nmag=7, Rm=3., Br=1.30, Rs=6.2, h=0.125, flip=True, Lsl=66., Zpad=25., Rmax=26.):
     Lst=nmag*Lm+(nmag+1)*Li
     nr=int(Rmax/h); Z=Lst/2+Zpad; nz=int(2*Z/h)
     r=(np.arange(nr)+.5)*h; z=-Z+(np.arange(nz)+.5)*h
@@ -36,7 +36,7 @@ def solve(sleeve=0.5, Lm=8., Li=3., nmag=7, Rm=4., Br=1.30, Rs=7.2, h=0.125, fli
         mur=np.where(iron,np.exp(.5*np.log(mur)+.5*np.log(new)),mur)
     return r,z,Brr,Bz,B,iron
 if __name__=='__main__':
-    pitch=22/3; w=pitch-.8; Ri,Ro=5.55,7.1; N=100; aw=np.pi*(.255e-3)**2/4     # AWG 30, 100 turns/coil
+    pitch=22/3; w=pitch-.8; Ri,Ro=4.55,6.1; N=100; aw=np.pi*(.255e-3)**2/4     # AWG 30, 100 turns/coil
     Rc=N*2*np.pi*(Ri+Ro)/2*1e-3*1.72e-8/aw; Rab=6*Rc
     cen=(np.arange(9)-4)*pitch; xs=np.linspace(-6,6,241)
     print(f"coil {Rc:.2f} ohm, two phases in series {Rab:.2f} ohm")

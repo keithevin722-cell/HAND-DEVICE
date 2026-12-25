@@ -6,39 +6,39 @@ A separate experiment. Nothing in the hand design uses it yet.
 
 ## Expected pull (simulated, not yet measured)
 
-Two phases (A and B) in series, 100 turns per coil of AWG 30, about 8 ohm:
+Two phases (A and B) in series, 100 turns per coil of AWG 30, about 6.8 ohm:
 
 | Current | Volts | Heat | Pull, no steel wrap | Pull, with steel wrap |
 |---|---|---|---|---|
-| 0.25 A | 2 V | 0.5 W | 106 g | 138 g |
-| 0.5 A | 4 V | 2 W | 213 g | 277 g |
-| 1 A | 8 V | 8 W | 426 g | 554 g |
-| 1.5 A | 12 V | 18 W | 638 g | 830 g |
+| 0.25 A | 1.7 V | 0.4 W | 68 g | 86 g |
+| 0.5 A | 3.4 V | 1.7 W | 136 g | 173 g |
+| 1 A | 6.8 V | 7 W | 272 g | 346 g |
+| 1.5 A | 10.1 V | 15 W | 408 g | 519 g |
 
-A nitinol bundle is about 830 g (calculated). `sim.py` is the field simulation; on a lone magnet it agrees with the exact formula within about 4%. The steel wrap is modelled as 0.5 mm. Friction is not included.
+A nitinol bundle is about 830 g (calculated). `sim.py` is the field simulation; on a lone magnet it agrees with the exact formula within about 4%. The steel wrap is modelled as 0.5 mm. Friction is not included. Assumes N42-strength magnets; the grade of the discs on hand is unknown.
 
 ## Parts
 
-- 7 neodymium magnets, 8 mm diameter x 8 mm long, magnetized through the length (N42 or stronger)
-- 8 plain steel discs, 8 mm x 3 mm (not stainless; most stainless is not magnetic)
-- Brass or aluminum tube, 9 mm OD, about 8.1 mm ID, cut to 92 mm (never steel)
-- About 40 m of AWG 30 enameled magnet wire
+- 28 of the 6 mm x 2 mm neodymium discs already on hand (7 stacks of 4). Size read from a photo: 10 stacked should measure 20 mm, slightly more than a US penny is wide (19 mm)
+- 8 plain steel discs, 6 mm x 3 mm (not stainless; most stainless is not magnetic)
+- Brass or aluminum tube, 7 mm OD, about 6.1 mm ID, cut to 92 mm (never steel)
+- About 35 m of AWG 30 enameled magnet wire
 - Bench supply with an adjustable current limit, at least 12 V and 1.5 A
-- Super glue gel, epoxy, 5/16 in dowel, 3/8 in drill bit, C-clamp, cord, small bucket, kitchen scale
+- Super glue gel, epoxy, thin dowel (under 6 mm), 19/64 in (7.5 mm) drill bit, C-clamp, cord, small bucket, kitchen scale
 - Optional: a strip of thin steel (food can) 66 mm wide, wrapped to about 0.5 mm total
 
 Check that a magnet slides through the tube before cutting or gluing.
 
 ## Print
 
-`print/LINMOT1.gcode`: two spool halves, bench plate, top cap, bottom plug. PETG, no supports, about 2 h 50 m.
+`print/LINMOT2.gcode`: two spool halves, bench plate, top cap, bottom plug. PETG, no supports, about 2 h 40 m.
 
 ## Build
 
-1. **Rod.** Epoxy the top cap into the tube. Push in a disc, then a magnet, then a disc, and so on, ending with a disc. Every magnet goes in flipped from the one before it, so like poles face each other. They push back: hold each with the dowel until the super glue gel grabs. Epoxy the bottom plug in last, **after** the rod has gone through the finished spool.
-2. **Spool.** Glue the halves together around the shank of the 3/8 in drill bit. Wrap the shank in greased paper or tape so it doesn't stick.
+1. **Rod.** Epoxy the top cap into the tube. Push in a steel disc, then a stack of 4 magnets, then a steel disc, and so on, ending with a steel disc. Within a stack the 4 magnets attract each other. Every stack goes in flipped from the one before it, so like poles face each other. They push back: hold each with the dowel until the super glue gel grabs. Epoxy the bottom plug in last, **after** the rod has gone through the finished spool.
+2. **Spool.** Glue the halves together around the shank of the 19/64 in drill bit. Wrap the shank in greased paper or tape so it doesn't stick.
 3. **Coils.** Wind 100 turns in each of the 9 slots, all in the same direction. Run the leads along the channel. Label each start and end.
-4. **Phases.** Join in series, end to start: A = coils 1, 4, 7. B = 2, 5, 8. C = 3, 6, 9. Each phase should read about 4 ohm.
+4. **Phases.** Join in series, end to start: A = coils 1, 4, 7. B = 2, 5, 8. C = 3, 6, 9. Each phase should read about 3.4 ohm.
 5. Tie the ends of A, B and C together.
 
 ## Test
