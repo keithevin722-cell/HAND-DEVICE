@@ -38,7 +38,7 @@ Power,1,Fuse holder + 10 A fuse + latching switch,"Mini blade fuse, 10 A switch"
 Power,1,Bicep armband with pocket,"Neoprene running armband, fits 9-15 in biceps (e.g. Nathan Super 5K)",Carries the battery pack on his upper arm,25.00,25.00,REI,https://www.rei.com/product/243409/nathan-super-5k-smartphone-armband,Approximate price; or put the pack in a shirt pocket
 Power,2,Power + signal connector pair,Amass XT30U(2+2): 2 power + 2 signal pins,Battery cable plugs into the cuff; signal pins carry the battery temperature,4.00,8.00,Jameco,https://www.jameco.com/z/XT30U-2-2-F-G-B-Amass-XT30U-2-2-Female-Power-Signal-Connector-Gold-Plated-Black_2896583.html,Approximate price; buy male + female
 Power,1,"Battery cable, 1.5 m",Thin 4-core silicone cable (2x 18 AWG + 2x 24 AWG),Runs inside the sleeve from the armband to the cuff,10.00,10.00,Any supplier,,Generic: no single link
-Mechanical,1,"Chrome steel balls, 1/4 in (100)","Grade 52100, McMaster 9528K15",Thumb ball joint (+spares),12.00,12.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price (McMaster hides prices until checkout)
+Mechanical,1,"Chrome steel balls, 1/4 in (100)","Grade 52100, McMaster 9528K15",Not used now: the printed 8 mm ball stud replaced it (Dec 25),12.00,12.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price (McMaster hides prices until checkout)
 Mechanical,1,"Chrome steel balls, 3/16 in (100)","Grade 52100, McMaster 9528K13",Index knuckle ball joint (+spares),10.00,10.00,McMaster-Carr,https://www.mcmaster.com/grade-52100-steel-balls,Approximate price
 Mechanical,1,Heat-set inserts M2 (100),CNC Kitchen M2 short,Printed parts,12.00,12.00,Prusa,https://www.prusa3d.com/product/heat-set-inserts-m2-short-100-pcs/,Approximate price
 Mechanical,1,Heat-set inserts M2.5 (100),CNC Kitchen M2.5 standard,Printed parts,12.00,12.00,Prusa,https://www.prusa3d.com/product/heat-set-inserts-m2-5-standard-100-pcs/,Approximate price
@@ -62,3 +62,6 @@ Grip lock,5,"Steel spur gear, module 1, 12 teeth","6 mm bore with set screw, ~14
 Grip lock,1,Mini push-pull solenoid 5 V,Adafruit #2776,"Taps the push-push latch: one tap locks, next tap releases",4.46,4.46,Adafruit,https://www.adafruit.com/products/2776,Same part as the muscle solenoids
 Grip lock,1,"UHMWPE (Dyneema) braided line, 0.8 mm","100 lb test, 100 m spool",Tendon lines: yoke -> lock drum -> finger (carry the hammer load),15.0,15.0,Amazon,https://www.amazon.com/s?k=0.8mm+uhmwpe+dyneema+braided+line+100lb,Search link
 Grip lock,1,"Steel dowel pins, 2 mm x 20 mm",Pack,Lock bar guide posts + latch follower pin,7.0,7.0,Amazon,https://www.amazon.com/s?k=2mm+x+20mm+dowel+pin+steel,Search link
+Mechanical,1,M3 x 12 flat-head screw,"Countersunk, steel",Core of the thumb ball stud,,,Any supplier,,Price not looked up
+Mechanical,2,M2 x 12 flat-head screw,"Countersunk, steel",Keeper + swashplate to thumb,,,Any supplier,,May be in the M2 / M2.5 kit
+Mechanical,3,M2.5 x 14 screw,Countersunk (x 12 also works),Thumb base + spacer to plate ring,,,Any supplier,,May be in the M2 / M2.5 kit

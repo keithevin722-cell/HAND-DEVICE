@@ -19,7 +19,7 @@ index_mid    = [26, 17.5, 16.5];
 index_dist   = [22, 16.5, 14];
 
 /* [Thumb] */
-thumb_prox   = [32, 21, 20];
+thumb_prox   = [28, 21, 20];   // 4 mm shorter: the v2 ball joint sits 4 mm further out, so overall length is unchanged
 thumb_dist   = [28, 20, 17];
 
 /* [Construction] */
@@ -110,8 +110,8 @@ module bores(len, w0, w1, tip) {
   if (tip) translate([0,0,ends-3]) scale([1,flat,1]) cylinder(d=w1*0.45, h=2.4);
 }
 
-module joints(len, w0, w1, tip) {
-  for (z = tip ? [0] : [0, len]) {
+module joints(len, w0, w1, tip, joint0=true) {
+  for (z = tip ? [0] : joint0 ? [0, len] : [len]) {
     translate([-flex_l/2, -flex_w/2, z-4]) cube([flex_l, flex_w, 8]);
     for (x=[-flex_l/2+1.5, flex_l/2-1.5]) translate([x, -6, z + (z==0 ? 2.6 : -2.6)]) rotate([-90,0,0]) cylinder(d=1.1, h=12, $fn=16);
     translate([0,0,z + (z==0 ? 0.6 : -0.6)]) difference() {
@@ -170,7 +170,7 @@ module flashlight(len, w1) {
   }
 }
 
-module segment(p, tip=false, light=false) {
+module segment(p, tip=false, light=false, joint0=true) {
   len=p[0]; w0=p[1]; w1=p[2];
   color(PRINT) difference() {
     union() {
@@ -182,39 +182,76 @@ module segment(p, tip=false, light=false) {
       }
     }
     bores(len, w0, w1, tip);
-    joints(len, w0, w1, tip);
+    joints(len, w0, w1, tip, joint0);
     if (!tip) pad_pocket(len, w0, w1, tip);
     if (tip) tip_details(len, w1);
     if (light) flashlight(len, w1);
   }
 }
 
-// ---------- swashplate ----------
+// ---------- thumb ball joint v2 (Dec 25) ----------
+// v1 could not be assembled: the base post ran into the solid plate under the socket.
+// Stack: thumb_base <- hex foot of ball_stud (M3 flat-head screw up from the pocket, runs into the
+// ball as a steel core) <- keeper ring <- swashplate (solid socket roof takes the tendon load)
+// <- thumb_proximal foot. Two M2 flat-head screws go up through keeper + swashplate into the foot.
+piv_z   = 16.8;      // ball centre above the underside of the base flange
+tb_d    = 8;         // thumb ball
+sock_r  = tb_d/2 + 0.12;
+sock_z  = 2.4;       // ball centre above the swashplate's underside
+stem_r  = 2.0;
+hex_af  = 6.0;  hex_h = 2.0;
+post_top = piv_z - 6.0;
+keep_t  = 1.6;
+seat_z  = 8.0;       // top of the pedestal = where the thumb sits
+tscrew_x = 6.3;      // two M2 screws on the x axis
+module stadium(g=0, r=5.7, lobe=2.3) hull() { circle(r=r+g); for (s=[-1,1]) translate([s*tscrew_x,0]) circle(r=lobe+g); }
+module ball_stud() color(STEEL) difference() {       // z=0 is the ball centre
+  union() {
+    sphere(d=tb_d, $fn=96);
+    translate([0,0,-tb_d*sqrt(2)/2+stem_r]) cylinder(r1=stem_r, r2=tb_d/2*sin(45), h=tb_d*sqrt(2)/2-stem_r-tb_d/2*cos(45));  // 45 deg: prints with no support
+    translate([0,0,post_top-piv_z-0.01]) cylinder(r=stem_r, h=6);
+    translate([0,0,post_top-piv_z-hex_h]) cylinder(d=hex_af/cos(30), h=hex_h+0.3, $fn=6);
+  }
+  translate([0,0,post_top-piv_z-hex_h-1]) cylinder(d=2.6, h=hex_h+1+(piv_z-post_top)+2.2, $fn=24);   // M3 taps itself in
+}
+module tilt_cone(z0) // room for the stem at 30 deg tilt; z0 = underside, in ball-centre coordinates
+  translate([0,0,z0-0.01]) cylinder(r1=stem_r/cos(30)+0.25-z0*tan(30), r2=stem_r/cos(30)+0.25, h=-z0+0.01, $fn=72);
+module keeper() color(FINGER_K) difference() {       // same z as the swashplate
+  linear_extrude(keep_t) stadium(-0.15);
+  translate([0,0,sock_z]) { sphere(r=sock_r, $fn=96); tilt_cone(-sock_z); }
+  for (s=[-1,1]) translate([s*tscrew_x,0,-1]) { cylinder(d=2.3, h=5, $fn=24); translate([0,0,0.99]) cylinder(d1=4.1, d2=2.3, h=1.1, $fn=24); }
+}
+FINGER_K = [0.25,0.25,0.28];
 module swashplate() {
   color(PRINT) difference() {
     union() {
       hull() { cylinder(d=swash_d-1.6, h=swash_t); translate([0,0,0.8]) cylinder(d=swash_d, h=swash_t-1.6); }
-      translate([0,0,swash_t]) cylinder(d1=ball_d+5.5, d2=ball_d+3.2, h=3);
-      for (a=[0:60:300]) rotate([0,0,a+15]) translate([ball_d/2+1, -0.8, -1.6]) cube([swash_d/2-ball_d/2-2.5, 1.6, 1.6]);
-      translate([0,0,-1.6]) cylinder(d=ball_d+4, h=1.6);
+      linear_extrude(seat_z) stadium();
     }
+    translate([0,0,-0.01]) linear_extrude(keep_t+0.01) stadium(0.05);     // keeper recess
+    translate([0,0,-1]) cylinder(r=sock_r, h=1+sock_z);                    // ball goes in from below
+    translate([0,0,sock_z]) { sphere(r=sock_r, $fn=96); translate([0,0,sock_r-1]) cylinder(d=2.4, h=1.5, $fn=24); }  // + grease pocket
+    for (s=[-1,1]) translate([s*tscrew_x,0,-1]) cylinder(d=2.3, h=20, $fn=24);
     for (r=[0:1]) for (i=[0:ring_n-1]) {
       a = i*360/ring_n + r*(180/ring_n);
-      rotate([0,0,a]) translate([ring_r[r],0,-3]) rotate([(i%2==0?12:-12),0,0]) cylinder(d=tendon_d+0.25, h=swash_t+6, $fn=24);
+      rotate([0,0,a]) translate([ring_r[r],0,-3]) cylinder(d=tendon_d+0.25, h=swash_t+6, $fn=24);
       rotate([0,0,a]) translate([ring_r[r],0,swash_t-0.6]) cylinder(d1=tendon_d+0.2, d2=tendon_d+1.6, h=0.7, $fn=24);
     }
-    for (r=[0:1]) for (i=[0:ring_n-1]) {
-      a = i*360/ring_n + r*(180/ring_n);
-      rr = ring_r[r] + (r==0 ? 2.6 : -2.4);
-      rotate([0,0,a]) translate([rr,0,swash_t-0.4]) rotate([0,0,90])
-        linear_extrude(1) text(str(r*ring_n+i+1), size=2.2, halign="center", valign="center", font="Liberation Sans:style=Bold");
-    }
-    translate([0,0,swash_t+0.5]) sphere(d=ball_d+0.15, $fn=48);
-    for (a=[0,90]) rotate([0,0,a]) translate([-0.4, -(ball_d+6)/2, swash_t+1]) cube([0.8, ball_d+6, 3]);
-    translate([0,0,-3]) cylinder(d=core_d, h=swash_t+8);
-    for (a=[45,225]) rotate([0,0,a]) translate([5.2,0,-2]) cylinder(d=2.0, h=8, $fn=24);
+    for (i=[0:ring_n-1]) { rotate([0,0,i*60+14]) translate([ring_r[0]+0.4,0,swash_t-0.4]) rotate([0,0,-90])
+        linear_extrude(1) text(str(i+1), size=2.2, halign="center", valign="center", font="Liberation Sans:style=Bold"); }
+    rotate([0,0,60]) translate([8.2,0,-1]) cylinder(d=2.4, h=20, $fn=24);   // sensor wires
     translate([swash_d/2-0.6,0,-1]) cylinder(d=1.6, h=swash_t+2, $fn=16);
   }
+}
+// foot on the thumb's first segment: flat seat, two M2 pilot holes, and side exits for the two
+// tendons that bend the thumb tip (they run down to swashplate holes at 90 and 270 deg)
+module thumb_proximal_v2() difference() {
+  union() { segment(thumb_prox, joint0=false);
+    hull() { linear_extrude(0.01) stadium(); intersection() { translate([0,0,4.6]) linear_extrude(1.6) stadium(); body(thumb_prox[0],thumb_prox[1],thumb_prox[2],false); } } }
+  for (s=[-1,1]) translate([s*tscrew_x,0,-1]) cylinder(d=1.7, h=6.2, $fn=20);
+  translate([0,0,-10]) cylinder(d=60,h=10);
+  for (s=[-1,1]) { y=thumb_prox[2]*flat*0.27; hull() { translate([0,s*y,6.4]) sphere(d=1.8,$fn=20); translate([0,s*8.5,-1]) sphere(d=1.8,$fn=20); } translate([0,s*y,5.5]) cylinder(d=1.8,h=3,$fn=20); }
+  hull() { translate([0,0,6.6]) sphere(d=2.4,$fn=20); rotate([0,0,60]) translate([8.2,0,-0.6]) sphere(d=2.4,$fn=20); }
 }
 
 // ---------- thumb base ----------
@@ -222,29 +259,26 @@ module thumb_base(show_ball=true) {
   color(PRINT) difference() {
     union() {
       hull() { cylinder(d=base_flange-1, h=2.4); translate([0,0,0.6]) cylinder(d=base_flange, h=1.2); }
-      cylinder(d=12, h=10.5);
-      cylinder(d1=relief_d+2*relief_flare+3, d2=12, h=relief_depth+2.5);
-      for (a=[30:60:330]) rotate([0,0,a]) translate([5.5,-0.8,2.4]) rotate([0,-90,0]) rotate([0,0,0]) linear_extrude(1.6) polygon([[0,0],[6.5,0],[0,7]]);
-      translate([0,0,10.5]) cylinder(d1=6, d2=3.4, h=2.2);
+      cylinder(d1=relief_d+2*relief_flare+3, d2=10.4, h=post_top);
     }
     for (r=[0:1]) for (i=[0:ring_n-1]) rotate([0,0,i*360/ring_n + r*(180/ring_n)])
-      translate([base_ring[r],0,-1]) { cylinder(d=2.4, h=5, $fn=24); translate([0,0,2.6]) cylinder(d1=2.4, d2=3.6, h=0.9, $fn=24); }
+      translate([base_ring[r],0,-1]) { cylinder(d=2.4, h=12, $fn=24); translate([0,0,2.6]) cylinder(d1=2.4, d2=3.6, h=0.9, $fn=24); }
     for (a=[0:90:270]) rotate([0,0,a+45]) translate([base_flange/2-2.6,0,-1]) { cylinder(d=2.7, h=6, $fn=24); translate([0,0,2.2]) cylinder(d1=2.7, d2=5, h=1.3, $fn=24); }
-    translate([0,0,-1]) cylinder(d=core_d, h=20);
-    translate([0,0,8]) cylinder(d=3.2, h=8, $fn=24);
-    // underside relief: countersunk, dome-topped pocket over the bony point
+    rotate([0,0,60]) translate([12.9,0,-1]) cylinder(d=2.4, h=8, $fn=24);                    // sensor wires
+    translate([0,0,post_top-hex_h-0.15]) cylinder(d=(hex_af+0.25)/cos(30), h=5, $fn=6);        // hex foot of the ball stud
+    translate([0,0,-1]) cylinder(d=3.3, h=20, $fn=24);                                         // M3 screw
+    translate([0,0,relief_depth-0.3]) cylinder(d1=6.2, d2=3.3, h=1.7, $fn=40);                 // flat head sits flush in the pocket roof
     translate([relief_offset[0], relief_offset[1], 0]) {
       translate([0,0,-0.01]) cylinder(d1=relief_d+2*relief_flare, d2=relief_d, h=relief_flare*0.8, $fn=64);
       cylinder(d=relief_d, h=relief_depth - relief_d*0.18, $fn=64);
       translate([0,0,relief_depth - relief_d*0.18]) scale([1,1,0.36]) sphere(d=relief_d, $fn=64);
-      // cushion ring groove around the opening
       translate([0,0,-0.01]) difference() {
         cylinder(d=relief_d+2*relief_flare+0.8+2*cushion_w, h=0.9, $fn=64);
         cylinder(d=relief_d+2*relief_flare+0.8, h=2, center=true, $fn=64);
       }
     }
   }
-  if (show_ball) color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
+  if (show_ball) translate([0,0,piv_z]) ball_stud();
 }
 
 
@@ -304,10 +338,10 @@ module index_finger(bend=14) {
 
 module thumb_unit(tilt=22) {
   thumb_base();
-  translate([0,0,12.7+ball_d/2-0.6]) rotate([tilt, 0, 18]) translate([0,0,-swash_t-0.5]) {
-    swashplate();
-    translate([0,0,swash_t+3.5]) {
-      segment(thumb_prox);
+  translate([0,0,piv_z]) rotate([tilt, 0, 18]) translate([0,0,-sock_z]) {
+    swashplate(); keeper();
+    translate([0,0,seat_z]) {
+      thumb_proximal_v2();
       translate([0,0,thumb_prox[0]+0.6]) rotate([-16,0,0]) segment(thumb_dist, true);
     }
   }
@@ -336,10 +370,10 @@ module index_chain(bend) {
 }
 module thumb_unit_s(tilt=22) {
   P("thumb_base");
-  color(STEEL) translate([0,0,12.7+ball_d/2-0.6]) sphere(d=ball_d, $fn=48);
-  translate([0,0,12.7+ball_d/2-0.6]) rotate([tilt, 0, 18]) translate([0,0,-swash_t-0.5]) {
-    P("swashplate");
-    translate([0,0,swash_t+3.5]) {
+  translate([0,0,piv_z]) ball_stud();
+  translate([0,0,piv_z]) rotate([tilt, 0, 18]) translate([0,0,-sock_z]) {
+    P("swashplate"); P("keeper");
+    translate([0,0,seat_z]) {
       P("thumb_proximal");
       flexj(thumb_prox[0]+0.4, thumb_prox[2], 14) P("thumb_distal");
     }
@@ -411,7 +445,9 @@ module show(p) {
   if (p=="index_proximal") segment(index_prox);
   if (p=="index_middle")   segment(index_mid);
   if (p=="index_distal")   segment(index_dist, true, true);
-  if (p=="thumb_proximal") segment(thumb_prox);
+  if (p=="thumb_proximal") thumb_proximal_v2();
+  if (p=="ball_stud") translate([0,0,piv_z-post_top+hex_h]) ball_stud();   // hex foot on the bed
+  if (p=="keeper") keeper();
   if (p=="thumb_distal")   segment(thumb_dist, true);
   if (p=="swashplate")     swashplate();
   if (p=="thumb_base")     thumb_base(ball);
@@ -427,6 +463,6 @@ if (part=="all") {
   names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base","index_knuckle","index_base"];
   for (i=[0:len(names)-1]) translate([i*40, 0, 0]) show(names[i]);
 } else {
-  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate" && part!="index_knuckle" && part!="index_base";
+  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate" && part!="index_knuckle" && part!="index_base" && part!="ball_stud" && part!="keeper";
   rotate(lay && fing ? [0,90,0] : [0,0,0]) if (cut) cutaway() show(part); else show(part);
 }

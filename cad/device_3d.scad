@@ -32,7 +32,7 @@ palm_r=46; palm_l=85; knuckle_dist=104; ri=palm_r-2.6;
 snaps=[[-25,14],[-25,58],[5,12],[0,60]];
 flat=0.8;
 index_prox=[45,19,17.5]; index_mid=[26,17.5,16.5]; index_dist=[22,16.5,14];
-thumb_prox=[32,21,20];   thumb_dist=[28,20,17];
+thumb_prox=[28,21,20];   thumb_dist=[28,20,17];
 function hw(z)=wrist_wh[0]/2+(elbow_wh[0]-wrist_wh[0])/2*z/cuff_len;
 function hh(z)=wrist_wh[1]/2+(elbow_wh[1]-wrist_wh[1])/2*z/cuff_len;
 
@@ -43,7 +43,7 @@ module stl(n) if (only == "" || only == n) import(str("../stl/", n, "_v1.stl"));
 // ================= hand side: plate-local coordinates =================
 // z = wrist -> knuckles, +y = back of hand, +x = thumb side. hand_side() maps it onto the cuff.
 module hand_side() translate([0,0,-12]) rotate([0,180,0]) children();
-module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) translate([0,0,3]) children();   // +3 mm thumb_lift
+module thumb_on_plate() translate([34,-8,32]) rotate([14,0,0]) rotate([0,62,0]) translate([0,0,3+6]) children();   // +3 mm thumb_lift, +6 mm spacer
 module index_on_plate() translate([31,-13,knuckle_dist-29]) children();   // on the plate's index bracket face; knuckle pivot in line with his middle knuckle
 
 // one finger segment's extras, in that segment's own frame (z along the segment)
@@ -62,23 +62,23 @@ module seg_extras(s, tip=false, light=false, tendons=true) {
   if (tip && on("chips")) color(CHIP) rod([0,0,1],[0,0,len-5],1.2);                                      // fine wiring up the finger
 }
 module thumb_unit() {
-  bz = 12.7 + 6.35/2 - 0.6;
-  if (on("parts")) color(FINGER) stl("thumb_base");
-  if (on("steel")) color(STEEL) { translate([0,0,bz]) sphere(d=6.35, $fn=40);
-    for (a=[45:90:315]) rotate([0,0,a]) translate([17.4,0,-1]) cylinder(d=4.4, h=1.6, $fn=16); }   // flange screws
-  translate([0,0,bz]) rotate([22,0,18]) translate([0,0,-5]) {
-    if (on("parts")) color(FINGER) stl("swashplate");
+  bz = 16.8;   // piv_z in hand_device.scad
+  if (on("parts")) color(FINGER) { stl("thumb_base_spacer"); translate([0,0,-6]) stl("thumb_spacer"); }
+  if (on("steel")) color(STEEL) { translate([0,0,bz-8]) stl("ball_stud");
+    for (a=[45,225,315]) rotate([0,0,a]) translate([17.4,0,-1]) cylinder(d=4.4, h=1.6, $fn=16); }   // flange screws
+  translate([0,0,bz]) rotate([22,0,18]) translate([0,0,-2.4]) {
+    if (on("parts")) color(FINGER) { stl("swashplate"); stl("keeper"); }
     translate([0,0,8]) {
       if (on("parts")) color(FINGER) stl("thumb_proximal");
       seg_extras(thumb_prox);
-      translate([0,-20*flat*0.42,32.4]) rotate([6,0,0]) translate([0,20*flat*0.42,0]) {
+      translate([0,-20*flat*0.42,28.4]) rotate([6,0,0]) translate([0,20*flat*0.42,0]) {
         if (on("parts")) color(FINGER) stl("thumb_distal");
         seg_extras(thumb_dist, true);
       }
     }
   }
-  // 16 tendon heads around the swashplate: alternating flex / extend, 2 rings
-  for (r=[0:1]) for (i=[0:7]) let(a=i*45+r*22.5, rr=[16.2,13.2][r], f=(i%2==0))
+  // 12 tendon heads around the swashplate: alternating flex / extend, 2 rings
+  for (r=[0:1]) for (i=[0:5]) let(a=i*60+r*30, rr=[16.2,13.2][r], f=(i%2==0))
     if (on(f?"flex":"ext")) color(f?FLEXC:EXTC) rod([rr*cos(a), rr*sin(a), 0.5], [rr*cos(a)*0.5, rr*sin(a)*0.5, -18], 0.8);
 }
 module index_unit() {

@@ -306,3 +306,20 @@ One channel: housing with a fixed catch tooth + drum. Press the HF0612 into the 
 
 ## Clearance check with real parts (Dec 24)
 Swept the actual STLs with mesh booleans (manifold3d). Index: knuckle + spine + TPU, curl -20/0/30/60/90 x side swing -30/0/+30 vs plate: 0 contact. Thumb: swashplate + proximal + distal, tilt 0/15/30 in 8 directions x tip 0/45/80 vs plate and index base: swashplate hit the plate beside the ring by up to 166 mm3 (even 41 mm3 at rest). Fix: cad/thumb_swash_clearance.stl = union of the swashplate at 0-30 deg tilt every 15 deg, scaled 1.1 about the ball (~1.5 mm), subtracted from the plate (removes ~0.8 cm3, plate stays one piece). Re-check: 0 contact. Wrist hinge: plate + mounted parts rotated about the pin vs cuff + grip lock: clear from 80 deg flexion to 70 deg extension (touches the lock box at 75+ deg back).
+
+
+## Thumb mount v2 (Dec 25)
+![thumb mount](thumb-mount.png)
+
+Checked the swashplate, base and PALMPLT10 plate against each other. v1 did not mount:
+1. The base post ran into the solid plastic under the swashplate's ball socket (173 mm3 overlap even with the thumb straight). The Dec 24 clearance check skipped this pair.
+2. The two braces on the plate rise up to 5.7 mm in front of the ring face, so the base flange could not seat (629 mm3 overlap).
+3. The thumb segment had a round bottom and nothing to screw it to the swashplate.
+
+Fix: 8 mm ball stud with a hex foot, held by an M3 flat-head screw from the pocket side; keeper ring under the ball; two M2 screws through keeper and swashplate into a flat foot on the thumb; 6 mm spacer and notched base shaped around the braces. `tools/thumb_mount.py` builds the spacer and runs the check: 0 overlap at 0, 10, 20 and 30 degrees in 24 directions. The tightest gap at full tilt is 0.2 mm, at the base post.
+
+Limits:
+- 3 screws, not 4: the one by the index bracket is blocked.
+- The spacer puts the thumb 6 mm further out. The next plate should have a flat ring face with braces behind it, and no spacer.
+- Tendon routing is not solved. Four of the 12 straight tendon paths behind the ring run into the plate, and the index tendon tunnel comes out at the thumb ring. Needs a proper route before the next plate.
+- The printed ball is for fit and motion only. Not for hammer loads.
