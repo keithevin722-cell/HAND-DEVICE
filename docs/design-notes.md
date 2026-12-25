@@ -302,3 +302,7 @@ One channel: housing with a fixed catch tooth + drum. Press the HF0612 into the 
 1. Pull the line one way: it should spin free (closing direction).
 2. Hang weight on it the other way: add up to 15 kg (a bucket of water). It should hold with no creep for 5 minutes.
 3. If it slips or the drum cracks: note the weight; next version gets a steel sleeve for the clutch.
+
+
+## Clearance check with real parts (Dec 24)
+Swept the actual STLs with mesh booleans (manifold3d). Index: knuckle + spine + TPU, curl -20/0/30/60/90 x side swing -30/0/+30 vs plate: 0 contact. Thumb: swashplate + proximal + distal, tilt 0/15/30 in 8 directions x tip 0/45/80 vs plate and index base: swashplate hit the plate beside the ring by up to 166 mm3 (even 41 mm3 at rest). Fix: cad/thumb_swash_clearance.stl = union of the swashplate at 0-30 deg tilt every 15 deg, scaled 1.1 about the ball (~1.5 mm), subtracted from the plate (removes ~0.8 cm3, plate stays one piece). Re-check: 0 contact. Wrist hinge: plate + mounted parts rotated about the pin vs cuff + grip lock: clear from 80 deg flexion to 70 deg extension (touches the lock box at 75+ deg back).

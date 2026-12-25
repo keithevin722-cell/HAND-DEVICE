@@ -206,6 +206,9 @@ module palm_plate() {
       for (sx=[-1,1]) translate([sx*(palm_w/2-4)-3, -2, -10]) cube([6, 10, 12]);
     }
     // ring opening: clear straight through along the thumb axis (bony point below, tendons above)
+    // clearance for the thumb swashplate through its whole 30 deg tilt in every direction (+~1.5 mm),
+    // swept from the real part (tools: /tmp sweep -> cad/thumb_swash_clearance.stl)
+    thumb_frame() import("thumb_swash_clearance.stl", convexity=6);
     thumb_frame() translate([0,0,-16]) cylinder(d=t_bore_d, h=18);   // plain round bore: lugs inside it tore off with the supports (Dec 24 print)
     // the base's outer ring of tendon holes (r 16.2, every 60 deg) goes straight through the ring
     thumb_frame() for (a=[0:60:300]) rotate([0,0,a]) translate([16.2,0,-t_ring_t-2]) cylinder(d=2.6, h=t_ring_t+4, $fn=16);
