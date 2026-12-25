@@ -5,19 +5,19 @@ from collections import OrderedDict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rows = list(csv.DictReader(open(ROOT / "electronics/bom.csv")))
-total = sum(float(r["Total USD"]) for r in rows)
+total = sum(float(r["Total USD"] or 0) for r in rows)
 secs = OrderedDict()
 for r in rows:
     secs.setdefault(r["Section"], []).append(r)
-sec_tot = {s: sum(float(r["Total USD"]) for r in v) for s, v in secs.items()}
+sec_tot = {s: sum(float(r["Total USD"] or 0) for r in v) for s, v in secs.items()}
 e = html.escape
 
 def row(r):
     link = f'<a href="{e(r["Link"])}" target="_blank" rel="noopener">{e(r["Vendor"])}</a>' if r["Link"] else e(r["Vendor"])
     note = f'<small>{e(r["Notes"])}</small>' if r["Notes"] else ""
     return (f'<tr><td class="q">{r["Qty"]}</td><td><b>{e(r["Part"])}</b><small>{e(r["Part number / spec"])}</small></td>'
-            f'<td>{e(r["What it\'s for"])}{note}</td><td class="n">${float(r["Unit USD"]):,.2f}</td>'
-            f'<td class="n"><b>${float(r["Total USD"]):,.2f}</b></td><td>{link}</td></tr>')
+            f'<td>{e(r["What it\'s for"])}{note}</td><td class="n">${float(r["Unit USD"] or 0):,.2f}</td>'
+            f'<td class="n"><b>${float(r["Total USD"] or 0):,.2f}</b></td><td>{link}</td></tr>')
 
 body = "".join(
     f'<section><h2>{e(s)} <span>${sec_tot[s]:,.0f}</span></h2><div class="tw"><table>'
