@@ -323,3 +323,5 @@ Limits:
 - The spacer puts the thumb 6 mm further out. The next plate should have a flat ring face with braces behind it, and no spacer.
 - Tendon routing is not solved. Four of the 12 straight tendon paths behind the ring run into the plate, and the index tendon tunnel comes out at the thumb ring. Needs a proper route before the next plate.
 - The printed ball is for fit and motion only. Not for hammer loads.
+
+Print result (Dec 26): THUMBFT1 came out clean, but one upright ball stud snapped at the neck (0.7 mm wall, split between layers). `ball_stud_flat` prints lying down instead (BALLSTUD.gcode).

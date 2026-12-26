@@ -214,6 +214,10 @@ module ball_stud() color(STEEL) difference() {       // z=0 is the ball centre
   }
   translate([0,0,post_top-piv_z-hex_h-1]) cylinder(d=2.6, h=hex_h+1+(piv_z-post_top)+2.2, $fn=24);   // M3 taps itself in
 }
+// Print this one: lying on a hex flat so the layers run along the neck (upright ones snapped, Dec 26).
+// The ball gets a small flat where it touches the bed; one on the side does not affect the joint.
+module ball_stud_flat() translate([0,0,hex_af/2]) rotate([90,0,0]) intersection() {
+  ball_stud(); translate([-20,-hex_af/2,-20]) cube([40,40,40]); }
 module tilt_cone(z0) // room for the stem at 30 deg tilt; z0 = underside, in ball-centre coordinates
   translate([0,0,z0-0.01]) cylinder(r1=stem_r/cos(30)+0.25-z0*tan(30), r2=stem_r/cos(30)+0.25, h=-z0+0.01, $fn=72);
 module keeper() color(FINGER_K) difference() {       // same z as the swashplate
@@ -447,6 +451,7 @@ module show(p) {
   if (p=="index_distal")   segment(index_dist, true, true);
   if (p=="thumb_proximal") thumb_proximal_v2();
   if (p=="ball_stud") translate([0,0,piv_z-post_top+hex_h]) ball_stud();   // hex foot on the bed
+  if (p=="ball_stud_flat") ball_stud_flat();
   if (p=="keeper") keeper();
   if (p=="thumb_distal")   segment(thumb_dist, true);
   if (p=="swashplate")     swashplate();
@@ -463,6 +468,6 @@ if (part=="all") {
   names = ["index_proximal","index_middle","index_distal","thumb_proximal","thumb_distal","swashplate","thumb_base","index_knuckle","index_base"];
   for (i=[0:len(names)-1]) translate([i*40, 0, 0]) show(names[i]);
 } else {
-  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate" && part!="index_knuckle" && part!="index_base" && part!="ball_stud" && part!="keeper";
+  fing = part!="swashplate" && part!="thumb_base" && part!="assembly" && part!="animate" && part!="index_knuckle" && part!="index_base" && part!="ball_stud" && part!="ball_stud_flat" && part!="keeper";
   rotate(lay && fing ? [0,90,0] : [0,0,0]) if (cut) cutaway() show(part); else show(part);
 }

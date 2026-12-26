@@ -6,6 +6,7 @@ Auto-level from the touchscreen before each print. All files are in `print/`.
 |---|---|---|---|---|
 | 1 | PALMPLT10.gcode | Palm plate (fit test) | ~7 h 50 m | Current plate (clean tendon slots in the thumb ring) |
 | 2 | THUMBFT1.gcode | Thumb mount v2: spacer, base, swashplate, thumb segment, 2 ball studs, 2 keeper rings | ~2 h 50 m | Fits the PALMPLT10 plate. Replaces those parts in HANDPRT1 |
+| 2a | BALLSTUD.gcode | 4 ball studs, printed lying down | under 30 m | Stronger than the upright ones in THUMBFT1, one of which snapped at the neck |
 | 2b | HANDPRT2.gcode | Index base, index knuckle, thumb tip | ~1 h 36 m | Skip if HANDPRT1 is already printed: these three are unchanged |
 | 3 | SPINEBN1.gcode | 8 bone halves for the index spine test finger | ~37 m | No supports |
 | 4 | SPINETPU.gcode | 3 rubber spine strips (soft / medium / stiff) | ~22 m | **TPU 95A**, not PETG. Prints slow; feed gently |
